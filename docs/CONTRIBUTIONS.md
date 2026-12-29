@@ -38,3 +38,15 @@ Copy one block per member. Each member fills and commits their own block.
 | One decision I took, and the number behind it | |
 | One thing I got wrong, and what it taught me | |
 | My chapter in the video | |
+
+### Shivam Singh (Shiv-25-AI)
+
+| Field | Entry |
+|---|---|
+| Role | Retrieval Owner |
+| Pull requests I wrote | Pending |
+| Pull requests I reviewed | Pending |
+| Decision records I own | 02, 06, 10 |
+| One decision I took, and the number behind it | Pending |
+| One thing I got wrong, and what it taught me | Pending |
+| My chapter in the video |  |

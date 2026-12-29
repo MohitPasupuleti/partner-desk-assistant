@@ -29,8 +29,19 @@ pip install -r requirements.txt
 
 ## Context
 
-<Your context diagram: the people who use the assistant, the systems around it and the trust boundary, with one sentence on what may cross it.>
-
+```mermaid
+flowchart TD
+    A["Partner Desk"] --> B["RAG Assistant"]
+    C["Clean Agreements"] --> D["Search Index"]
+    D --> B
+    E["Agreement Register"] --> B
+    B --> F["Privacy Masking"]
+    F --> G["External Embedding Model"]
+    F --> H["External LLM"]
+    G --> B
+    H --> B
+    B --> I["Verified Answer or Decline"]
+```
 ## The flow
 
 <Your LangGraph diagram, exported to `docs/graph.png`, with one sentence per node.>
