@@ -39,3 +39,17 @@ Day 1 work covers recursive ZIP inspection in `src/ingest.py`, the file inventor
 | One decision I took, and the number behind it | Flag every nonempty file under 1,000 bytes for review. Eight of the ten matches are desk emails, so size alone is a poor exclusion rule. |
 | One thing I got wrong, and what it taught me  | Pending personal reflection                                                                                                              |
 | My chapter in the video                       | Planned chapter 2. Show three repairs before and after, then compare one conflicting register row with its agreement.                    |
+
+
+
+### Nitya (@nitya-555)
+
+| Field | Entry |
+|---|---|
+| Role | Flow and Safety Owner (R6, R7 and R8) |
+| Pull requests I wrote | PR #4 — DATA_RULES.md (currently in review) |
+| Pull requests I reviewed | Pending |
+| Decision records I own, in docs/decisions/ | 04 (masking rules), 08 (draft checks and retry limit), 12 (decline threshold) |
+| One decision I took, and the number behind it | D4 draft: check structured personal-data fields and scan free text before any external model call. Measurement is pending. |
+| One thing I got wrong, and what it taught me | To be completed after implementation and testing. |
+| My chapter in the video | Planned chapter: Flow and Safety. Demonstrate the LangGraph flow, one supported answer, one decline, quote verification and the privacy check. |
