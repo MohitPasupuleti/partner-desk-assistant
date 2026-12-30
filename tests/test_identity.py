@@ -40,6 +40,7 @@ def test_identical_and_formatting_only():
     assert pair["class"] == "formatting only" and pair["sequence_ratio"] == 1
 
 
+# One missing “not” can reverse an obligation even when the two passages look almost identical.
 def test_one_negation_is_near_duplicate_and_is_listed():
     left = BODY + "\nThe Buyer shall pay. " + prose("tail", 200)
     right = left.replace("shall pay", "shall not pay")

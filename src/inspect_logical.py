@@ -124,6 +124,8 @@ def read_table(content, row):
 
 
 def load_sources():
+    # Read the original pack each time. The clean corpus leaves out files we still need to account
+    # for in the audit.
     documents, tables, malformed, mails, inventory = {}, {}, {}, {}, []
 
     def collect(row, content):
@@ -719,6 +721,8 @@ def legal_features(text):
 
 
 def inspect_uniqueness(documents):
+    # Two agreements can share boilerplate. Treat similarity as a reason to compare them before
+    # picking a copy.
     section("L2.04", "UNIQUENESS AND DUPLICATES",
             "Copies crowd the top-k results; a draft can be quoted as if it were signed.")
     names = [n for n, d in documents.items() if d["text"] and d["text"].strip()]
@@ -1019,6 +1023,8 @@ def match_date(value, text):
 
 
 def inspect_consistency(documents, tables, matches):
+    # This is the first comparison. A mismatched date may turn out to be a signing date in the
+    # detailed check.
     section("L2.07", "REGISTER ROW AGAINST ITS AGREEMENT (preliminary, not the R2 deliverable)",
             "Where register and agreement differ the agreement wins, so differences must be found.")
     register = dict(tables["register"])
@@ -1313,6 +1319,8 @@ def save_plot(name):
 
 
 def plot_clause_lengths(clause_words):
+    # These lengths describe detected segments. A heading match alone cannot establish a legal
+    # clause boundary.
     """Count heading-delimited segments in inclusive word ranges on a linear axis."""
     lengths = np.asarray(clause_words)
     fig, ax = plt.subplots(figsize=(9, 4.8))

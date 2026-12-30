@@ -61,6 +61,8 @@ REQUESTS = {
 
 
 def load_readings():
+    # Keep the automatic result alongside the reading so we can see why a reviewer would change the
+    # classification.
     readings = {}
     with READINGS_FILE.open(encoding="utf-8", newline="") as source:
         for row in csv.DictReader(source):
@@ -464,6 +466,7 @@ def check_ending(doc, context):
 
 # 9. C05 section numbering, C06 cross-references, C07 attachments
 def check_numbering(doc, context):
+    # A jump in section numbers could be a missing page or a heading the parser missed.
     text, main = doc["text"], doc["main"]
     if len(main) < 3:
         return result("NOT_APPLICABLE", "none", "fewer than three numbered headings", f"{len(main)} found",
@@ -558,6 +561,8 @@ def classify_attachment(doc, name, context):
 
 
 def check_attachments(doc, context):
+    # A mention of Exhibit A tells us to look for the exhibit. It doesn't tell us whether the
+    # exhibit is here.
     first_line = {}
     places = doc["cited"] + [(position, name) for name, (position, _, _) in doc["bodies"].items()]
     for position, name in sorted(places):
@@ -774,6 +779,8 @@ def is_decoration(text, mark):
 
 
 def check_redactions(doc, context):
+    # A hidden price and a missing schedule leave different gaps. Keep the visible clause around a
+    # masked amount.
     text = doc["text"]
     cuts = [0] + [m.start() for m in CLAUSE_START.finditer(text)] + [len(text)]
     whole, partial, legend, lines = 0, 0, 0, []

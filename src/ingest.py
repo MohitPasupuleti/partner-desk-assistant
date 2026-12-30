@@ -32,6 +32,8 @@ WINDOWS_1252_FILES = {
 
 
 def decode_text(content, file_path=""):
+    # Use the byte order mark first. Only the reviewed paths get Windows-1252, so a new encoding
+    # error stays visible.
     if content.startswith((b"\xff\xfe", b"\xfe\xff")):
         return "utf-16", content.decode("utf-16")
     if content.startswith(b"\xef\xbb\xbf"):
@@ -42,6 +44,8 @@ def decode_text(content, file_path=""):
 
 
 def check_csv(text, row):
+    # The register starts with a report title. Find the header before counting records or reporting
+    # line numbers.
     lines = text.splitlines()
     if not lines:
         row["issues"].append("missing header")
@@ -149,6 +153,8 @@ def check_format(content, row):
 
 # 3. Read each member fully so zipfile verifies its CRC. Keep nested paths.
 def inspect_archive(archive, rows, prefix="", family="", visit=None):
+    # Keep the full path through nested ZIPs. That tells us exactly which copy of a file we
+    # inspected.
     for entry in archive.infolist():
         if entry.is_dir():
             continue
@@ -186,6 +192,7 @@ def inspect_archive(archive, rows, prefix="", family="", visit=None):
 
 # 4. Compare sizes within each family and extension, excluding empty files and artefacts.
 def flag_size_outliers(rows):
+    # A short email can be complete. File size tells us where to look, not what to discard.
     groups = defaultdict(list)
     for row in rows:
         if row["format_status"] == "PASS" and row["extension"] != ".zip":

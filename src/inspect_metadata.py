@@ -150,6 +150,8 @@ def safe_context(before, after):
 
 
 def find_date_roles(documents):
+    # The same date can appear in the opening and by a signature. Keep the nearby wording and the
+    # line for each occurrence.
     rows = []
     for name, doc in documents.items():
         text = visible_text(doc["text"] or "")
@@ -222,6 +224,8 @@ OPEN_TERM = re.compile(r"(?i)\bindefinite\s+term\b|\bcontinue\s+(?:indefinitely\
 
 
 def inspect_chronology(documents, roles):
+    # Use the dates for the relevant instrument. An amendment can end before the agreement it
+    # changes.
     section("L2.21", "CHRONOLOGY INSIDE AGREEMENTS", "Renewal and exit answers are arithmetic on these dates.")
     issues = defaultdict(list)
     files = [name for name, doc in documents.items() if (doc["text"] or "").strip()]
@@ -674,6 +678,8 @@ def explain_late_postings(late, consistency, texts):
 
 
 def inspect_ledger(documents, tables, files, roles, consistency=()):
+    # Keep all rows, including blank references. Dropping them here would make the match rate look
+    # better than it is.
     ledger, register = tables["finance"], tables["register"]
     total = len(ledger)
     by_id = defaultdict(list)
@@ -841,6 +847,7 @@ def inspect_ledger(documents, tables, files, roles, consistency=()):
         no_expiry += bool(lines and not ends)
         if ends and found:
             comparable += 1
+            # Even the earliest reading of the posting date must fall after the latest possible end.
             if min(found) > max(ends):
                 after.append(line)
                 late.append((line, [register_line for register_line, _ in lines if files[register_line]]))

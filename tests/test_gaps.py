@@ -103,6 +103,7 @@ def test_schedule_date_flags_ledger_lines_without_setting_main_expiry():
         assert not schedule["ledger_lines_to_review"]
 
 
+# A date can wrap onto the next line. Joining unrelated lines could invent a date.
 def test_cited_date_can_wrap_only_on_adjacent_lines():
     lines = ["as of this 31 day", "of July 2019", "of July 2020"]
     assert gaps.cited_dates(lines, "1 2") == {"2019-07-31"}

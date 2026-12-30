@@ -139,6 +139,8 @@ def first_end(start, months, rule):
 
 # 4. Terms: rule result next to the reading
 def inspect_terms(documents, terms, groups):
+    # Compare the rule with the recorded reading before counting terms. The agreement and its
+    # amendments have separate rows.
     section("TERMS", "HOW EACH AGREEMENT ENDS", "A calculated date must never be shown as a date the contract states.")
     with contextlib.redirect_stdout(io.StringIO()):  # inspect_metadata.py already prints these
         issues = inspect_chronology(documents, find_date_roles(documents))
@@ -172,6 +174,7 @@ def inspect_terms(documents, terms, groups):
 
 # 5. Gaps
 def inspect_gaps(gaps, groups):
+    # Count observations separately from files. One contract can have several missing exhibits.
     section("GAPS", "WHAT THE PACK CANNOT ANSWER", "Missing text, hidden text and a silent contract need different answers.")
     rows, items = [], [gap for gap in gaps if gap["check_id"] != "OVERALL"]
     by_type = defaultdict(list)

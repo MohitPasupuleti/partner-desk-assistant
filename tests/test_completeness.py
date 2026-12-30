@@ -194,6 +194,7 @@ def test_acceptance_belongs_to_the_deciding_check():
             del completeness.READINGS["doc_1.txt", check], completeness.READINGS["doc_1.txt", "C07"]
 
 
+# With a hidden fee, we can still see the clause. With a missing schedule, we may lose the whole rule.
 def test_omitted_values_are_not_omitted_schedules():
     """Both use the word omitted. Only an absent schedule proves that a part of the document is not here."""
     masked = "Portions of the exhibits have been omitted and filed separately.\n\n" + WHOLE.replace("number 2", "number 2 at a price of [***]")

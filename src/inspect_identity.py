@@ -168,6 +168,7 @@ def inspect_duplicates(names, pairs, earlier):
 
 # 4. Review the thresholds
 def inspect_thresholds(pairs):
+    # Check how close the other pairs came to the cutoff before relying on it for this pack.
     section("L2.12", "THRESHOLD REVIEW", "A cut is only as good as the empty space around it.")
     if not pairs:
         show("Pairs", "none, nothing to measure")
@@ -408,6 +409,7 @@ def around(text, start, end):
 
 
 def version_status(name, text):
+    # We can describe the marks in this copy. We can't authenticate the signatures from plain text.
     def result(status, evidence, lines, strength, limitation, request=""):
         return {"file": name, "version_status": status, "evidence": evidence, "line_numbers": joined(lines),
                 "evidence_strength": strength, "limitation": limitation, "evidence_to_request": request}
@@ -533,6 +535,8 @@ def pair_relationship(p, texts, status, lines):
 
 
 def build_relationships(pairs, party_links, embedded, texts, status, lines, view):
+    # An amendment can sit inside the same file. Keep its location so a passage can be tied to the
+    # right paper.
     groups = [[pair_relationship(p, texts, status, lines)] for p in pairs if p["class"]]
     scores = {(p["file_a"], p["file_b"]): p for p in pairs}
     for link in party_links:

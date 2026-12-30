@@ -17,6 +17,8 @@ REVIEW_THRESHOLD = 0.80
 
 # 1. Keep only record numbers and file references from the register.
 def register_refs(content, row):
+    # Use the register's physical line numbers so the reviewer can find a mismatch in the original
+    # export.
     header_line = row["header_line"]
     text = decode_text(content, row["file_path"])[1]
     stream = StringIO(text, newline="")
@@ -58,6 +60,8 @@ def load_candidates():
 
 # 2. Allow only case and missing-extension differences. Never guess a similar ID.
 def reconcile(documents, references):
+    # Keep both directions. A row can point to a missing file, and a real file can have no register
+    # row.
     by_key = defaultdict(list)
     for name in documents:
         by_key[name.casefold()].append(name)
@@ -120,6 +124,7 @@ def shingles(text):
 
 
 def compare(documents):
+    # A draft banner changes the file hash. Comparing groups of words helps us spot the shared body.
     sequences = {name: shingles(text) for name, (_, text) in documents.items() if text}
     pairs = []
     checked = 0

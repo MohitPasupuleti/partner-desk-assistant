@@ -112,6 +112,7 @@ def test_redaction_marks():
 
 
 # 5. Undecoded is not empty; blank reference is not a missing file
+# If decoding fails, the bytes are still there. We need a different warning from a zero-byte file.
 def test_unknown_encoding_is_not_empty():
     documents = {"doc_1.txt": document(None, "UNKNOWN"), "doc_2.txt": document("", sha="b")}
     register = [(2, register_row(AGR_ID="A1", FILE_REF="doc_1.txt")),

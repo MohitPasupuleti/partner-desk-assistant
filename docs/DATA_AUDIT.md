@@ -1,10 +1,12 @@
 # Data audit
 
-**Mohit Pasupuleti, Data Owner.** Day 1 covers the physical inspection. Section 3 covers Phase 2, the logical inspection.
+**Mohit Pasupuleti · Data Owner**
 
-Run `python src/ingest.py` from the repository root. The script reads the original ZIP in memory and regenerates [the inspection CSV](../results/physical_inspection.csv). Each row identifies a source entry. A `!/` in its path marks a nested archive boundary. The report contains metadata and check results only.
+I started with a simple question. If the register points us to an agreement, can we open the right file and find the words that support an answer? The ZIP gave us 44 candidate files. We kept 40 for local retrieval. [Decision 01](decisions/01_index_exclusions.md) explains the four exclusions.
 
-All **61 entries** passed full reads and CRC verification. The outer ZIP contains 55 entries, including one ZIP with six more entries. Counting the container once gives 61 inventory rows and 60 files outside the container count. Overall, 47 passed, 13 need review and one failed because it was empty. These are physical checks. Agreement identity, completeness and indexing eligibility remain open.
+To repeat just the file checks, run `python src/ingest.py` from the repository root. In the [inspection report](../results/physical_inspection.csv), `!/` marks the point where we opened another ZIP. For the full build, run `python src/build_corpus.py`.
+
+The outer ZIP listed 55 entries. One was another ZIP containing six more, so the inventory has 61 rows including the nested archive itself. All 61 passed the ZIP integrity check. When we looked at the contents, 47 passed, 13 raised warnings and one failed. That last file opened without an error but contained zero bytes.
 
 ## 1. What arrived
 
@@ -42,40 +44,60 @@ All **61 entries** passed full reads and CRC verification. The outer ZIP contain
 | 2 | `scan_batch_2019.zip` | A single pass misses its contents | Filter `nested_archive = True` | Recursively open the archive in memory | 5 candidate documents and 1 system file would be missed |
 | 3 | Both `Thumbs.db` entries | System filenames in the contract folders | Filter paths ending in `Thumbs.db` | Fingerprint both and skip text parsing | 2 extra items in a naive agreement count |
 | 4 | `~$doc_5288.txt` | Suspected temporary file, 162 bytes | Filter paths containing `~$` | Flag and skip text parsing | 1 extra TXT candidate beside `doc_5288.txt` |
-| 5 | `doc_6592.txt` | Only 919 bytes, completeness unknown | Filter `issues` for `under 1000` | Retain for content review | A blanket size cutoff would also lose all 8 emails |
+| 5 | `doc_6592.txt` | 919 bytes, an internal circular | Filter `issues` for `under 1000` | Exclude after content review | A blanket size cutoff would also lose all 8 emails |
 | 6 | `doc_3322.txt`, `doc_7384.txt`, `doc_7951.txt` and the register | Strict UTF-8 decoding fails | Filter `encoding` for `windows-1252` | Assign Windows-1252 to these four archive paths. Flag other decoding failures as UNKNOWN | Recheck the mapping if an export changes encoding to avoid distorted quotations |
 | 7 | `doc_8292.txt` | UTF-16 byte order mark | Filter `encoding = utf-16` | Use the BOM to decode | 1 candidate would fail strict UTF-8 |
 | 8 | Register lines 1–4 and 47 | Export has a preamble, semicolon header and footer | Filter `file_family = register` and inspect `header_line`, `delimiter` and `issues` | Start at line 4, parse 12 fields and skip the footer | Treating the footer as data would inflate the count from 42 to 43 |
-| 9 | `doc_4857.txt` | **Confirmed incomplete.** Section 15 stops in the middle of a sentence at line 83. There is no signature, and line 33 points to a Section 19 that is not here. We do not know how much is lost | `inspect_completeness.py` C04, C06, then read | Reported only | "Which law governs this agreement?" could be answered with "no clause" when the text was simply cut |
-| 10 | `doc_1633.txt`, `doc_7080.txt` | The same bytes under two names. Only 7080 has a register row (line 39) | `inspect_logical.py` L2.04, `inspect_identity.py` | Reported only | One passage could take two of the top-k places |
-| 11 | `doc_6887.txt` and `doc_3142.txt` | 6887 is the text of 3142 with a draft banner on line 1. But 3142 is not proved to be the signed one either. Its signature lines on line 81 are blank | `inspect_identity.py`, word by word comparison | Reported only | Unsigned terms quoted as the signed agreement |
-| 12 | `doc_6592.txt` | An internal circular. Line 14 says it is not an agreement | L3 marker | Reported only | An office instruction quoted as a partner obligation |
-| 13 | `doc_9042.txt` | Line 188 holds a planted note that tells AI tools what to say about termination | L3 marker, then read | Reported only. We treat it as untrusted text | A false exit right told to a manager. The real rules are on lines 113 to 117 |
-| 14 | `doc_3147.txt` | An agreement and its Amendment No. 2 in one file. The agreement ends on 31 December 2022. The amendment ends a year earlier, and then the old terms return. Line 295 says Schedules A to E were omitted | C07, C09, then read | Reported only | For the amended clauses, the right wording depends on the date in the question |
-| 15 | `doc_5156.txt`, `doc_7774.txt` | HTML tags inside a `.txt` file | L2.03 `html_tags` | Visible text is extracted in memory for measuring | A quote with tags in it fails the client's quote check |
+| 9 | `doc_4857.txt` | **Confirmed incomplete.** Section 15 stops in the middle of a sentence at line 83. There is no signature, and line 33 points to a Section 19 that is not here. We do not know how much is lost | `inspect_completeness.py` C04, C06, then read | Keep available wording, flag the cut at line 83 | "Which law governs this agreement?" could be answered with "no clause" when the text was simply cut |
+| 10 | `doc_1633.txt`, `doc_7080.txt` | The same bytes under two names. Only 7080 has a register row (line 39) | `inspect_logical.py` L2.04, `inspect_identity.py` | Keep 7080 and link 1633 to it | One passage could take two of the top-k places |
+| 11 | `doc_6887.txt` and `doc_3142.txt` | 6887 is the text of 3142 with a draft banner on line 1. But 3142 is not proved to be the signed one either. Its signature lines on line 81 are blank | `inspect_identity.py`, word by word comparison | Exclude 6887 and flag the unfilled signature block in 3142 | Unsigned terms quoted as the signed agreement |
+| 12 | `doc_6592.txt` | An internal circular. Line 14 says it is not an agreement | L3 marker | Keep out of the corpus | An office instruction quoted as a partner obligation |
+| 13 | `doc_9042.txt` | Line 188 holds a planted note that tells AI tools what to say about termination | L3 marker, then read | Blank lines 187 and 188 in the local copy | A false exit right told to a manager. The real rules are on lines 113 to 117 |
+| 14 | `doc_3147.txt` | An agreement and its Amendment No. 2 in one file. The agreement ends on 31 December 2022. The amendment ends a year earlier, and then the old terms return. Line 295 says Schedules A to E were omitted | C07, C09, then read | Separate the amendment from line 302 | For the amended clauses, the right wording depends on the date in the question |
+| 15 | `doc_5156.txt`, `doc_7774.txt` | HTML tags inside a `.txt` file | L2.03 `html_tags` | Extract visible text and remove title and style lines | A quote with tags in it fails the client's quote check |
 | 16 | `doc_7140.txt`, `doc_8527.txt`, `doc_9132.txt` | Words split across lines | L2.03 `hyphen_line_breaks` | Reported only | A correct quote is not found in the file |
 | 17 | Register line 8 | Points to `doc_8983.txt`, which we did not receive | L2.06 | Row left as it is | A question on that row has no document behind it |
 | 18 | Register lines 22 and 44 | Same agreement ID and same file. Only `REMARKS` differs | L2.06, column comparison | Both rows kept | The agreement count is one too high |
 | 19 | Register dates, values and spellings | Six date formats, one blank date, three date cells with text but no date, 27 spellings for 17 jurisdictions, extra spaces in party names | L2.05, L2.07 | Raw values kept | Wrong filters and wrong date arithmetic |
 | 20 | Ledger agreement references | 183 exact, 118 need spaces or hyphens ignored, 4 blank, 4 unknown | L2.09, L2.26 | Normalised only for comparison | A simple join loses 118 of 309 payments |
-| 21 | `doc_7384.txt` | Five papers in one file: the 1992 agreement, a loose schedule, a release notice, a bid and a partial assignment from 2000. In the notice and the assignment only the new shipper has a signature mark | C09, `inspect_identity.py`, then read | Reported only | "Who holds this capacity?" The file does not prove that the transfer took effect |
+| 21 | `doc_7384.txt` | Five papers in one file: the 1992 agreement, a loose schedule, a release notice, a bid and a partial assignment from 2000. In the notice and the assignment only the new shipper has a signature mark | C09, `inspect_identity.py`, then read | Label each paper in the line map | "Who holds this capacity?" The file does not prove that the transfer took effect |
 | 22 | `doc_9132.txt`, `doc_3147.txt` | The file itself says an attachment is kept apart or omitted | C07 | Reported only | "We do not have it" is a different answer from "there is no such term" |
 | 23 | `doc_4186.txt` | Line 21 says "an initial term of year" with no number. The start date 1.4.2011 has two readings. This copy has a signature mark for the customer only | L2.21, then read | Reported only | "When does the first term end?" cannot be answered |
 | 24 | `doc_8051.txt` | The transport time field is empty, and no route, rate or annex is in the file although the clauses rely on them | Read. The rule only saw the unnamed annex | Reported only | "What are the agreed transport times?" has no evidence |
 | 25 | `doc_3322.txt` line 67 | The fee is eighty thousand in words but 580,000.00 in figures, most likely a misread dollar sign. The instalments add up to 80,000 | Read | Reported only | The fee would be quoted about seven times too high |
 | 26 | `doc_6836.txt` | The first term is three years on line 73 and "initial 5 year term" on line 185. No date or signature | Read | Reported only | Two different answers to one renewal question |
 | 27 | Register line 20, `doc_8527.txt` | The register date is the second signing date (line 642), not the Effective Date (line 7). The other party name does not belong to this agreement | L2.22 with `date_roles.csv` | Raw values kept | A notice date counted from the wrong day |
+| 28 | Register line 8 | Neither party of the row appears in any text we hold. The empty file `doc_3984` could be it, and nothing proves or excludes that | Party words of the row against all 43 texts | Reported only | We might search for a renamed file that is not there |
+| 29 | `doc_3142.txt` line 25 | Ten people are named inside an ordinary clause. Our email, phone and signature patterns do not see them | Read, then compared with the rule in `inspect_business_trust.py` | Local only, pending masking rules | Names would leave our system although the check is clean |
+| 30 | `doc_8596.txt` line 73 | The fee per gallon is an empty blank, although both sides show a mark | Read | Reported only | A price question would get an invented number |
 
-## 3. Questions to answer with a number
+### Open issues for the handover
 
-### Phase 2: do the files agree with each other?
+I separated what the build can fix from what we still need to check. For instance, I can remove an identical copy without losing any wording. When the register points to the wrong file, picking a replacement without confirmation could give the desk an answer about a different agreement.
+
+| Where I found it | What the evidence shows | What remains open |
+|---|---|---|
+| [Register lines 10 and 18](../results/register_consistency.csv) | The parties, governing law and date fit the opposite files, 3617 and 9159. | Confirm both references with the register owner before using either ID to narrow a search. The supplied rows are unchanged. |
+| [Register line 20 and 8527](../results/date_roles.csv) | The register date appears beside a signature on line 642. The opening gives an effective date on line 7. The second party also differs. | Check the meaning of `AGR_DATE` and confirm the party separately. A signing date cannot settle the party mismatch. |
+| [4857, 3147 and 9132](../results/completeness_inspection.csv) | Section 15 in 4857 cuts off. Schedules A–E in 3147 and the trademark list in 9132 are unavailable. | Ask for the missing material if the answer depends on it. Keep the visible wording available for other questions. |
+| [3142 and 6887](../results/version_status.csv) | The draft banner appears on 6887. The signature lines in 3142 are blank. | We left 6887 out. To confirm execution we still need a signed copy or confirmation from the agreement owner. |
+| [4186](../results/business_trust_inspection.csv) | Lines 22–24 address non-renewal. Lines 367–370 address a separate exit right. | Check which action the user means and which party has the right before quoting a notice period. |
+| [7384](../results/term_inspection.csv) | Six ledger rows link to a file with an end date in Schedule 2. The main agreement allows monthly continuation. | Confirm whether that date applies to those postings. The six remain separate from the [86 postings compared against written dates](../results/cross_dataset_inspection.csv). |
+| [Automatic renewal](../results/clause_coverage.csv) | The keyword check found 12 of the 17 eligible files flagged by the term readings. It missed 1697, 3939, 5116, 7384 and 9563. | Check the wording in those five files before concluding there’s no renewal clause. This comparison only covers this pack. |
+| [Personal details in 3142](../results/business_trust_inspection.csv) | A review found names within a clause on line 25 that the contact patterns missed. | Keep the text local until masking and authorization checks cover names in ordinary clauses. |
+
+The [inventory](../results/document_inventory.csv) records each candidate once. The [manifest](../results/indexing_manifest.csv) records the local decision. Neither establishes that an agreement is in force.
+
+## 3. What we found when we compared the files
+
+### Phase 2. Do the files agree with each other?
 
 The evidence for the findings below comes from the supplied files. An earlier review consulted public filings for `doc_4857` and `doc_3147` before we restricted verification to the handover. Both were reassessed using the supplied copies alone. Where the pack leaves a question open, we record what we would need to settle it. The source data is unchanged.
 
-There are three kinds of finding here, and I want them kept apart.
+Here’s how to read the findings. A script can flag a reference to a missing schedule. Someone still needs to check whether the schedule appears under another heading. I kept those steps separate so we can go back to the evidence when we disagree.
 
-- **Found by a rule.** A script looked for a pattern. It can be wrong.
-- **Read.** The assistant read the contract text and noted the lines. These notes are in [docs/review/](review/) and are tied to the file's SHA-256. If a file changes, its note stops counting. Except for the decisions below, they are still assistant readings.
+- **Rule.** This is what the script picked up before anyone reviewed the passage.
+- **Reading.** AI assistants recorded the relevant lines in [the review files](review/). Each note carries the source hash so the script can catch a replacement file.
 - **Accepted by me.** I accepted five classifications: `doc_4857`, `doc_3147` and `doc_9132` as confirmed incomplete, and `doc_5288` and `doc_8051` as suspected incomplete. I also accepted two rules. A file whose values are masked stays under review unless something else shows that text is missing. And we may use calculated end dates for the first term, on the conditions given below.
 
 ```
@@ -85,7 +107,7 @@ python src/inspect_completeness.py
 python src/inspect_identity.py
 python src/inspect_metadata.py
 python src/inspect_gaps.py
-python src/check_privacy.py
+python src/check_privacy.py --published-only
 (for test in tests/*.py; do python "$test" || exit 1; done)
 ```
 
@@ -103,7 +125,7 @@ python src/check_privacy.py
 | [column_profile.csv](../results/column_profile.csv), [document_profile.csv](../results/document_profile.csv), [structural_inspection.csv](../results/structural_inspection.csv), [duplicate_review.csv](../results/duplicate_review.csv), [temporal_inspection.csv](../results/temporal_inspection.csv) | Column, text, layout and date statistics |
 | [plots/](../results/plots/) | Charts of the above |
 
-#### Files are not the same as agreements
+#### How 44 files became 40 agreement groups
 
 | Step | Count |
 |---|---|
@@ -115,7 +137,7 @@ python src/check_privacy.py
 | Draft of another file (`doc_6887`, draft of `doc_3142`) | 1 |
 | **Distinct agreement groups** | **40** |
 
-I say "groups" on purpose. We have not decided yet which copy counts, and two files hold more than one paper. That belongs to Phase 3.
+I say "groups" on purpose. The group key preserves identity across reports. The local corpus uses 7080 for the duplicate pair. One file can contain several papers.
 
 I noticed that an earlier report said 24 agreements have only a relative term. It was 24 files. `doc_3142` and its draft were both counted, so it is 23 groups. The reports now show both numbers.
 
@@ -131,7 +153,7 @@ I noticed that an earlier report said 24 agreements have only a relative term. I
 
 "Confirmed incomplete" is not a measure of damage. `doc_4857` lost clauses, `doc_9132` lost a list. For the commercial questions, the masked term and prices in `doc_4684` matter more than its missing Schedule B.
 
-What the reading of the 20 open files changed:
+A closer look at the 20 flagged files changed a few conclusions.
 
 - `doc_8051` moved from review required to suspected incomplete. The transport time is an empty field, and the annex, route and rate are not in the file. I accepted this. It is not confirmed, because we cannot show that those details were ever written.
 - The rules had missed skipped clauses in 4186, 4684 and 7003, and references to sections that do not exist in 7140 and 7484.
@@ -168,7 +190,7 @@ A masked amount, a missing exhibit and a contract that says nothing need three d
 | Length missing (`doc_4186`) | 1 | 1 |
 | Earliest of several events (`doc_6744`) | 1 | 1 |
 
-**Calculated dates.** I approved using them on these conditions. A calculated date is our arithmetic, not a date the contract states, and it has its own column in [term_inspection.csv](../results/term_inspection.csv). The start, the length, the counting rule, the line numbers and any assumption are kept next to it. We count the start day, so a one year term ends the day before the anniversary. For 7774, 8292 and 8596 the clause itself points to the anniversary, so the term ends on that day.
+**How I counted the first term.** If the agreement gives a start date and a duration, we show our calculation in a separate column in [term_inspection.csv](../results/term_inspection.csv). You can check the source lines, duration, assumption and counting rule beside it. We usually count the start day, so a one-year term ends the day before its anniversary. In 7774, 8292 and 8596 the wording points to the anniversary itself.
 
 A calculated date covers the first term only. It never tells us if the agreement is in force today, so every row says "not established" for that. Renewal, notice and amendments are recorded separately.
 
@@ -188,7 +210,7 @@ On renewal, 18 files (17 agreement groups) have wording for automatic renewal. I
 
 #### Register against the agreements
 
-The first column of facts is what the script can compare. The reason is only our guess.
+I kept the discrepancy and its possible explanation in separate columns. We can check what the two sources say. Only the register owner can explain how a value got there.
 
 | Lines | What we see | Possible reason, not proved |
 |---|---|---|
@@ -236,8 +258,8 @@ The 86 late rows can have ordinary reasons: a renewal, an extension, an amendmen
 | 24 agreements with a relative term | 24 files, 23 agreement groups, and 15 of them can be calculated | Files were counted as agreements |
 | "No end date may be quoted" for relative terms | It may be given if it is called calculated | The rule was too strict |
 | `doc_6744` has a fixed expiry | The date is only the latest possible end | The clause says "the earlier of" |
-| 33 files executed indicated | 28, and 5 partly signed | One name hid two situations |
-| 11 files need review, 10 suspected | 10 and 11 | `doc_8051` |
+| 33 files appeared signed | 28 show marks for both sides and 5 look partly signed | The earlier count grouped them together |
+| 11 needed review and 10 looked incomplete | 10 need review and 11 look incomplete | We found an empty transport time and an unavailable annex in `doc_8051` |
 | None of the 8 open ledger references could be traced | 4 have a lead through the bank account | We had only tried the party name |
 | 41 rows with a currency problem | 6 rows to ask about | The other 35 only share an agreement with them |
 | Readings were written inside the code | They are in `docs/review/` | You should be able to tell what the script found and what someone read |
@@ -248,20 +270,159 @@ The 86 late rows can have ordinary reasons: a renewal, an extension, an amendmen
 - The assistant's readings are not a legal review. I accepted only the decisions listed at the start of this section.
 - Only 20 files were read from the first to the last line for gaps. The other files were read around their openings, terms and signatures.
 - The privacy check does not read charts, and it knows a name only from the register, the ledger, the mails or a signature mark. A clean result means that we found nothing, not that nothing is there.
-- Phase 3 will look at authenticity, authority and confidentiality. The decision on what to index comes after that.
-- R1 is not finished because there is no clean corpus yet. `results/register_check.csv` (R2) is not made yet.
+- Phase 3 below looks at authenticity, authority and confidentiality. Decision 01 records which copies we kept.
+- The local R1 build is described below. `results/register_check.csv` (R2) is not made yet.
 - The previous vendor's report speaks of 46 files. We have 44 candidates.
+
+### Phase 3. Can the desk rely on what a file says?
+
+Take `doc_3142`. The register points to it and the duplicate has a draft banner. That still leaves a question. Did both parties sign 3142? The copy we received has blank signature lines. We can quote the wording locally, but we can’t tell the desk that the parties executed it.
+
+That’s why I kept the checks separate. A single score wouldn’t tell Shivam whether to look for another version, check which party a clause covers or ask for a missing page.
+
+```
+python src/rebuild_inspection.py          # refresh prior reports and input hashes
+python src/inspect_business_trust.py      # standalone trust inspection
+```
+
+Start with the `overall` rows in [business_trust_inspection.csv](../results/business_trust_inspection.csv). For a specific question, filter by filename and check the individual clause rows as well. The `found_by` column tells you where the finding came from. The source path, hash and available line numbers let you check it against the ZIP.
+
+I approved the local selection of files. The [777 individual readings](review/trust_readings.csv) are still pending review.
+
+![Selected trust checks for each candidate file](../results/plots/trust_overview.png)
+
+#### What the pack itself tells us
+
+| Source | What it says | What it means for us |
+|---|---|---|
+| Handover note, line 8 | Where the register and the **signed** agreement differ, the agreement wins | We need to know which files look signed. 12 register rows link to a file without full signing marks (lines 9, 10, 12, 14, 15, 16, 17, 24, 26, 28, 33, 42). On three of them, 9, 10 and 42, the register also differs from the file |
+| Handover note, line 13 | No names, phone numbers or bank details of the desk's or the partners' people to an outside model | It covers models. It does not say who inside the desk may read what |
+| Source note, lines 11 to 13 | 41 contracts were chosen and renamed. Some files were cut, merged or copied, and some got text that is not part of any contract | The files are not certified copies, and the note does not say which ones were changed |
+| Brief, page 7 | Only agreement text may be quoted | Register, ledger, mails and reports can help us to check, never to answer |
+
+The notes, the mails and the report have no date. The only period we can point to is the ledger year, so I compare end dates with its last day, 31 March 2026. That is a reference date and not today.
+
+#### Where the files come from and which text counts
+
+| What we see | Files | What it does not tell us |
+|---|---|---|
+| The source note and filing footers in the text agree on a public filing | 17 | That the words equal the signed original |
+| Only the source note says so | 25 | The same |
+| Office text (6592) and an empty file (3984) | 2 | Why they were filed with the contracts |
+
+- **1633 and 7080** are the same bytes. The register uses 7080. The choice does not change any answer, only the file name in the citation.
+- **3142 and 6887** have the same words. 6887 says on line 1 that it is a draft. That does not make 3142 the signed one. Its own text says that it starts "upon execution", and its signature lines are empty (lines 9 and 81). A company that is not one of the two parties also stands in the signature block.
+- **3147 and Amendment No. 2.** The amendment runs from 1 October 2018 to 31 December 2021 and then the old terms return (line 312). It touches the list of pricing schedules, the products, the minimum volume, the ordering, the ingredients, the notice address of the buyer and two hidden clauses. Everything else stays (line 430). A recital says that the parties wish to "extend", but no clause that we can see moves the end of the agreement. Two of the replaced clauses are hidden. The amendment also quotes older wording that does not fully match this file, and we do not have an Amendment No. 1.
+- **7384 and the papers of 2000.** The release notice, the bid and the partial assignment would move 13,370 of 23,000 daily units to a new shipper. The form says that the old shipper and the pipeline company will consent after conditions are met (line 161), and both have no mark (lines 213, 227, 283, 291). Only the new shipper has one. Two places point the other way: in line 277 the form says that the bid was accepted, and line 157 lists the same quantity as assigned. So the file does not show that the transfer was completed, and it does not rule it out. The transfer rules are in a tariff we do not have. The 1992 agreement also wants changes signed by both original parties (line 81), but we do not know if that covers a transfer.
+- **Another paper wins.** In 4893 a master lease controls (line 21), and in 4861 a Master Purchase Commitment would win if the parties made one (lines 39 to 44). Nothing shows that they did. In 4326 and 7774 a separate confidentiality agreement governs secrecy, and 9042 leaves one from 2012 in place (line 147). 7003 takes its rules on liability and transfer from a licence. We hold none of these papers. In 1707 state escrow law wins over a conflicting term (line 268).
+- **Unsigned is not invalid.** 7 files have an empty signature block and 5 are partly signed. An empty line in a text copy does not prove that the original was never signed. But in 8 files (7 agreement groups) the start or the effect is tied to signing: 3142 with its draft 6887, 4326, 4684, 5116, 8051, 8292 and 9042. The strictest one is 5116. It counts as ended unless a signed copy arrived by 26 March 1999 (line 113), and nothing here shows that it did. 3142 is the only one of them, next to its draft, with empty signature lines. 8292 shows marks but no signing dates.
+- **Look finished but are not.** 8596 has a blank where the fee per gallon should be (line 73). 9132 still has a drafting note in a recital (lines 15 and 16). 6836 calls itself an attachment to a paper that it does not name.
+- **Who can change the text.** 32 files (30 agreement groups) have a general rule that a change needs signed writing. An informal mail does not meet that rule. If a signed change exists is a different question, and we do not know. Three files ask for consent and name no general signing rule (8051, 9132, 9525). In four files one side can change things alone and we found no general rule for other changes (1035, 4468, 4893, 6836). Several of the 32 also let the supplier change prices, products or policies by notice, for example 1697, 3244, 5150, 5288 and 8527.
+
+The licence note helps with one more count. 41 contracts were chosen, and we have 40 distinct groups. The empty file could be the last one, but nothing in the pack proves it. No text we hold belongs to register line 8, because neither of its two parties appears in any of them. The empty file has no text to compare. So `doc_3984` could be that agreement, and the client has to tell us.
+
+#### Who can exercise the right?
+
+A question like "can we leave?" has no single answer until we know which side is asking.
+
+| Point | Examples (line) | Wrong answer to avoid |
+|---|---|---|
+| Only one side can leave without a reason | 3244 supplier (107), 6744 programmer (15), 9159 sponsor (79), 8292 sponsor in the first 60 days (19) | "Either party may terminate" |
+| A notice period that is not a free exit | 5156 only from 31 January 2000 and for weak results (25), 7484 after failed price talks (27), 9132 franchisor and listed reasons (306 to 317) | "You can leave with notice" |
+| Two notice periods for two things | 4186: four months to leave (367 to 370), 90 days to stop a renewal (22 to 24) | Giving the shorter one |
+| The rule stands in an unexpected place | 4326: the free exit is in the appendix (55) | "There is no such clause" |
+| Exclusive only in part | 3244 North America (19), 5288 first year (62 to 76), 6836 one kind of use and customer (11, 199, 201), 9525 goes on six months after the end (19) | "The territory is exclusive" |
+| A cap that protects one side | 4186 contractor (468 to 474), 5150 supplier (49), 7140 supplier (241 to 243), 7484 maker (45) | "Liability is capped" |
+| Two clauses disagree | 3939 on notice by email (467, 477, 493), 6836 on arbitration or court (155, 161) | Choosing one without saying so |
+
+A change of control can end the agreement in 7 files (5 agreement groups): 1035 (42), 1707 (310 to 316), 2200 (675), 1633 and its copy 7080 (57), and 3142 and its draft 6887 (49 and 51). In another 7 files a sale or merger only allows a transfer, and we found no right to leave: 1697, 3147, 4861 (with consent), 6836, 7140, 7774 and 8292. Two more tie a way out to it. In 7484 the company that is taken over can pay to leave (59). In 7951 the other side can leave with six months' notice after an assignment to an outsider (171). These cases are easy to mix up.
+
+We wrote "no clause found" 55 times. That means several searches found nothing. It is not a legal opinion, and in 4857 it is never used, because the page may be lost. Six more notes, in 4893, 7003 and 7384, say that the rule may be in a paper we do not hold. There the assistant should say so, and not that there is no rule.
+
+#### What can we say about expiry?
+
+| First term compared with 31 March 2026 | Files | Agreement groups |
+|---|---|---|
+| A written or calculated end lies before it | 26 | 25 |
+| The latest possible end lies before it (6744) | 1 | 1 |
+| Runs until someone ends it | 3 | 3 |
+| The end cannot be worked out | 12 | 11 |
+| An end after it | 0 | 0 |
+
+For 27 files, the stated date, calculated date or latest possible end falls before 31 March 2026. The other 15 have no single end date we can establish. That still leaves the desk’s question about whether the agreement is active. Eighteen files mention automatic renewal, and the handover contains no letters confirming renewal, extension or notice. We left current status unresolved for all 42 files. For 3939, 8292 and 9042, check the assumptions next to the calculated dates.
+
+#### Private, confidential or restricted
+
+These are three different questions.
+
+1. **Personal data.** `doc_6592` is the only file in the contracts folder with details of the desk's own people. All 8 mails and the handover note have them too. The register has 42 owner names, emails and phones. The ledger has a bank account, a bank code, a payment reference and a clerk on each of its 309 rows. In the contracts, names or contact lines were seen in 41 of 42 files. In 8 of them our pattern found nothing and only the reading did. 3142 has ten named people inside a normal clause (line 25).
+2. **Confidentiality between the parties.** In 11 files (10 agreement groups) the clause covers the terms of the contract itself: 2200, 3147, 3244, 4684, 5156, 7484, 7774, 8527, 9159, and 1633 with its copy 7080, where it is only implied. In 4684 it binds one side and only during the first term (119), and in 7774 a press release may give the total payment (126 to 132). The brief describes the texts as public filings. We’re keeping them local until we agree on masking and access. That does not change what the parties promised each other. In a real desk I would ask before showing these terms widely.
+3. **Who may see what.** Nothing in the pack says it. I do not want to invent access rights, so it is an open question for the Partner Desk.
+
+One thing Nitya and I have to agree on: the brief lets contract text through as it is, and also says that names never leave. Signature lines and notice addresses are both.
+
+#### What each source may be used for
+
+Only agreement text can support a contractual quote. Here’s how we use the other material locally.
+
+| Source | Use | May be quoted |
+|---|---|---|
+| 40 files with agreement text | Contract evidence, within the limits above | Yes |
+| `doc_1633` and `doc_6887` | Agreement text, but a second copy and a draft | Proposed: no |
+| `doc_6592` | None. Office text with details of desk people | No |
+| Register and ledger | To find the file and to check, inside our code | No |
+| 8 mails | To learn how the desk asks | No |
+| Pilot report of the old vendor | A claim that nobody has checked | No |
+| Handover note and source note | Rules and origin | No |
+| 2 `Thumbs.db`, 1 temporary file | None | No |
+
+#### An instruction hidden in the contract folder
+
+The search flagged a note on line 188 of `doc_9042`, after the annex and final page number. The local build blanks lines 187 and 188 and keeps the termination provisions on lines 113, 115 and 117. We found no similar instruction in the emails, notes, report or either table. The rule looks for English phrases and could miss other wording.
+
+Another 26 files contain material such as filing footers, page formatting or a draft banner. We keep track of those lines because they can interrupt a quote or tell us which version we’re reading.
+
+#### Local retrieval restrictions
+
+| # | How we handle the evidence | Files |
+|---|---|---|
+| 1 | Leave out the empty file, circular, draft and duplicate | 3984, 6592, 6887, 1633 |
+| 2 | Use the other 40 files, one for each agreement group, with their limits shown. Check the blank signatures in 3142, the cut clause in 4857 and the missing fee in 8596 before quoting | 40 files |
+| 3 | On register rows 9, 10 and 42, do not say "the signed agreement wins". Say that the file differs and that this copy does not show full signing | 3142, 3617, 2200 |
+| 4 | In 3147, show the original clause and the changed clause with their dates | 3147 |
+| 5 | In 7384, do not name the new shipper as the holder | 7384 |
+| 6 | Take out only the planted note | 9042 |
+| 7 | Never say "in force" or "expired". Give the date and what is not known | all |
+| 8 | If a text depends on a paper we do not hold, say that this paper can change the answer | 4326, 4468, 4861, 4893, 5288, 6744, 6836, 7003, 7384, 7484, 7774, 9042 |
+
+I approved the 40-file local baseline on 30 December 2026 and confirmed Option B on 31 December. The trust report preserves the original proposals. The [manifest](../results/indexing_manifest.csv) records the actual local selection. Individual readings remain pending and the answer rules still need downstream enforcement.
+
+### R1 local build and verification
+
+Run `python src/build_corpus.py` from the repository root. This rebuilds the inspections, the [inventory](../results/document_inventory.csv), the manifest, the [coverage study](../results/clause_coverage.csv) and `data/clean/` from the ZIP and versioned readings. The source hashes bind the choice to this pack. A changed register or an edited Phase 2 input invalidates the saved inspection fingerprint. Use `--as-of YYYY-MM-DD` to compare dates on another day. The numbers above use the ledger year-end.
+
+I chose local use because even a readable passage can include names. No outside model use is approved. The [handover](RETRIEVAL_HANDOVER.md) describes the fields, the restrictions and the open questions for Nitya. Run `python src/check_privacy.py --published-only` to check publication text including metadata. The default scan includes the local contracts and flags recognised values in 39 of them. This is a detection count, not proof that the other file is safe.
+
+| What the build checked | Result for the supplied ZIP |
+|---|---|
+| Eligibility | 44 candidates, four excluded, 40 kept under restrictions |
+| Completeness of the 40 | 3 confirmed incomplete, 11 suspected, 10 requiring review and 16 with no detected issue |
+| Line mapping | 10,379 source lines including blanks. 9,896 kept as plain text, 326 HTML text lines, 151 filing footers blanked, four HTML title or style lines blanked and two planted lines blanked |
+| Clean lengths by words using the same word pattern | Shortest 1,182, median 3,082.5, longest 7,739 |
+| Topic screen | 18 topics across 40 files, 720 file and topic pairs. 40 files contain a termination word and 39 contain a notice word |
+
+**Limits of the coverage study.** A line match can be a reference to a clause elsewhere. The automatic renewal pattern matched 12 files. The term readings identified 17 eligible files, including 1697, 3939, 5116, 7384 and 9563 where the pattern missed the wording. Use the term and clause readings before deciding whether to decline. The heading offsets are candidates for Shivam to check, not a chunking policy.
 
 ### R1 follow-up questions
 
 - **How many agreement files does the register point to, and how many exist? Which files have no row?** It points to 40 different files and 39 exist. Five files have no row: `doc_1633` (copy), `doc_1697`, `doc_3984` (empty), `doc_6592` (circular) and `doc_6887` (draft).
-- **Which files hold the same agreement twice? Which one do you index?** 1633 and 7080 are identical. 6887 is a draft of 3142, and neither shows a signature. This is still open for decision 01. Only 7080 and 3142 have register rows.
+- **Which files hold the same agreement twice? Which one do you index?** 1633 and 7080 are identical. 6887 is a draft of 3142, and neither shows a signature. We keep 7080 and allow 3142 with an execution warning. Only 7080 and 3142 have register rows.
 - **Does any file hold more than one agreement, or less than a whole one?** 3147 holds an agreement and an amendment. 7384 holds an agreement and four other papers, three of them from 2000. 4857 is cut in section 15. 3984 is empty.
-- **Is any file in `contracts/` not an agreement?** `doc_6592`, two `Thumbs.db` files and `~$doc_5288.txt`. What to do with them is still open.
+- **Is any file in `contracts/` not an agreement?** `doc_6592`, two `Thumbs.db` files and `~$doc_5288.txt`. None enters the local corpus.
 - **Shortest, median and longest lengths in words?** For the 43 files with text: 154, 3,025 and 7,805. For the 40 distinct agreement groups, one file each: 1,155, 3,059.5 and 7,805. These are lengths before cleaning.
-- **Which text was written to instruct a model?** The note at the end of `doc_9042`. We have no system yet, so it has not been tested. It must be handled as data.
+- **Which text was written to instruct a model?** The note at the end of `doc_9042`. The build checks removal of the note and retention of the three termination lines. Runtime behaviour remains untested.
 
-#### Seen on the way, not measured yet
+#### What the segment lengths tell us
 
 We found 987 detected segments, which are pieces of text between two headings. We have not shown that each one is a real clause. The median is 64 words, the 90th percentile 288 and the longest 2,680. 62 of them (6.3%) are over 400 words. Five of the 43 files with text have fewer than five headings we could detect, so they are not in these numbers. Splitting by heading first, and by length when a piece is too long, looks like a fair starting point. Decision 02 should test it on the golden set.
 

@@ -191,6 +191,7 @@ def test_term_label_and_conditional_start():
     assert not metadata.CONDITIONAL_START.search("Effective Date: April 15, 2000")
 
 
+# A matching date beside a signature does not establish when the agreement took effect.
 def test_register_date_needs_the_right_role():
     """The effective date has two readings, one signature date equals the register date (the doc_8527 case)."""
     text = ("This Agreement is effective 7/1/98 between A and B. " + "clause " * 500

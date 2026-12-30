@@ -66,6 +66,7 @@ def leaks(text, private):
         if kind == "phone":
             hits = len({value[-10:] for value in values} & digits)
         else:
+            # A single word may also be ordinary prose. Keep its original case to reduce false alarms.
             place = text if kind == "one-word cell" else folded
             hits = sum(value in place and bool(re.search(rf"(?<!\w){re.escape(value)}(?!\w)", place))
                        or value.isdigit() and len(value) >= 9 and value in joined for value in values)
@@ -76,13 +77,15 @@ def leaks(text, private):
 
 def given_files():
     """Files named on the command line. A wrong path must not look like a clean result."""
-    paths = [Path(name) for name in sys.argv[1:]]
+    paths = [Path(name) for name in sys.argv[1:] if name != "--published-only"]
     if lost := [path.name for path in paths if not path.is_file()]:
         raise SystemExit(f"Not found, so not checked: {', '.join(lost)}")
     return paths
 
 
 def main():
+    # Build the list of values in memory. Print only the type of match and the file that needs
+    # review.
     extra, texts = given_files(), []
 
     def collect(row, content):
@@ -100,6 +103,15 @@ def main():
         show(f"Values looked for, {kind}", len(values))
     paths = [path for folder in FOLDERS for path in sorted((ROOT / folder).rglob("*"))
              if path.suffix in TEXT_FILES]
+    if "--published-only" in sys.argv:
+        # The clean texts are private inputs. Still check the manifest and all sidecars.
+        local = ROOT / "data/clean/contracts"
+        ignored = (ROOT / ".gitignore").read_text().splitlines()
+        if "data/clean/" not in ignored or local.is_symlink():
+            raise SystemExit("Check local corpus isolation first")
+        public = [p for p in paths if not (p.parent == local and re.fullmatch(r"doc_\d+\.txt", p.name) and not p.is_symlink())]
+        show("Local agreement texts outside publication scope", len(paths) - len(public))
+        paths = public
     paths += extra + [path for path in (ROOT.parent / "DECISION_JOURNAL.md", ROOT / "README.md") if path.is_file()]
     bad = {path.name: found for path in paths if (found := leaks(path.read_text(encoding="utf-8", errors="replace"), private))}
     show("Files scanned", len(paths))
