@@ -30,6 +30,11 @@ Copy one block per member. Each member fills and commits their own block.
 Day 1 work covers recursive ZIP inspection in `src/ingest.py`, the file inventory in
 `results/physical_inspection.csv` and the initial findings in `docs/DATA_AUDIT.md`.
 
+Phase 2 covers the logical inspection: which files are whole, which ones repeat, how each agreement
+ends, and where the register and the ledger disagree with the contracts. The results are in
+`docs/DATA_AUDIT.md`, section 3. AI agents read the contracts and reviewed the work. I decided what to
+accept, and `docs/review/` shows which classifications I accepted.
+
 | Field                                         | Entry                                                                                                                                    |
 | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
 | Role                                          | Data Owner (R1 and R2)                                                                                                                   |

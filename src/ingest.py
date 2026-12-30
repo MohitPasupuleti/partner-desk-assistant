@@ -23,15 +23,22 @@ CSV_HEADERS = {
 
 
 # 2. Inspect text and CSV structure without exporting source values.
-def decode_text(content):
+WINDOWS_1252_FILES = {
+    "partner_desk_handover/contracts/doc_3322.txt",
+    "partner_desk_handover/contracts/doc_7384.txt",
+    "partner_desk_handover/contracts/doc_7951.txt",
+    "partner_desk_handover/register/agreement_register_export.csv",
+}
+
+
+def decode_text(content, file_path=""):
     if content.startswith((b"\xff\xfe", b"\xfe\xff")):
         return "utf-16", content.decode("utf-16")
     if content.startswith(b"\xef\xbb\xbf"):
         return "utf-8-sig", content.decode("utf-8-sig")
-    try:
-        return "utf-8", content.decode("utf-8")
-    except UnicodeDecodeError:
-        return "cp1252 (fallback)", content.decode("cp1252")
+    if file_path in WINDOWS_1252_FILES:
+        return "windows-1252", content.decode("windows-1252")
+    return "utf-8", content.decode("utf-8")
 
 
 def check_csv(text, row):
@@ -69,10 +76,17 @@ def check_csv(text, row):
         if expected and header != expected:
             row["issues"].append("unexpected CSV header")
             return
+        footer_line = 0
         for fields in reader:
             line_number = start + reader.line_num
+            if footer_line and any(field.strip() for field in fields):
+                # The marker was not the last row, so it damaged the table. Count it as a bad row.
+                row["issues"][footer_issue] = f"line {footer_line}: report marker inside the data"
+                row["invalid_rows"] += 1
+                footer_line = 0
             if len(fields) == 1 and "END OF REPORT" in fields[0].upper():
                 row["issues"].append(f"line {line_number}: report footer skipped")
+                footer_line, footer_issue = line_number, len(row["issues"]) - 1
                 continue
             if not any(field.strip() for field in fields):
                 issue = "empty row"
@@ -115,14 +129,13 @@ def check_format(content, row):
         issues.append("ZIP content with text extension")
         return
     try:
-        encoding, text = decode_text(content)
-    except UnicodeError:
+        encoding, text = decode_text(content, row["file_path"])
+    except UnicodeDecodeError as error:
         row["encoding"] = "UNKNOWN"
-        issues.append("decoding failed")
+        row["format_status"] = "WARNING"
+        issues.append(f"{error.encoding} failed at byte offset {error.start}")
         return
     row["encoding"] = encoding
-    if encoding.startswith("cp1252"):
-        issues.append("UTF-8 failed, verify fallback")
     if "\x00" in text:
         issues.append("unexpected null bytes")
         return
@@ -135,14 +148,14 @@ def check_format(content, row):
 
 
 # 3. Read each member fully so zipfile verifies its CRC. Keep nested paths.
-def inspect_archive(archive, rows, prefix="", family=""):
+def inspect_archive(archive, rows, prefix="", family="", visit=None):
     for entry in archive.infolist():
         if entry.is_dir():
             continue
         path = PurePosixPath(entry.filename)
         row = {
             "file_path": prefix + entry.filename,
-            "file_family": family or (path.parent.name if len(path.parts) > 2 else "root"),
+            "file_family": family or (path.parts[1] if len(path.parts) > 2 else "root"),
             "extension": path.suffix.lower(),
             "size_bytes": entry.file_size,
             "nested_archive": bool(prefix),
@@ -161,7 +174,9 @@ def inspect_archive(archive, rows, prefix="", family=""):
             if row["extension"] == ".zip":
                 print(f"  Opening nested ZIP in memory: {entry.filename}")
                 with zipfile.ZipFile(BytesIO(content)) as nested:
-                    inspect_archive(nested, rows, row["file_path"] + "!/", row["file_family"])
+                    inspect_archive(nested, rows, row["file_path"] + "!/", row["file_family"], visit)
+            elif visit is not None:
+                visit(row, content)
         except (OSError, EOFError, RuntimeError, zipfile.BadZipFile, zlib.error) as error:
             if "Bad CRC" in str(error):
                 row["crc_status"] = "FAIL"
@@ -210,8 +225,8 @@ def print_inspection(rows):
 
     print("\nL1.09  Format checks: ZIP structure, text decoding, nulls and CSV schema")
     print("  Format results:", dict(Counter(row["format_status"] for row in rows)))
-    print("L1.10  Decoders used:", dict(Counter(row["encoding"] for row in rows)))
-    print("  Review fallback decodes before relying on the wording.")
+    print("L1.10  Encoding observations:", dict(Counter(row["encoding"] for row in rows)))
+    print("  Windows-1252 is assigned by source path. UNKNOWN means strict decoding failed.")
     print("L1.11  CSV structure: headers, delimiters, quoting and field counts")
     for row in rows:
         if row["extension"] != ".csv":
