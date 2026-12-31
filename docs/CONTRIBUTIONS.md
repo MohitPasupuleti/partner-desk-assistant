@@ -12,6 +12,13 @@ Marks are individual. Each member's marks rest on that member's own commits, rev
 
 ## Roles
 
+| Member | Responsibility | Decision records |
+|---|---|---|
+| Mohit | Data | 01, 05, 09 |
+| Shivam | Retrieval | 02, 06, 10 |
+| Kunal | Evaluation | 03, 07, 11 |
+| Nitya | Flow and safety | 04, 08, 12 |
+
 | Role                  | Owns in code                                                     | Requirements | Decisions in `docs/DECISIONS.md`                                       |
 | --------------------- | ---------------------------------------------------------------- | ------------ | ---------------------------------------------------------------------- |
 | Data Owner            | Ingest, the data audit, the register check                       | R1, R2       | 1, 5 and 9: which files and register rows can be trusted               |
@@ -27,18 +34,21 @@ Copy one block per member. Each member fills and commits their own block.
 
 ### Mohit Pasupuleti (@MohitPasupuleti)
 
-Day 1 work covers recursive ZIP inspection in `src/ingest.py`, the file inventory in
-`results/physical_inspection.csv` and the initial findings in `docs/DATA_AUDIT.md`.
+I started by checking what was actually in the ZIP. Five candidate agreements were inside a second archive. That’s why [ingest.py](../src/ingest.py) opens each archive in memory and keeps the full path in the [file inventory](../results/physical_inspection.csv).
+
+Next I compared the register with the contracts. For example, the date on register line 20 appears beside a signature in `doc_8527`. The opening gives a different effective date. The [audit](DATA_AUDIT.md) explains how we kept those dates separate. AI assistants helped review the text. [The reading files](review/) distinguish the classifications I accepted from the ones still awaiting review.
+
+For Day 2 I kept one file per agreement group. The [manifest](../results/indexing_manifest.csv) explains the four exclusions. The [build](../src/build_corpus.py) keeps the original line numbers so Shivam can check a quote against the handover. Nitya and I still need to agree on masking before any text goes to an external model.
 
 | Field                                         | Entry                                                                                                                                    |
 | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| Role                                          | Data Owner (R1 and R2)                                                                                                                   |
+| Role                                          | Data Owner. R1 covers the [corpus build](../src/build_corpus.py) and [audit](DATA_AUDIT.md). R2 is still open. |
 | Pull requests I wrote                         | Pending                                                                                                                                  |
 | Pull requests I reviewed                      | Pending                                                                                                                                  |
-| Decision records I own, in `docs/decisions/`  | 01 (index exclusions), 05 (register contradictions), 09 (register trust)                                                                 |
-| One decision I took, and the number behind it | Flag every nonempty file under 1,000 bytes for review. Eight of the ten matches are desk emails, so size alone is a poor exclusion rule. |
+| Decision records I own, in `docs/decisions/`  | [01](decisions/01_index_exclusions.md) covers index exclusions. [05 and 09](DECISIONS.md) cover contradictions and register trust. |
+| One decision I took, and the number behind it | I kept 40 files for local retrieval. Only 16 of those 40 had no completeness warning. Dropping the other 24 would also remove usable clauses. [Evidence](../results/document_inventory.csv) |
 | One thing I got wrong, and what it taught me  | Pending personal reflection                                                                                                              |
-| My chapter in the video                       | Planned chapter 2. Show three repairs before and after, then compare one conflicting register row with its agreement.                    |
+| My chapter in the video                       | Minutes 1 to 3. I’ll show the nested ZIP, the duplicate pair and the note removed from 9042. Then I’ll compare register line 20 with the opening and signature dates in 8527. |
 
 ### Shivam Singh (Shiv-25-AI)
 

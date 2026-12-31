@@ -1,3 +1,7 @@
-# Data
+# Local data
 
-Nothing in this folder is supplied. Your ingest script writes the clean corpus to `data/clean/` and your index script writes to `data/index/`. Both are rebuilt by one command from `handover/partner_desk_handover.zip`, so neither is committed.
+Run `python src/build_corpus.py` from the repository root. You’ll find one UTF-8 file per eligible agreement group in `data/clean/contracts/`.
+
+If a clause looks incomplete, check the matching filename and line in `source_mapping.jsonl` under `data/clean/`. A blank line may mark a filing footer we removed. The [handover](../docs/RETRIEVAL_HANDOVER.md) explains how to tell.
+
+Keep `data/clean/` and the future retrieval index in `data/index/` out of Git. The corpus build doesn’t create the index.

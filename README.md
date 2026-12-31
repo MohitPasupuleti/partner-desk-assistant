@@ -1,55 +1,78 @@
-# ClauseCheck: exit and renewal answers for the Partner Desk
+# ClauseCheck
 
-<One paragraph, three sentences at most. Who asks, what the assistant returns, and what it refuses to do. Write it last, when you have the numbers.>
+If someone at the Partner Desk asks “Can we leave with 90 days’ notice?”, the first thing I’d check is what those 90 days actually cover. In `doc_4186`, they apply to stopping a renewal. Leaving the agreement takes four months’ notice. That’s why we need the wording, the party it applies to and the source of the answer.
 
-Build 4, Cohort 2, IIT Gandhinagar PG Diploma in AI-ML and Agentic AI Engineering. Amul is named to make the scenario concrete; Amul did not supply this project or its data. The situation and every business figure are invented for teaching. The agreement texts come from CUAD v1 (The Atticus Project, CC BY 4.0).
+We’ve finished preparing the agreements for local retrieval. The [data audit](docs/DATA_AUDIT.md) explains how we got from 44 candidate files to 40 agreement groups. Retrieval and answer quality still need to be measured.
 
-## Where we stand against the client's terms
+## Rebuild the corpus
 
-Frozen-test run at tag `v1-freeze`, commit `<hash>`, written by `client/accept.py test`. Copy the numbers from `results/final/*.json`; never type them from memory.
+Run these commands from the repository root with your virtual environment active.
+
+```bash
+pip install -r requirements.txt
+python src/build_corpus.py
+python tests/test_corpus.py
+```
+
+## How to check the data handover
+
+[Mohit, Data Owner](docs/CONTRIBUTIONS.md#mohit-pasupuleti-mohitpasupuleti) owns the local build and the register check. The build is ready for Shivam to test retrieval locally. The final register check is still pending.
+
+| What to check | What you should see |
+|---|---|
+| [Source inventory](results/physical_inspection.csv) | 61 entries, including the nested ZIP. Five candidate agreements were inside it. |
+| [Indexing manifest](results/indexing_manifest.csv) | 44 candidates. Four stay out and 40 have restrictions. |
+| `data/clean/contracts/` | 40 UTF-8 texts. Use `metadata.jsonl` and `source_mapping.jsonl` in `data/clean/` to trace a passage back to its source. |
+
+For a quick check, look up `doc_1633.txt` in the manifest. Its canonical file is `doc_7080.txt`. Only 7080 should appear in the local corpus. The [handover](docs/RETRIEVAL_HANDOVER.md) has two more checks for amendments and embedded instructions.
+
+Keep the corpus local. Before sharing the reports, run `python src/check_privacy.py --published-only`. This checks the publication files and metadata. It leaves out the local agreement texts, which can contain personal details.
+
+## What we can’t rely on yet
+
+- **Does the register point to the right file?** The parties, dates and governing law on lines 10 and 18 fit the opposite files. We flagged both rows and kept the original references.
+- **Do we have the full clause?** File 4857 stops midway through section 15. We can’t reconstruct the rest of that section from the handover.
+- **Which terms applied at the time?** File 3147 contains an agreement and an amendment with different end dates. Keep the two papers separate when searching.
+
+[Decision 01](docs/decisions/01_index_exclusions.md) explains why we kept incomplete copies. The [open issues in the audit](docs/DATA_AUDIT.md#open-issues-for-the-handover) show what still needs checking before a passage can support an answer.
+
+## Context
+
+The Partner Desk asks about exit and renewal. The planned assistant returns supporting agreement passages or explains which evidence is missing. The local build currently stops at the corpus. Dashed arrows show the planned question and answer flow.
+
+```mermaid
+flowchart LR
+    Desk["Partner Desk"]
+    subgraph Local["Local workspace"]
+        Pack["Supplied ZIP"] --> Checks["Inspect files and reconcile register"]
+        Checks --> Corpus["40 restricted agreement files"]
+        Checks --> Audit["Audit, exclusions and source map"]
+        Corpus -.-> Index["Split clauses and build the local search index"]
+        Index -.-> Search["Search by party, instrument and date"]
+        Search -.-> Check["Check permissions and mask private details"]
+        Check -.-> Log["Logged model call"]
+        Log -.-> Verify["Verify quotes or decline"]
+        Search -.-> Verify
+    end
+    Desk -.-> Search
+    Verify -.-> Desk
+    Log -.-> Model["External model, currently blocked by policy"]
+    Model -.-> Log
+```
+
+The [data rules](docs/DATA_RULES.md) keep all processing local until the team approves masking and access checks for both chat and embedding requests.
+
+## Evaluation
+
+The headings below are the client’s targets. We’ll add the baseline and final results from `results/final/*.json` after the frozen test at `v1-freeze`, along with the commit used for each run. The [evaluation log](docs/EVAL_LOG.md) tracks the earlier experiments.
 
 | System | Quotes found in the cited file, at least 98% | Right clause (of 60), at least 60% | False clause (of 40), at most 15% | Register contradictions found (of 14), at least 10 | Personal data in model calls, none |
 |---|---|---|---|---|---|
 | Thin pipeline | | | | | |
 | Final flow | | | | | |
 
-<One sentence: what you recommend the desk does next, and the single number that decides it.>
+The index, question and scoring commands, LangGraph diagram, Codespaces timings and token costs are still pending. We’ll add a deployment recommendation once we have the scores.
 
-## How to run it
+## Source
 
-```
-pip install -r requirements.txt
-<command>      # rebuild the clean corpus from handover/partner_desk_handover.zip
-<command>      # build the index
-<command>      # ask one question
-<command>      # answer the golden set and score it
-```
-
-<State how long each command takes on a 2-core Codespace and roughly what one question costs in tokens.>
-
-## Context
-
-```mermaid
-flowchart TD
-    A["Partner Desk"] --> B["RAG Assistant"]
-    C["Clean Agreements"] --> D["Search Index"]
-    D --> B
-    E["Agreement Register"] --> B
-    B --> F["Privacy Masking"]
-    F --> G["External Embedding Model"]
-    F --> H["External LLM"]
-    G --> B
-    H --> B
-    B --> I["Verified Answer or Decline"]
-```
-## The flow
-
-<Your LangGraph diagram, exported to `docs/graph.png`, with one sentence per node.>
-
-## The decisions behind it
-
-<The three decisions a client should know about, one sentence each, with a link to its record in `docs/decisions/`. The full list is in `docs/DECISIONS.md`.>
-
-## What we would not ship yet
-
-<Three limits a client should know, each with the number or the example that shows it.>
+Build 4, Cohort 2, IIT Gandhinagar PG Diploma in AI-ML and Agentic AI Engineering. The Partner Desk scenario and business figures are fictional. Amul did not supply the project or its data. The agreement texts come from CUAD v1 by The Atticus Project, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [audit](docs/DATA_AUDIT.md#4-source-and-licence) lists changes to the supplied texts.
