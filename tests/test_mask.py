@@ -108,6 +108,20 @@ class MaskTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             mask_fields(row)
 
+    # All party fields must mask detected personal names.
+    def test_all_party_fields_mask_person_names(self):
+        row = {
+            "PARTY_A": "John Smith",
+            "PARTY_B": "David Brown",
+            "PARTY": "Michael Jones",
+        }
+
+        result = mask_fields(row)
+
+        self.assertEqual(result["PARTY_A"], "[REDACTED_PERSON]")
+        self.assertEqual(result["PARTY_B"], "[REDACTED_PERSON]")
+        self.assertEqual(result["PARTY"], "[REDACTED_PERSON]")
+
 
 if __name__ == "__main__":
     unittest.main()

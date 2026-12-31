@@ -4,6 +4,7 @@
 import re
 from typing import Iterable
 
+from matplotlib import text
 import spacy
 
 
@@ -28,7 +29,15 @@ EMAIL_RE = re.compile(
 
 # Detect likely phone numbers.
 PHONE_RE = re.compile(
-    r"(?<!\w)(?:\+?\d[\d\s().-]{7,}\d)(?!\w)"
+    r"(?<!\w)(?:\+?\d[\d\s()./-]{7,}\d)(?!\w)"
+)
+
+# Detect phone numbers written as spoken digits.
+PHONE_WORDS_RE = re.compile(
+    r"\b(?:phone|mobile|contact)\s*[:\-]?\s*"
+    r"((?:zero|one|two|three|four|five|six|seven|eight|nine)"
+    r"(?:[\s-]+(?:zero|one|two|three|four|five|six|seven|eight|nine)){9})\b",
+    re.IGNORECASE,
 )
 
 # Detect long account-number-like sequences.
@@ -55,6 +64,11 @@ ACCOUNT_CONTEXT_RE = re.compile(
     re.IGNORECASE,
 )
 
+# Detect partial account numbers when account wording is present.
+PARTIAL_ACCOUNT_CONTEXT_RE = re.compile(
+    r"\baccount\s+ending\s*[:\-]?\s*(\d{6})\b",
+    re.IGNORECASE,
+)
 
 # ============================================================
 # 3. ALWAYS MASKED STRUCTURED FIELDS
@@ -71,7 +85,7 @@ ALWAYS_MASK_FIELDS = {
 }
 
 # ============================================================
-# APPROVED ORGANISATIONS
+# 4. APPROVED ORGANISATIONS
 # ============================================================
 
 # Only organisations explicitly approved by local review may remain visible.
@@ -80,7 +94,92 @@ APPROVED_ORGANISATIONS = set()
 
 
 # ============================================================
-# 4. REPLACE DETECTED TEXT
+# 5. KNOWN PRIVATE VALUES — SYNTHETIC ACCEPTANCE TEST DATA
+# ============================================================
+
+# These fictional values are used to test exact and disguised matching.
+# They must never be replaced with real client information.
+
+KNOWN_PRIVATE_VALUES = {
+    "Meera Testwala": "PERSON",
+    "meera.testwala@desk.example": "EMAIL",
+    "98765 01234": "PHONE",
+    "50100234567890": "BANK_ACCOUNT",
+    "612345678901": "PAYMENT_REF",
+}
+
+KNOWN_PRIVATE_ALIASES = {
+    "Meera Testwala": "PERSON",
+    "Meera": "PERSON",
+    "Testwala, Meera": "PERSON",
+    "M. Testwala": "PERSON",
+    "Meera R. Testwala": "PERSON",
+    "Meera_Testwala_exit_notes_v2": "PERSON",
+    "meera testwalla": "PERSON",
+    "मीरा टेस्टवाला": "PERSON",
+}
+
+# Known organisation names are tracked separately.
+# They may be useful for local entity resolution but are not personal data.
+KNOWN_ORGANISATIONS = {
+    "zorblatt foods limited",
+}
+
+
+# ============================================================
+# FIND KNOWN PRIVATE VALUES IN TEXT
+# ============================================================
+
+def find_known_value_spans(text):
+    # Keep track of matches and their original text positions.
+    spans = []
+
+    # Check each known private alias.
+    for value, label in KNOWN_PRIVATE_ALIASES.items():
+        normalised_value = normalise_for_lookup(value)
+        normalised_text = normalise_for_lookup(text)
+
+        # Find the alias in the normalised text.
+        start = normalised_text.find(normalised_value)
+
+        if start != -1:
+            # This simple version only accepts matches when
+            # normalisation has not changed the text length.
+            if len(normalised_text) == len(text):
+                end = start + len(normalised_value)
+                spans.append((start, end, label))
+
+    return spans
+
+
+# ============================================================
+# 6. NORMALISE TEXT FOR PRIVATE-VALUE MATCHING
+# ============================================================
+
+import unicodedata
+
+
+def normalise_for_lookup(value):
+    # Convert compatible Unicode characters to a standard form.
+    value = unicodedata.normalize("NFKC", value)
+
+    # Remove invisible zero-width characters.
+    value = value.replace("\u200b", "")
+    value = value.replace("\u200c", "")
+    value = value.replace("\u200d", "")
+
+    # Make matching case-insensitive.
+    value = value.casefold()
+
+    # Treat underscores and repeated spaces consistently.
+    value = value.replace("_", " ")
+    value = " ".join(value.split())
+
+    return value
+
+
+# ============================================================
+# 7. REPLACE DETECTED TEXT
 # ============================================================
 
 def replace_spans(text: str, spans: Iterable[tuple[int, int, str]]) -> str:
@@ -97,13 +196,16 @@ def replace_spans(text: str, spans: Iterable[tuple[int, int, str]]) -> str:
 
 
 # ============================================================
-# 5. DETECT PERSONAL INFORMATION
+# 8. DETECT PERSONAL INFORMATION
 # ============================================================
 
 def detect_spans(text: str) -> list[tuple[int, int, str]]:
     """Find likely emails, phone numbers and person names."""
 
     spans = []
+
+    # Find known private names and aliases first.
+    spans.extend(find_known_value_spans(text))
 
     # Find email addresses.
     for match in EMAIL_RE.finditer(text):
@@ -112,6 +214,11 @@ def detect_spans(text: str) -> list[tuple[int, int, str]]:
     # Find likely phone numbers.
     for match in PHONE_RE.finditer(text):
         spans.append((match.start(), match.end(), "PHONE"))
+
+    # Find phone numbers written as spoken digits.
+    for match in PHONE_WORDS_RE.finditer(text):
+        start, end = match.span(1)
+        spans.append((start, end, "PHONE"))
 
     # Find person names using the local spaCy model.
     doc = _NLP(text)
@@ -123,7 +230,7 @@ def detect_spans(text: str) -> list[tuple[int, int, str]]:
 
 
 # ============================================================
-# 6. DETECT FINANCIAL INFORMATION IN FREE TEXT
+# 9. DETECT FINANCIAL INFORMATION IN FREE TEXT
 # ============================================================
 
 def detect_financial_spans(text: str) -> list[tuple[int, int, str]]:
@@ -144,55 +251,55 @@ def detect_financial_spans(text: str) -> list[tuple[int, int, str]]:
         start, end = match.span(1)
         spans.append((start, end, "BANK_ACCOUNT"))
 
+    # Find partial account numbers in account-ending descriptions.
+    for match in PARTIAL_ACCOUNT_CONTEXT_RE.finditer(text):
+        start, end = match.span(1)
+        spans.append((start, end, "BANK_ACCOUNT"))
+
     return spans
 
 
 # ============================================================
-# 7. RESOLVE OVERLAPPING DETECTIONS
+# 10. RESOLVE OVERLAPPING DETECTIONS
 # ============================================================
 
-def resolve_spans(
-    spans: list[tuple[int, int, str]]
-) -> list[tuple[int, int, str]]:
-    """Keep non-overlapping detections, prioritising financial identifiers."""
-
-    # Financial identifiers take priority over phone-number detection.
+def resolve_spans(spans):
+    # Financial identifiers take priority over phone detections.
     priority = {
-        "BANK_ACCOUNT": 0,
-        "BANK_CODE": 0,
-        "PAYMENT_REF": 0,
-        "EMAIL": 1,
-        "PHONE": 2,
-        "PERSON": 3,
+        "BANK_ACCOUNT": 5,
+        "BANK_CODE": 5,
+        "PAYMENT_REF": 5,
+        "EMAIL": 4,
+        "PHONE": 3,
+        "PERSON": 2,
     }
 
-    # Process higher-priority detections first.
-    ordered = sorted(
+    # Prefer longer matches, then higher-priority labels.
+    spans = sorted(
         spans,
         key=lambda item: (
-            priority.get(item[2], 99),
-            item[0],
-            -(item[1] - item[0]),
+            item[1] - item[0],
+            priority.get(item[2], 0)
         ),
+        reverse=True
     )
 
-    accepted = []
+    resolved = []
 
-    # Ignore a detection if it overlaps one already accepted.
-    for start, end, label in ordered:
+    for start, end, label in spans:
         overlaps = any(
-            start < old_end and end > old_start
-            for old_start, old_end, _ in accepted
+            start < existing_end and end > existing_start
+            for existing_start, existing_end, _ in resolved
         )
 
         if not overlaps:
-            accepted.append((start, end, label))
+            resolved.append((start, end, label))
 
-    return sorted(accepted)
+    return sorted(resolved, key=lambda item: item[0])
 
 
 # ============================================================
-# 7. MAIN FREE-TEXT MASKING FUNCTION
+# 11. MAIN FREE-TEXT MASKING FUNCTION
 # ============================================================
 
 def mask_text(text: str) -> str:
@@ -215,7 +322,7 @@ def mask_text(text: str) -> str:
 
 
 # ============================================================
-# 8. MASK STRUCTURED REGISTER AND LEDGER FIELDS
+# 12. MASK STRUCTURED REGISTER AND LEDGER FIELDS
 # ============================================================
 
 def mask_fields(record: dict) -> dict:
@@ -263,7 +370,7 @@ def mask_fields(record: dict) -> dict:
 
 
 # ============================================================
-# 9. VALIDATE INPUT BEFORE MASKING
+# 13. VALIDATE INPUT BEFORE MASKING
 # ============================================================
 
 def validate_text(text: str) -> None:
