@@ -1,0 +1,25 @@
+family,column,original_type,logical_type,total_rows,null_values,empty_strings,whitespace_only,missing,missing_pct,populated,non_missing_pct,placeholders,padded,unique,cardinality_ratio,duplicate_values,case_or_space_variants,format_classes,invalid_or_unrecognised,min,max,min_length,max_length
+finance,TXN_ID,string (CSV),text,309,0,0,0,0,0.0,309,100.0,0,0,309,1.0,0,0,text=309,0,,,6,6
+finance,POSTING_DATE,string (CSV),YYYY-MM-DD,309,0,0,0,0,0.0,309,100.0,0,0,241,0.78,68,0,YYYY-MM-DD=189; day month-name year=55; numeric day/month/year=65,0,2025-04-02,2026-03-21,10,11
+finance,AGR_REF,string (CSV),text,309,0,4,0,4,1.29,305,98.71,0,27,121,0.392,188,20,text=305,0,,,7,8
+finance,PARTY,string (CSV),text,309,0,4,0,4,1.29,305,98.71,0,0,41,0.133,268,0,text=305,0,,,4,28
+finance,NARRATION,string (CSV),text,309,0,0,0,0,0.0,309,100.0,0,0,124,0.401,185,0,text=309,0,,,15,48
+finance,AMOUNT,string (CSV),decimal,309,0,0,0,0,0.0,309,100.0,0,0,304,0.984,5,0,decimal=191; formatted number=48; integer=36; number with text=34,0,,,6,13
+finance,CURRENCY,string (CSV),text,309,0,0,0,0,0.0,309,100.0,0,0,2,0.006,307,0,text=309,0,,,3,3
+finance,DR_CR,string (CSV),text,309,0,0,0,0,0.0,309,100.0,0,0,2,0.006,307,0,text=309,0,,,2,2
+finance,BENEFICIARY_ACCOUNT,string (CSV),integer,309,0,0,0,0,0.0,309,100.0,0,0,42,0.136,267,0,integer=309,0,,,14,14
+finance,BANK_CODE,string (CSV),text,309,0,0,0,0,0.0,309,100.0,0,0,42,0.136,267,0,text=309,0,,,11,11
+finance,PAYMENT_REF,string (CSV),integer,309,0,0,0,0,0.0,309,100.0,0,0,300,0.971,9,0,integer=309,0,,,12,12
+finance,ENTERED_BY,string (CSV),text,309,0,0,0,0,0.0,309,100.0,0,0,3,0.01,306,0,text=309,0,,,7,9
+register,AGR_ID,string (CSV),text,42,0,0,0,0,0.0,42,100.0,0,0,41,0.976,1,0,text=42,0,,,8,8
+register,PARTY_A,string (CSV),text,42,0,0,0,0,0.0,42,100.0,0,4,41,0.976,1,1,text=42,0,,,13,39
+register,PARTY_B,string (CSV),text,42,0,0,0,0,0.0,42,100.0,0,5,40,0.952,2,0,text=42,0,,,8,41
+register,AGR_TYPE,string (CSV),text,42,0,0,0,0,0.0,42,100.0,0,0,22,0.524,20,1,text=42,0,,,5,14
+register,AGR_DATE,string (CSV),YYYY-MM-DD,42,0,1,0,1,2.38,41,97.62,0,0,39,0.929,3,0,YYYY-MM-DD=12; day month-name year=9; day month-name year (2-digit year)=5; month-name day year=5; numeric day/month/year=3; spreadsheet serial=4; text without a date=3,3,1992-05-20,2020-01-20,5,18
+register,GOV_LAW,string (CSV),text,42,0,0,0,0,0.0,42,100.0,3,0,27,0.643,15,0,text=42,0,,,2,24
+register,ANNUAL_VALUE_INR_LAKH,string (CSV),integer,42,0,0,0,0,0.0,42,100.0,0,0,32,0.762,10,0,decimal=11; formatted number=10; integer=16; number with text=5,0,,,1,10
+register,OWNER,string (CSV),text,42,0,0,0,0,0.0,42,100.0,0,0,4,0.095,38,0,text=42,0,,,11,14
+register,OWNER_EMAIL,string (CSV),text,42,0,0,0,0,0.0,42,100.0,0,0,4,0.095,38,0,text=42,0,,,31,34
+register,OWNER_PHONE,string (CSV),text,42,0,0,0,0,0.0,42,100.0,0,0,14,0.333,28,0,integer=12; text=30,0,,,10,15
+register,FILE_REF,string (CSV),text,42,0,0,0,0,0.0,42,100.0,0,0,40,0.952,2,0,text=42,0,,,8,12
+register,REMARKS,string (CSV),text,42,0,13,0,13,30.95,29,69.05,0,0,11,0.262,31,0,text=29,0,,,13,60

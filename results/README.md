@@ -1,6 +1,14 @@
 # Results
 
-Every number you report comes from a file in this folder. Never edit these files by hand; your git history shows every change.
+If you’re checking why a file is missing from search, start with [the manifest](indexing_manifest.csv). For the evidence behind the decision, look up the same filename in [the inventory](document_inventory.csv) and [the trust report](business_trust_inspection.csv).
+
+The [coverage study](clause_coverage.csv) lists wording worth checking. A search that finds no match can still miss a relevant clause. The [audit](../docs/DATA_AUDIT.md) gives five examples involving automatic renewal.
+
+Run `python src/build_corpus.py` from the repository root to regenerate the data reports. Correct the source logic or review notes and rebuild. Keep generated results free of hand edits.
+
+## Evaluation files
+
+Use these paths when the team runs the scorer. The table describes the expected outputs.
 
 | Path | Written by | What it holds |
 |---|---|---|

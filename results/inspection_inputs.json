@@ -1,0 +1,25 @@
+{
+  "inputs": {
+    "docs/review/check_readings.csv": "30d0a536a6ace51ccee20fe3ef83abaa96a5ccbce88718fe4c90ca1ce69d13be",
+    "docs/review/gap_readings.csv": "6691c92a607f99cd08caa7df30c039f2aaaa8d34f982fd5c95ad840c9370ed7b",
+    "docs/review/term_readings.csv": "949920975eaaf088212abaaae5a3346169bc5bea8c0ff0a80341d7cb5e081201",
+    "handover/partner_desk_handover.zip": "ab01270ecad2bdac0fc986d46013552126b891328846ce92c8dacb85cc8b4ed0",
+    "src/ingest.py": "8b0cafe04e4ea3af818ddd1b927a67c35a4fc4bbd7e6406f76cf9f1edcf64fbc",
+    "src/inspect_agreements.py": "9bd5f1b7351630d2f93199ebcee35d73bb2cf3aa32cb771665aec9464d45f165",
+    "src/inspect_completeness.py": "96e076844cd12aa29364e5c261cc244a500862870416a16aa4aa677392c6f8c9",
+    "src/inspect_gaps.py": "962c91b5e19a5b9f5283faa349a15bed12e4c729f773c679b940ac521afa4903",
+    "src/inspect_identity.py": "b082c57a6633676589c817aff1f691d99c4e1530e0c051826cad958631eae67e",
+    "src/inspect_logical.py": "c3fbfcbeff3d825ca493b3af5ca8d109e98f75fce958dcaa34bd2e700af635f4",
+    "src/inspect_metadata.py": "e42fbe93aeb1d310b83079d800c9a9b5f4c37b05d17ac7627e12c5099d9a19de"
+  },
+  "reports": {
+    "completeness_inspection.csv": "c78428a088502dc4bc1daa5319c4ba770ae7057ea5932375e10ae1606b4d18da",
+    "document_profile.csv": "4620a70ad18b6a69f47cdabd341f1042decd9689755594bd21af2ca23a2f70d5",
+    "document_relationships.csv": "2b562f17be27e8307e9c942f1fc754f55a19855cd42b4380018e0dd22a3f2b9a",
+    "information_gaps.csv": "1e933fa1983a5c562c1433ee363e02cde013c05e5fd8d14997814fa01af7c1bd",
+    "physical_inspection.csv": "67747e934edf06171e5dd55d2aa1debd654052d547bb63915cb3b09f6d1717f1",
+    "register_consistency.csv": "532212553c03bc221458e69b8928426d52796606f2f5eafe68c1833a5b8a7d16",
+    "term_inspection.csv": "7895ba58fc5be221b8a27d635ec8d8cc58af242efc5e715b578cdc785e33e71c",
+    "version_status.csv": "2a021222ab117e12d859ac6ecfc7c124a9149c529541a16929d4b34ef5398ebf"
+  }
+}
