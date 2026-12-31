@@ -61,6 +61,17 @@ agreement identity policy for Decision 09. Two IDs may reference the same file.
 Check the instrument and effective dates for each request. An ID is a lookup
 key, not proof of user authorization.
 
+The current index covers 40 agreement groups. A register ID can reach 37 of
+them. `doc_1697.txt` has no register row, and the references to `doc_3617.txt`
+and `doc_9159.txt` are disputed. Two IDs lead to `doc_3147.txt`, so 38
+routable IDs lead to 37 groups. Register line 8 points to a missing file.
+
+For now, check the source before relying on a result. Some lines in
+`doc_5116.txt`, `doc_6836.txt`, `doc_7384.txt` and `doc_9563.txt` mix
+conversion or filing text with contract terms and are held out in full.
+In `doc_1707.txt`, a search for payment ranks promotional text first.
+Keep those passages out of answers while the data review is open.
+
 Each passage preserves text, rank, score, chunk_id, file, agreement_group,
 instrument, flags, restrictions, heading offsets and the original chunk fields.
 Line numbers start at 1. Cleaned character offsets start at 0 and exclude the

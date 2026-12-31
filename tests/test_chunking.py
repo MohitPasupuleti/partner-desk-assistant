@@ -44,7 +44,8 @@ class ChunkTests(unittest.TestCase):
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
-        self.root = Path(folder.name)
+        # On macOS the temporary path can start with /var, which resolves to /private/var.
+        self.root = Path(folder.name).resolve()
         self.clean = fixture(self.root)
         self.output = self.root / "data" / "index" / "chunks.jsonl"
 
