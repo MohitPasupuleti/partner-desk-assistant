@@ -27,7 +27,7 @@ Decisions 1 to 4 are due with the Day 2 gate, 5 to 8 with the Day 3 gate and 9 t
 | No. | Kind | Decision | Role | Member | Status | Record |
 |---|---|---|---|---|---|---|
 | 1 | Settle | Which files of the pack never reach the index, and by what rule? | Data Owner | Mohit | Option B confirmed 2026-12-31 for local retrieval | [01](decisions/01_index_exclusions.md) |
-| 2 | Settle | How is an agreement cut into passages: by its clauses, by length, or both? | Retrieval Owner | Shivam | open | |
+| 2 | Settle | How is an agreement cut into passages: by its clauses, by length, or both? | Retrieval Owner | Shivam | Hybrid300 with zero overlap decided on 2026-12-31 | [02](decisions/02_chunking.md) |
 | 3 | Settle | What happens to a question on which your two labellers disagree? | Evaluation Owner | Kunal | open | |
 | 4 | Settle | What does masking look for, in what order, and what would it miss? | Flow and Safety Owner | Nitya | open | |
 | 5 | Measure | What tells a real contradiction in the register from one fact written two ways? | Data Owner | Mohit | open | |
