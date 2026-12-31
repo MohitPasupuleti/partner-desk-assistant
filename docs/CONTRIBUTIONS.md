@@ -49,3 +49,15 @@ For Day 2 I kept one file per agreement group. The [manifest](../results/indexin
 | One decision I took, and the number behind it | I kept 40 files for local retrieval. Only 16 of those 40 had no completeness warning. Dropping the other 24 would also remove usable clauses. [Evidence](../results/document_inventory.csv) |
 | One thing I got wrong, and what it taught me  | Pending personal reflection                                                                                                              |
 | My chapter in the video                       | Minutes 1 to 3. I’ll show the nested ZIP, the duplicate pair and the note removed from 9042. Then I’ll compare register line 20 with the opening and signature dates in 8527. |
+
+### Shivam Singh (Shiv-25-AI)
+
+| Field | Entry |
+|---|---|
+| Role | Retrieval Owner |
+| Pull requests I wrote | Pending |
+| Pull requests I reviewed | Pending |
+| Decision records I own | 02, 06, 10 |
+| One decision I took, and the number behind it | Pending |
+| One thing I got wrong, and what it taught me | Pending |
+| My chapter in the video |  |
