@@ -5,6 +5,7 @@
 
 The client's scorer trusts our answer key. If a clause in the key is paraphrased, or names the wrong file,
 a right answer is marked wrong and nothing warns us. This script finds those mistakes first.
+It also checks that each clause comes from the approved copy of the agreement the question is about.
 
 FIX   must be corrected. The script exits with 1.
 LOOK  may be fine, but a person should read it again.
@@ -12,13 +13,16 @@ LOOK  may be fine, but a person should read it again.
 It uses the client's own word matching from client/accept.py. It calls no model and sends nothing anywhere.
 """
 import argparse
+import json
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "client"))
 import accept  # noqa: E402  the client's scorer, used as it is
+from prepare_labels import digest, excluded, load_questions  # noqa: E402
 
+CLEAN = ROOT / "data/clean"
 MIN_QUESTIONS, MIN_AGREEMENTS, MIN_DECLINES = 24, 10, 8     # requirement R4
 LABELS = ("answer", "decline")
 
@@ -73,6 +77,66 @@ def check_row(row, salt, index):
     return fix, look
 
 
+def check_mapping(row, questions, held, inventory):
+    """Check that the agreement number is settled and the file is the approved one for this question."""
+    qid = row.get("qid")
+    if qid not in questions:
+        return ["it is not one of the draft questions in golden/questions.csv"]
+    if qid in held:
+        return [f"the agreement number is still on hold: {held[qid]}"]
+    fix, source = [], questions[qid]["source_file"]
+    if (row.get("question") or "").strip() != questions[qid]["question"].strip():
+        fix.append("the question wording differs from golden/questions.csv")
+    if row.get("agreement_id") != questions[qid]["agreement_id"]:
+        fix.append(f"the agreement number is not the one for {source}")
+    file = accept.base(row.get("file") or "")
+    if row.get("expect") == "answer" and file and file != source:
+        fix.append(excluded(file, inventory) or f"the question is about {source}, not {file}")
+    return fix
+
+
+def read_clean(file, inventory):
+    """Return the lines of one clean agreement and their rows in source_mapping.jsonl."""
+    path = CLEAN / "contracts" / file
+    lines, places = [], []
+    if path.exists() and (CLEAN / "source_mapping.jsonl").exists() and digest(path) == inventory[file]["clean_sha256"]:
+        lines = path.read_bytes().decode("utf-8").split("\n")
+        with open(CLEAN / "source_mapping.jsonl", encoding="utf-8") as f:
+            places = [place for place in map(json.loads, f) if place["file"] == file]
+    if not lines or len(lines) != len(places):
+        accept.stop(f"the clean copy of {file} or its line map is missing or out of date. Run python src/build_corpus.py.")
+    return lines, places
+
+
+def check_passage(quote, lines, places):
+    """Find the quote in the clean agreement and read what the data audit noted on those lines."""
+    words = [(word, n) for n, line in enumerate(lines) for word in accept.toks(line)]
+    want = accept.toks(quote)
+    starts = [i for i, run in enumerate(accept.runs([word for word, _ in words], len(want))) if run == want]
+    # Every place the quote occurs, as the rows of the line map from its first line to its last.
+    spans = [places[words[i][1]:words[i + len(want) - 1][1] + 1] for i in starts]
+    if not spans:
+        return ["is not word for word in the clean copy. Copy it from data/clean/contracts, and if a page header "
+                "or a hyphen at a line end cuts the clause, quote the parts on each side with ||"], []
+    spans = [span for span in spans if len({place["instrument"] for place in span}) == 1]
+    if not spans:
+        return ["runs across two papers in the same file. Quote each paper on its own"], []
+    # A blanked instruction leaves a gap. The words on either side are separate quotes.
+    spans = [span for span in spans if not any("INSTRUCTION_LIKE_TEXT" in p["flags"].split() for p in span)]
+    if not spans:
+        return ["touches or crosses an instruction. Quote the parts on either side separately"], []
+    look = []
+    # Some flagged lines also hold contract wording, so a person decides.
+    flagged = sorted({place["line"] for span in spans for place in span
+                      if "NOT_CONTRACT_TEXT" in place["flags"].split()})
+    if flagged:
+        look.append(f"touches text marked as not part of the contract, line {', '.join(map(str, flagged))}")
+    if len({place["instrument"] for place in places}) > 1:
+        papers = sorted({place["instrument"] for span in spans for place in span})
+        look.append(f"is in the paper \"{' and '.join(papers)}\", and this file holds more than one. Check that it is the right one")
+    return [], look
+
+
 def check_set(rows):
     """Check the whole set against the minimums of R4, and for repeats. Returns what to fix."""
     fix = []
@@ -100,11 +164,23 @@ def main(argv=None):
     parser.add_argument("--file", default="golden/golden_set.jsonl")
     rows = accept.read_jsonl(parser.parse_args(argv).file)
     key, index = accept.load_key()
+    questions, held, inventory = load_questions()
+    questions = {q["qid"]: q for q in questions}
 
     fixes = [("SET", m) for m in check_set(rows)]
+    missing = questions.keys() - {row.get("qid") for row in rows}
+    if missing:
+        fixes.append(("SET", f"missing draft questions: {', '.join(sorted(missing))}"))
     looks = []
     for row in rows:
         fix, look = check_row(row, key["salt"], index)
+        fix += check_mapping(row, questions, held, inventory)
+        if not fix and row["expect"] == "answer":
+            lines, places = read_clean(accept.base(row["file"]), inventory)
+            for n, quote in enumerate(row["evidence"], 1):
+                more, notes = check_passage(quote, lines, places)
+                fix += [f"evidence {n} {m}" for m in more]
+                look += [f"evidence {n} {m}" for m in notes]
         fixes += [(row.get("qid"), m) for m in fix]
         looks += [(row.get("qid"), m) for m in look]
     for kind, messages in (("FIX ", fixes), ("LOOK", looks)):
