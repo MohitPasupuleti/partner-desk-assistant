@@ -1,5 +1,3 @@
-TEMPLATE: delete this line when you fill this file.
-
 # Who did what
 
 Marks are individual. Each member's marks rest on that member's own commits, reviews, answers and chapter in the video. This file is the map that points to that evidence; the evidence itself is the git history.
@@ -14,12 +12,12 @@ Marks are individual. Each member's marks rest on that member's own commits, rev
 
 ## Roles
 
-| Role | Owns in code | Requirements | Decisions in `docs/DECISIONS.md` |
-|---|---|---|---|
-| Data Owner | Ingest, the data audit, the register check | R1, R2 | 1, 5 and 9: which files and register rows can be trusted |
-| Retrieval Owner | Chunking, the index, retrieval, the thin pipeline | R3 | 2, 6 and 10: what the retriever returns, and how much of it |
-| Evaluation Owner | The golden set, the evaluation log, the frozen-test runs | R4, R5 | 3, 7 and 11: whether a change is real or noise |
-| Flow and Safety Owner | The LangGraph flow, the citation check, masking and the call log | R6, R7, R8 | 4, 8 and 12: when the assistant declines, and what may leave your code |
+| Role                  | Owns in code                                                     | Requirements | Decisions in `docs/DECISIONS.md`                                       |
+| --------------------- | ---------------------------------------------------------------- | ------------ | ---------------------------------------------------------------------- |
+| Data Owner            | Ingest, the data audit, the register check                       | R1, R2       | 1, 5 and 9: which files and register rows can be trusted               |
+| Retrieval Owner       | Chunking, the index, retrieval, the thin pipeline                | R3           | 2, 6 and 10: what the retriever returns, and how much of it            |
+| Evaluation Owner      | The golden set, the evaluation log, the frozen-test runs         | R4, R5       | 3, 7 and 11: whether a change is real or noise                         |
+| Flow and Safety Owner | The LangGraph flow, the citation check, masking and the call log | R6, R7, R8   | 4, 8 and 12: when the assistant declines, and what may leave your code |
 
 Team of three: the Retrieval Owner also takes R6, and the third member takes R7 and R8 with the evaluation work. A decision goes with its requirement.
 
@@ -27,17 +25,20 @@ Team of three: the Retrieval Owner also takes R6, and the third member takes R7 
 
 Copy one block per member. Each member fills and commits their own block.
 
-### <Name> (<GitHub handle>)
+### Mohit Pasupuleti (@MohitPasupuleti)
 
-| Field | Entry |
-|---|---|
-| Role | |
-| Pull requests I wrote | |
-| Pull requests I reviewed | |
-| Decision records I own, in `docs/decisions/` | |
-| One decision I took, and the number behind it | |
-| One thing I got wrong, and what it taught me | |
-| My chapter in the video | |
+Day 1 work covers recursive ZIP inspection in `src/ingest.py`, the file inventory in
+`results/physical_inspection.csv` and the initial findings in `docs/DATA_AUDIT.md`.
+
+| Field                                         | Entry                                                                                                                                    |
+| --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Role                                          | Data Owner (R1 and R2)                                                                                                                   |
+| Pull requests I wrote                         | Pending                                                                                                                                  |
+| Pull requests I reviewed                      | Pending                                                                                                                                  |
+| Decision records I own, in `docs/decisions/`  | 01 (index exclusions), 05 (register contradictions), 09 (register trust)                                                                 |
+| One decision I took, and the number behind it | Flag every nonempty file under 1,000 bytes for review. Eight of the ten matches are desk emails, so size alone is a poor exclusion rule. |
+| One thing I got wrong, and what it taught me  | Pending personal reflection                                                                                                              |
+| My chapter in the video                       | Planned chapter 2. Show three repairs before and after, then compare one conflicting register row with its agreement.                    |
 
 ### Shivam Singh (Shiv-25-AI)
 

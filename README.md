@@ -1,4 +1,4 @@
-# <Product name>: exit and renewal answers for the Partner Desk
+# ClauseCheck: exit and renewal answers for the Partner Desk
 
 <One paragraph, three sentences at most. Who asks, what the assistant returns, and what it refuses to do. Write it last, when you have the numbers.>
 
