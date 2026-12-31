@@ -1,0 +1,321 @@
+file,line_number,instrument,date,readings,role,second_role,role_evidence,evidence_strength
+doc_1035.txt,5,main,2003-01-21,1,agreement_date,,[name] .. [name] AGREEMENT This Agreement is made this <date> by and .. [name],strong
+doc_1035.txt,64,main,2003-09-11 or 2003-11-09,2,filing_or_source,,.. Source: [name] <date> .. [name] .. in,strong
+doc_1035.txt,112,main,2003-01-28,1,execution_date,,[name] .. [name] Date: <date> Date: ..,strong
+doc_1035.txt,112,main,2003-01-21,1,execution_date,,[name] Date: <date> Date: <date> .. [name],strong
+doc_1035.txt,130,main,2003-09-11 or 2003-11-09,2,filing_or_source,,[name] .. Source: [name] <date> [name] .. [name],strong
+doc_1035.txt,169,main,2003-09-11 or 2003-11-09,2,filing_or_source,,of the .. Source: [name] <date>,strong
+doc_1633.txt,3,main,2013-08-01,1,agreement_date,effective_date,"[name] .. [name] AGREEMENT THIS AGREEMENT is made this <date> .. (the Effective Date"")",strong
+doc_1633.txt,51,main,2015-05-31,1,expiry_date,,Term. The term of this Agreement shall terminate on <date> ..,strong
+doc_1633.txt,129,main,2013-08-01,1,other_reference,,[name] .. [name] A [name] AS OF <date> [name] of [name],weak
+doc_1707.txt,3,main,1999-06-21,1,agreement_date,effective_date,"AND [name] AGREEMENT (the Agreement"") is made as of <date> (the Effective Date"") by",strong
+doc_1707.txt,63,main,1999-08-26,1,filing_or_source,,.. [name] is .. Source: [name] <date> .. [name] AND [name],strong
+doc_1707.txt,119,main,1999-08-26,1,filing_or_source,,[name] in .. Source: [name] <date> .. [name],strong
+doc_1707.txt,181,main,1999-08-26,1,filing_or_source,,.. [name] AND [name] Source: [name] <date> .. [name] ..,strong
+doc_1707.txt,235,main,1999-08-26,1,filing_or_source,,.. Source: [name] <date> .. or .. [name],strong
+doc_1707.txt,292,main,1999-08-26,1,filing_or_source,,.. Source: [name] <date> .. TERMINATION [name],strong
+doc_1707.txt,368,main,1999-08-26,1,filing_or_source,,.. from [name] Source: [name] <date> [name] and or the,strong
+doc_1707.txt,431,main,1999-08-26,1,filing_or_source,,to .. Source: [name] <date> .. shall .. made,strong
+doc_1707.txt,499,main,1999-08-26,1,filing_or_source,,.. the Source: [name] <date> .. shall .. and,strong
+doc_1707.txt,517,main,1999-01-04,1,other_reference,,the .. the [name] Agreement Dated <date> .. shall ..,strong
+doc_1707.txt,527,main,1999-06-21,1,execution_date,,[name] Title: [name] Title: [name] Date: <date> Date: .. [name] A,strong
+doc_1707.txt,527,main,1999-06-11 or 1999-11-06,2,execution_date,,Title: [name] Title: [name] Date: <date> Date: <date> [name] A [name],strong
+doc_1707.txt,551,main,1999-08-26,1,filing_or_source,,.. at .. Source: [name] <date> [name] .. of ..,strong
+doc_2200.txt,5,main,1995-11-20,1,agreement_date,,[name] AGREEMENT THIS AGREEMENT made in .. this <date> .. [name],strong
+doc_2200.txt,1004,main,1995-11-20,1,execution_date,,that .. [name] <date> .. [name] ..,weak
+doc_3142.txt,3,main,2019-02-12 or 2019-12-02,2,filing_or_source,,[name] the [name] Source: [name] <date> [name] AGREEMENT THIS,strong
+doc_3142.txt,9,main,2018-01-15,1,agreement_date,,[name] AGREEMENT THIS AGREEMENT is made on the <date> .. [name],strong
+doc_3142.txt,11,main,2019-02-12 or 2019-12-02,2,filing_or_source,,[name] Source: [name] <date> .. [name] OF [name],strong
+doc_3142.txt,19,main,2019-02-12 or 2019-12-02,2,filing_or_source,,[name] Source: [name] <date> .. The ..,strong
+doc_3142.txt,27,main,2019-02-12 or 2019-12-02,2,filing_or_source,,[name] Source: [name] <date> .. [name] AND [name],strong
+doc_3142.txt,35,main,2019-02-12 or 2019-12-02,2,filing_or_source,,[name] Source: [name] <date> .. [name] .. [name],strong
+doc_3142.txt,43,main,2019-02-12 or 2019-12-02,2,filing_or_source,,[name] Source: [name] <date> .. [name] .. of,strong
+doc_3142.txt,51,main,2019-02-12 or 2019-12-02,2,filing_or_source,,[name] Source: [name] <date> .. [name] OF [name],strong
+doc_3142.txt,59,main,2019-02-12 or 2019-12-02,2,filing_or_source,,[name] Source: [name] <date> .. No [name],strong
+doc_3142.txt,67,main,2019-02-12 or 2019-12-02,2,filing_or_source,,[name] Source: [name] <date> .. [name] ..,strong
+doc_3142.txt,75,main,2019-02-12 or 2019-12-02,2,filing_or_source,,[name] Source: [name] <date> [name] by,strong
+doc_3142.txt,81,main,2018-01-15,1,execution_date,,to .. on .. of [name] Date <date> In the .. of:,strong
+doc_3142.txt,81,main,2018-01-15,1,execution_date,,<date> In the .. of: [name] Signature .. Date <date> [name],strong
+doc_3142.txt,81,main,2018-01-31,1,execution_date,,[name] of [name] Date <date> In the .. of:,strong
+doc_3142.txt,81,main,2018-01-31,1,execution_date,,<date> In the .. of: [name] Signature .. Date <date> [name],strong
+doc_3142.txt,83,main,2019-02-12 or 2019-12-02,2,filing_or_source,,[name] Source: [name] <date> [name] A .. The,strong
+doc_3142.txt,91,main,2019-02-12 or 2019-12-02,2,filing_or_source,,[name] Source: [name] <date> [name] .. THE,strong
+doc_3142.txt,99,main,2019-02-12 or 2019-12-02,2,filing_or_source,,[name] Source: [name] <date>,strong
+doc_3147.txt,7,main,2017-07-01,1,agreement_date,effective_date,"AGREEMENT THIS [name] AGREEMENT (the Agreement"") is made this <date> (the Effective Date"") ..",strong
+doc_3147.txt,15,main,2017-07-01,1,commencement_date,,.. with the .. Commencement Date <date> .. Termination Date [name],strong
+doc_3147.txt,17,main,2022-12-31,1,expiry_date,,.. Commencement Date <date> .. Termination Date <date> .. [name],strong
+doc_3147.txt,35,main,2019-09-20,1,filing_or_source,,[name] .. Source: [name] <date> .. The term of,strong
+doc_3147.txt,41,main,2022-12-31,1,expiry_date,,commence on the Commencement Date and will continue through <date> or until this Agreement,strong
+doc_3147.txt,47,main,2017-07-01,1,other_reference,,[name] of .. [name] .. each .. period commencing <date> .. and .. the,weak
+doc_3147.txt,47,main,2022-07-01,1,other_reference,,commencing <date> .. and .. the .. period commencing <date> and ending [name] ..,weak
+doc_3147.txt,47,main,2022-12-31,1,other_reference,,and .. the .. period commencing <date> and ending <date> .. [name] will ..,weak
+doc_3147.txt,57,main,2019-09-20,1,filing_or_source,,the .. Source: [name] <date> the ..,strong
+doc_3147.txt,77,main,2019-09-20,1,filing_or_source,,or .. Source: [name] <date> .. [name] shall ..,strong
+doc_3147.txt,97,main,2019-09-20,1,filing_or_source,,[name] .. [name] .. Source: [name] <date> .. [name] will ..,strong
+doc_3147.txt,119,main,2019-09-20,1,filing_or_source,,.. Source: [name] <date> .. [name] shall ..,strong
+doc_3147.txt,155,main,2019-09-20,1,filing_or_source,,.. Source: [name] <date> .. [name] (a) [name],strong
+doc_3147.txt,173,main,2019-09-20,1,filing_or_source,,.. of .. Source: [name] <date> .. [name],strong
+doc_3147.txt,195,main,2019-09-20,1,filing_or_source,,to .. the .. Source: [name] <date> .. [name],strong
+doc_3147.txt,205,main,2022-12-31,1,expiry_date,,Effective Date and shall terminate .. notice on <date> .. the [name],strong
+doc_3147.txt,221,main,2019-09-20,1,filing_or_source,,.. the .. Source: [name] <date> of the .. or,strong
+doc_3147.txt,241,main,2019-09-20,1,filing_or_source,,[name] .. Source: [name] <date> Notice to [name],strong
+doc_3147.txt,263,main,2019-09-20,1,filing_or_source,,.. or .. Source: [name] <date> .. [name],strong
+doc_3147.txt,279,main,2019-09-20,1,filing_or_source,,[name] .. Source: [name] <date> IN [name] the,strong
+doc_3147.txt,287,main,2018-01-08 or 2018-08-01,2,execution_date,,[name] .. [name] TITLE: [name] TITLE: [name] DATE: <date> DATE: .. Source:,strong
+doc_3147.txt,287,main,2018-01-08 or 2018-08-01,2,execution_date,,[name] TITLE: [name] TITLE: [name] DATE: <date> DATE: <date> .. Source: [name],strong
+doc_3147.txt,289,main,2019-09-20,1,filing_or_source,,<date> DATE: <date> .. Source: [name] <date> [name] ..,strong
+doc_3147.txt,299,main,2019-09-20,1,filing_or_source,,[name] Source: [name] <date> AMENDMENT NO. .. TO,strong
+doc_3147.txt,304,amendment,2018-10-01,1,amendment_date,,"[name] is effective as of <date> (""Second Amendment Effective Date"")",strong
+doc_3147.txt,304,amendment,2017-07-01,1,agreement_date,,"that certain [name] Agreement .. [name] and [name] dated <date> (""Agreement""). [name] and [name]",strong
+doc_3147.txt,312,amendment,2021-12-31,1,expiry_date,,The Second Amendment Effective Date and shall expire on <date> .. [name] expiration this,strong
+doc_3147.txt,326,amendment,2019-09-20,1,filing_or_source,,.. (the [name] .. Source: [name] <date> .. [name] shall,strong
+doc_3147.txt,368,amendment,2019-09-20,1,filing_or_source,,the [name] .. Source: [name] <date> .. The ..,strong
+doc_3147.txt,408,amendment,2019-09-20,1,filing_or_source,,.. Source: [name] <date> .. [name] .. [name],strong
+doc_3147.txt,436,amendment,2019-09-20,1,filing_or_source,,[name] .. Source: [name] <date>,strong
+doc_3322.txt,5,main,1998-02-24,1,agreement_date,,(the Agreement”) is made and entered into this the <date> .. by and ..,strong
+doc_3322.txt,19,main,1998-11-30,1,expiry_date,,and .. as .. shall continue through <date> .. [name] TO,strong
+doc_3617.txt,3,main,2010-05-18,1,agreement_date,effective_date,"This agreement (the Agreement"") is entered into as of <date> .. (the Effective Date"")",strong
+doc_3617.txt,13,main,2010-10-31,1,expiry_date,,shall commence on the Effective Date and conclude on <date> .. by,strong
+doc_3939.txt,1,main,2018-03-29,1,agreement_date,,[name] .. Dated <date> [name] agreement .. Signature,weak
+doc_3939.txt,13,main,2019-03-21,1,filing_or_source,,[name] Source: [name] <date> [name] .. THIS AGREEMENT,strong
+doc_3939.txt,57,main,2019-03-21,1,filing_or_source,,in the [name] .. Source: [name] <date> [name] the period of,strong
+doc_3939.txt,93,main,2019-03-21,1,filing_or_source,,of this agreement. .. Source: [name] <date> .. [name] ..,strong
+doc_3939.txt,137,main,2019-03-21,1,filing_or_source,,by the [name] .. Source: [name] <date> .. [name] .. The,strong
+doc_3939.txt,175,main,2019-03-21,1,filing_or_source,,the [name] and .. Source: [name] <date> .. the [name] will,strong
+doc_3939.txt,211,main,2019-03-21,1,filing_or_source,,on that .. Source: [name] <date> .. to the ..,strong
+doc_3939.txt,253,main,2019-03-21,1,filing_or_source,,and .. that: .. Source: [name] <date> (a) [name] and,strong
+doc_3939.txt,293,main,2019-03-21,1,filing_or_source,,to or .. Source: [name] <date> ..,strong
+doc_3939.txt,323,main,2019-03-21,1,filing_or_source,,[name] on .. Source: [name] <date> .. The [name] ..,strong
+doc_3939.txt,351,main,2019-03-21,1,filing_or_source,,.. or .. Source: [name] <date> .. a .. is,strong
+doc_3939.txt,381,main,2019-03-21,1,filing_or_source,,date of termination. .. Source: [name] <date> .. At the [name],strong
+doc_3939.txt,413,main,2019-03-21,1,filing_or_source,,.. this agreement. .. Source: [name] <date> .. [name] agreement ..,strong
+doc_3939.txt,449,main,2019-03-21,1,filing_or_source,,.. this agreement. .. Source: [name] <date> .. [name] No ..,strong
+doc_3939.txt,485,main,2019-03-21,1,filing_or_source,,.. the .. Source: [name] <date> ..,strong
+doc_3939.txt,519,main,2019-03-21,1,filing_or_source,,beginning of .. Source: [name] <date> [name] .. [name],strong
+doc_3939.txt,539,main,2019-03-21,1,filing_or_source,,[name] .. Source: [name] <date> [name] .. [name],strong
+doc_3939.txt,551,main,2019-03-21,1,filing_or_source,,.. [name] .. Source: [name] <date> [name] .. The [name],strong
+doc_3939.txt,563,main,2019-03-21,1,filing_or_source,,[name] .. Source: [name] <date> [name] .. [name],strong
+doc_3939.txt,597,main,2019-03-21,1,filing_or_source,,.. [name] .. Source: [name] <date> [name] by Signature [name],strong
+doc_3939.txt,631,main,2019-03-21,1,filing_or_source,,[name] .. Source: [name] <date>,strong
+doc_4186.txt,2,main,2011-01-04 or 2011-04-01,2,effective_date,,"[name] Agreement (the Agreement"") is effective as of the <date> (the Effective Date"") by",strong
+doc_4186.txt,30,main,2019-07-29,1,filing_or_source,,.. in this Agreement. Source: [name] <date> .. [name] ..,strong
+doc_4186.txt,62,main,2019-07-29,1,filing_or_source,,[name] .. and .. Source: [name] <date> .. [name],strong
+doc_4186.txt,111,main,2019-07-29,1,filing_or_source,,[name] .. this Agreement. .. Source: [name] <date> .. [name] and [name],strong
+doc_4186.txt,159,main,2019-07-29,1,filing_or_source,,.. shall .. Source: [name] <date> .. [name] ..,strong
+doc_4186.txt,215,main,2019-07-29,1,filing_or_source,,as .. by [name] .. Source: [name] <date> .. [name] .. [name],strong
+doc_4186.txt,263,main,2019-07-29,1,filing_or_source,,.. the .. Source: [name] <date> [name] will ..,strong
+doc_4186.txt,309,main,2019-07-29,1,filing_or_source,,[name] AGREEMENT [name] .. Source: [name] <date> .. [name] to the,strong
+doc_4186.txt,350,main,2019-07-29,1,filing_or_source,,.. in [name] .. Source: [name] <date> [name] .. of ..,strong
+doc_4186.txt,400,main,2019-07-29,1,filing_or_source,,to .. the .. Source: [name] <date> [name] .. of ..,strong
+doc_4186.txt,450,main,2019-07-29,1,filing_or_source,,.. terminate this Agreement. .. Source: [name] <date> [name] .. of ..,strong
+doc_4186.txt,493,main,2019-07-29,1,filing_or_source,,written and .. Source: [name] <date> .. [name] the Term,strong
+doc_4186.txt,544,main,2019-07-29,1,filing_or_source,,and the .. Source: [name] <date> The .. that,strong
+doc_4186.txt,574,main,2019-07-29,1,filing_or_source,,Signature: .. [name] .. Source: [name] <date> [name] A [name],strong
+doc_4186.txt,590,main,2019-07-29,1,filing_or_source,,[name] Source: [name] <date> [name] .. [name] ..,strong
+doc_4186.txt,605,main,2019-07-29,1,filing_or_source,,.. [name] .. [name] Source: [name] <date> [name] .. of ..,strong
+doc_4186.txt,631,main,2019-07-29,1,filing_or_source,,[name] Source: [name] <date> [name] .. of ..,strong
+doc_4326.txt,37,main,2017-04-26,1,execution_date,,[name] .. [name] Date: <date> Date: .. [name] ..,strong
+doc_4326.txt,37,main,2017-04-28,1,execution_date,,[name] .. [name] Date: <date> Date: <date> [name] .. of ..,strong
+doc_4326.txt,49,main,2017-12-31,1,other_reference,,.. [name] .. [name] .. prior to <date> .. [name],weak
+doc_4468.txt,7,main,1999-04-06,1,agreement_date,,"[name] AGREEMENT (""this Agreement"") is entered into this <date> by and .. [name]",strong
+doc_4468.txt,61,main,1999-04-01,1,other_reference,,by the .. day of each .. beginning in <date> .. The [name] ..,weak
+doc_4468.txt,95,main,1999-04-01,1,commencement_date,,this Agreement .. the [name] shall commence .. <date> and shall continue ..,strong
+doc_4684.txt,11,main,1996-10-11,1,effective_date,agreement_date,.. [name] AGREEMENT This agreement is made effective <date> by and .. [name],strong
+doc_4684.txt,35,main,1999-07-21,1,filing_or_source,,[name] by [name] .. Source: [name] <date> [name] and [name],strong
+doc_4684.txt,73,main,1999-07-21,1,filing_or_source,,to the termination date Source: [name] <date> .. in the Termination,strong
+doc_4684.txt,105,main,1999-07-21,1,filing_or_source,,.. that [name] AS Source: [name] <date> [name],strong
+doc_4684.txt,141,main,1999-07-21,1,filing_or_source,,.. [name] Source: [name] <date> This Agreement or ..,strong
+doc_4684.txt,179,main,1999-07-21,1,filing_or_source,,.. this Agreement .. Source: [name] <date> .. and .. to,strong
+doc_4684.txt,193,main,1996-10-11 or 1996-11-10,2,execution_date,,.. [name] Title: [name] Date: <date> .. [name],strong
+doc_4684.txt,197,main,1996-10-11 or 1996-11-10,2,execution_date,,.. [name] .. Title: [name] .. Date: <date> .. [name] A TO,strong
+doc_4684.txt,199,main,1996-10-11,1,agreement_date,,[name] AND [name] DATED <date> [name] OF [name] AND,weak
+doc_4684.txt,209,main,1999-07-21,1,filing_or_source,,[name] .. Source: [name] <date>,strong
+doc_4857.txt,7,main,2019-02-28,1,agreement_date,,"[name] Agreement (the Agreement"") is entered into as of <date> by and .. [name]",strong
+doc_4857.txt,33,main,2023-12-31,1,expiry_date,,shall begin on the date .. and shall expire <date> .. to ..,strong
+doc_4857.txt,33,main,2023-09-30,1,notice_deadline,,by written notice .. to [name] on or before <date> .. the,strong
+doc_4857.txt,33,main,2024-12-31,1,renewal_date,,.. the Term to .. extended to <date> .. [name] The,strong
+doc_4861.txt,9,main,2019-10-31,1,agreement_date,effective_date,"THIS [name] AGREEMENT (""Agreement"") is made as of <date> (""Effective Date"") by and",strong
+doc_4893.txt,5,main,2005-11-09,1,agreement_date,,"[name] .. [name] AGREEMENT THIS [name] AGREEMENT dated <date> (""Agreement"") .. [name]",strong
+doc_4893.txt,9,main,2005-11-09,1,other_reference,,[name] .. entered into a [name] Agreement dated <date> .. [name] as the,strong
+doc_4893.txt,51,main,2006-10-31,1,expiry_date,,.. [name] Agreement Expiration Date and [name] Date: <date> [name] TERMINATION [name],strong
+doc_5116.txt,5,main,1999-03-12,1,agreement_date,,"[name] AGREEMENT .. This [name] Agreement .. Agreement"") dated <date> .. by and ..",strong
+doc_5116.txt,19,main,1999-06-01,1,commencement_date,,.. Term .. This .. shall begin on <date> and shall terminate [name],strong
+doc_5116.txt,19,main,2000-06-01,1,expiry_date,,"This .. shall begin on <date> and shall terminate <date> .. Term"") This term",strong
+doc_5116.txt,25,main,1999-06-01,1,other_reference,,.. a .. this .. beginning <date> and .. until [name],weak
+doc_5116.txt,25,main,2000-09-01,1,other_reference,,.. this .. beginning <date> and .. until <date> .. by,weak
+doc_5116.txt,33,main,1999-06-01,1,other_reference,,or .. with .. [name] from <date> through [name] ..,weak
+doc_5116.txt,33,main,2000-06-01,1,other_reference,,.. with .. [name] from <date> through <date> .. [name],weak
+doc_5116.txt,55,main,2000-09-01,1,other_reference,,.. extended .. of .. and .. until <date> ..,weak
+doc_5116.txt,113,main,1999-03-26,1,other_reference,,[name] by .. [name] on or before <date> .. this Agreement shall,weak
+doc_5116.txt,145,main,1999-03-13,1,execution_date,,the date .. [name] Dated: <date> By: .. [name],strong
+doc_5116.txt,149,main,1999-03-13,1,execution_date,,[name] .. [name] Dated: <date> By: .. [name],strong
+doc_5150.txt,1,main,2018-07-19,1,agreement_date,,"Agreement"") is made and entered into as of this <date> .. by and ..",strong
+doc_5150.txt,3,main,2018-07-25,1,filing_or_source,,.. the [name] .. Source: [name] <date> .. [name] of [name],strong
+doc_5150.txt,11,main,2018-07-25,1,filing_or_source,,the .. is .. Source: [name] <date> .. [name] The,strong
+doc_5150.txt,19,main,2018-07-25,1,filing_or_source,,[name] prior to .. Source: [name] <date> .. [name] OF [name],strong
+doc_5150.txt,27,main,2018-07-25,1,filing_or_source,,[name] .. Source: [name] <date> .. [name] of [name],strong
+doc_5150.txt,35,main,2018-07-25,1,filing_or_source,,to .. Source: [name] <date> .. [name] ..,strong
+doc_5150.txt,43,main,2018-07-25,1,filing_or_source,,termination of this Agreement. .. Source: [name] <date> .. [name] OF [name],strong
+doc_5150.txt,51,main,2018-07-25,1,filing_or_source,,Agreement shall .. Source: [name] <date> .. [name] and [name],strong
+doc_5150.txt,59,main,2018-07-25,1,filing_or_source,,.. or .. Source: [name] <date> IN [name] THE,strong
+doc_5150.txt,69,main,2018-07-25,1,filing_or_source,,Title: [name] .. Source: [name] <date>,strong
+doc_5156.txt,13,main,1998-12-18,1,agreement_date,,This [name] Agreement (“Agreement”) is entered into as of <date> .. by and ..,strong
+doc_5156.txt,23,main,1998-11-04,1,commencement_date,,a period of .. to commence on <date> (the [name] Period”) and,strong
+doc_5156.txt,23,main,1999-01-04,1,commencement_date,,.. to commence on the .. date of <date> .. earlier,weak
+doc_5156.txt,23,main,2000-07-01,1,notice_deadline,,the [name] Term”). The [name] .. that prior to <date> .. [name] will ..,strong
+doc_5156.txt,23,main,2000-08-31,1,notice_deadline,,acceptance or rejection of the [name] no later than <date> .. [name] ..,strong
+doc_5156.txt,23,main,2000-08-31,1,notice_deadline,,.. [name] acceptance or rejection of the [name] by <date> .. [name] ..,strong
+doc_5156.txt,25,main,2000-01-31,1,other_reference,,In .. to the .. on or after <date> .. [name] ..,weak
+doc_5156.txt,53,main,1999-03-01,1,other_reference,,.. earlier than <date> and [name] shall ..,weak
+doc_5156.txt,55,main,1999-01-04,1,other_reference,,first .. shall .. on or .. <date> .. or in ..,weak
+doc_5156.txt,156,main,1999-01-12 or 1999-12-01,2,execution_date,,[name] .. (Title) (Title) <date> ..,weak
+doc_5156.txt,156,main,1998-12-18,1,execution_date,,[name] .. (Title) (Title) <date> <date> .. (Date),weak
+doc_5288.txt,10,main,1996-03-01,1,effective_date,,[name] AND [name] Agreement [name] Effective Date: <date> Term: .. [name],strong
+doc_5288.txt,52,main,1996-10-16,1,execution_date,,.. [name] .. [name] AGREEMENT [name] Date: <date> Date: [name] ..,strong
+doc_5288.txt,52,main,1996-11-05,1,execution_date,,.. [name] AGREEMENT [name] Date: <date> Date: <date> [name] Agreement,strong
+doc_5288.txt,275,main,1991-05-14,1,other_reference,,.. by the [name] of [name] dated <date> will .. to the,strong
+doc_5589.txt,9,main,2000-04-15,1,commencement_date,,.. of .. [name] DISTRIBUTION PERIOD: <date> through [name] ..,weak
+doc_5589.txt,9,main,2000-10-15,1,expiry_date,,of .. [name] DISTRIBUTION PERIOD: <date> through <date> .. [name] from the,weak
+doc_5589.txt,17,main,2000-04-15,1,unassigned,,of .. of [name] in .. or <date> .. [name],none
+doc_5589.txt,21,main,2000-04-15,1,other_reference,,than .. of [name] in .. by <date> .. This ..,weak
+doc_5589.txt,21,main,2000-04-01,1,other_reference,,to .. by [name] no later than [name] <date> .. with .. to,weak
+doc_5589.txt,21,main,2000-04-15,1,other_reference,,.. to .. by [name] no later than <date> .. In the ..,weak
+doc_6744.txt,3,main,2019-11-25,1,agreement_date,,"AND [name] AGREEMENT (this Agreement"") is made as of <date> by and .. [name]",strong
+doc_6744.txt,15,main,2022-12-31,1,expiry_date,,"Date"") and will continue until the earlier of .. <date> .. the termination",strong
+doc_6744.txt,15,main,1996-02-23,1,other_reference,,[name] .. that certain [name] dated as of <date> of certain ..,strong
+doc_6744.txt,19,main,2019-11-25,1,filing_or_source,,commencement of the Term. Source: [name] <date> .. [name],strong
+doc_6744.txt,37,main,2019-11-25,1,filing_or_source,,[name] .. Source: [name] <date> .. [name] .. [name],strong
+doc_6744.txt,63,main,2019-11-25,1,filing_or_source,,.. Source: [name] <date> .. Termination in the,strong
+doc_6744.txt,87,main,2019-11-25,1,filing_or_source,,.. Source: [name] <date> .. [name] notice,strong
+doc_6744.txt,97,main,2019-11-25,1,filing_or_source,,Agreement. .. Source: [name] <date> .. [name] of [name],strong
+doc_6744.txt,117,main,2019-11-25,1,filing_or_source,,[name] .. Source: [name] <date> SIGNATURE [name] TO [name],strong
+doc_6744.txt,127,main,2019-11-25,1,filing_or_source,,[name] .. [name] Source: [name] <date>,strong
+doc_6836.txt,25,main,2018-09-11 or 2018-11-09,2,filing_or_source,,a .. Source: [name] <date> .. [name] shall ..,strong
+doc_6836.txt,63,main,2018-09-11 or 2018-11-09,2,filing_or_source,,to .. Source: [name] <date> .. to this Agreement,strong
+doc_6836.txt,105,main,2018-09-11 or 2018-11-09,2,filing_or_source,,in .. Source: [name] <date> or .. to,strong
+doc_6836.txt,141,main,2018-09-11 or 2018-11-09,2,filing_or_source,,.. of each Source: [name] <date> .. notice or ..,strong
+doc_6836.txt,171,main,2018-09-11 or 2018-11-09,2,filing_or_source,,[name] of [name] Source: [name] <date> [name] .. [name],strong
+doc_6836.txt,177,main,2018-08-29,1,filing_or_source,,<date> [name] .. [name] Rev. [name] <date> .. [name] Source: [name],strong
+doc_6836.txt,179,main,2018-09-11 or 2018-11-09,2,filing_or_source,,<date> .. [name] Source: [name] <date> [name] A [name],strong
+doc_6836.txt,187,main,2018-09-11 or 2018-11-09,2,filing_or_source,,.. Source: [name] <date> [name],strong
+doc_6836.txt,203,main,2018-09-11 or 2018-11-09,2,filing_or_source,,of .. Source: [name] <date> [name],strong
+doc_6836.txt,217,main,2018-09-11 or 2018-11-09,2,filing_or_source,,[name] .. Source: [name] <date>,strong
+doc_6887.txt,5,main,2019-02-12 or 2019-12-02,2,filing_or_source,,[name] the [name] Source: [name] <date> [name] AGREEMENT THIS,strong
+doc_6887.txt,11,main,2018-01-15,1,agreement_date,,[name] AGREEMENT THIS AGREEMENT is made on the <date> .. [name],strong
+doc_6887.txt,13,main,2019-02-12 or 2019-12-02,2,filing_or_source,,[name] Source: [name] <date> .. [name] OF [name],strong
+doc_6887.txt,21,main,2019-02-12 or 2019-12-02,2,filing_or_source,,[name] Source: [name] <date> .. The ..,strong
+doc_6887.txt,29,main,2019-02-12 or 2019-12-02,2,filing_or_source,,[name] Source: [name] <date> .. [name] AND [name],strong
+doc_6887.txt,37,main,2019-02-12 or 2019-12-02,2,filing_or_source,,[name] Source: [name] <date> .. [name] .. [name],strong
+doc_6887.txt,45,main,2019-02-12 or 2019-12-02,2,filing_or_source,,[name] Source: [name] <date> .. [name] .. of,strong
+doc_6887.txt,53,main,2019-02-12 or 2019-12-02,2,filing_or_source,,[name] Source: [name] <date> .. [name] OF [name],strong
+doc_6887.txt,61,main,2019-02-12 or 2019-12-02,2,filing_or_source,,[name] Source: [name] <date> .. No [name],strong
+doc_6887.txt,69,main,2019-02-12 or 2019-12-02,2,filing_or_source,,[name] Source: [name] <date> .. [name] ..,strong
+doc_6887.txt,77,main,2019-02-12 or 2019-12-02,2,filing_or_source,,[name] Source: [name] <date> [name] by,strong
+doc_6887.txt,83,main,2018-01-15,1,execution_date,,to .. on .. of [name] Date <date> In the .. of:,strong
+doc_6887.txt,83,main,2018-01-15,1,execution_date,,<date> In the .. of: [name] Signature .. Date <date> [name],strong
+doc_6887.txt,83,main,2018-01-31,1,execution_date,,[name] of [name] Date <date> In the .. of:,strong
+doc_6887.txt,83,main,2018-01-31,1,execution_date,,<date> In the .. of: [name] Signature .. Date <date> [name],strong
+doc_6887.txt,85,main,2019-02-12 or 2019-12-02,2,filing_or_source,,[name] Source: [name] <date> [name] A .. The,strong
+doc_6887.txt,93,main,2019-02-12 or 2019-12-02,2,filing_or_source,,[name] Source: [name] <date> [name] .. THE,strong
+doc_6887.txt,101,main,2019-02-12 or 2019-12-02,2,filing_or_source,,[name] Source: [name] <date>,strong
+doc_7003.txt,1,main,2018-09-28,1,agreement_date,,[name] And [name] Dated: <date> Source: [name],weak
+doc_7003.txt,3,main,2019-03-09 or 2019-09-03,2,filing_or_source,,[name] Dated: <date> Source: [name] <date> [name] AND [name] AGREEMENT,strong
+doc_7003.txt,9,main,2018-09-28,1,agreement_date,effective_date,"(this Agreement"") is made and entered into as of <date> (""Effective Date"") by and",strong
+doc_7003.txt,9,main,2018-01-18,1,other_reference,,and [name] entered into the [name] Agreement [name] dated <date> .. as .. by,strong
+doc_7003.txt,9,main,2018-04-18,1,other_reference,,".. by the Amendment to [name] Agreement [name] dated <date> (the [name] Agreement"") ..",strong
+doc_7003.txt,11,main,2019-03-09 or 2019-09-03,2,filing_or_source,,.. shall .. Source: [name] <date> the .. as,strong
+doc_7003.txt,21,main,2019-03-09 or 2019-09-03,2,filing_or_source,,with the [name] .. Source: [name] <date> [name] on the ..,strong
+doc_7003.txt,29,main,2019-03-09 or 2019-09-03,2,filing_or_source,,of .. Source: [name] <date> to [name] shall,strong
+doc_7003.txt,37,main,2019-03-09 or 2019-09-03,2,filing_or_source,,termination or expiration. .. Source: [name] <date> .. [name] The,strong
+doc_7003.txt,45,main,2019-03-09 or 2019-09-03,2,filing_or_source,,[name] .. Source: [name] <date> IN [name] the,strong
+doc_7003.txt,59,main,2019-03-09 or 2019-09-03,2,filing_or_source,,.. [name] .. Source: [name] <date> [name],strong
+doc_7003.txt,67,main,2019-03-09 or 2019-09-03,2,filing_or_source,,[name] .. [name] .. Source: [name] <date> [name],strong
+doc_7003.txt,81,main,2019-03-09 or 2019-09-03,2,filing_or_source,,[name] .. [name] .. Source: [name] <date> [name] .. [name],strong
+doc_7003.txt,89,main,2019-03-09 or 2019-09-03,2,filing_or_source,,[name] .. [name] .. Source: [name] <date>,strong
+doc_7080.txt,3,main,2013-08-01,1,agreement_date,effective_date,"[name] .. [name] AGREEMENT THIS AGREEMENT is made this <date> .. (the Effective Date"")",strong
+doc_7080.txt,51,main,2015-05-31,1,expiry_date,,Term. The term of this Agreement shall terminate on <date> ..,strong
+doc_7080.txt,129,main,2013-08-01,1,other_reference,,[name] .. [name] A [name] AS OF <date> [name] of [name],weak
+doc_7140.txt,2,main,2019-07-31,1,agreement_date,effective_date,"(""Agreement"") is made and entered into as of this <date> (""Effective Date"") by and",strong
+doc_7140.txt,106,main,2019-08-12 or 2019-12-08,2,filing_or_source,,.. Source: [name] <date> [name] and,strong
+doc_7140.txt,220,main,2019-08-12 or 2019-12-08,2,filing_or_source,,.. Source: [name] <date> [name] of [name],strong
+doc_7140.txt,335,main,2019-08-12 or 2019-12-08,2,filing_or_source,,.. Source: [name] <date> [name] as to the,strong
+doc_7140.txt,432,main,2019-08-12 or 2019-12-08,2,filing_or_source,,.. Source: [name] <date> [name] .. [name],strong
+doc_7140.txt,457,main,2019-08-12 or 2019-12-08,2,filing_or_source,,[name] .. Source: [name] <date>,strong
+doc_7384.txt,5,main,1992-05-20,1,agreement_date,,[name] OR [name] THIS AGREEMENT (“Agreement”) entered into on <date> .. is .. [name],strong
+doc_7384.txt,115,main,1992-05-20,1,execution_date,,.. in .. as of <date> .. [name],strong
+doc_7384.txt,133,main,1992-05-20,1,agreement_date,,[name] .. [name] A TO [name] AGREEMENT DATED <date> [name],weak
+doc_7384.txt,145,main,1992-05-20,1,agreement_date,,.. [name] TO [name] AGREEMENT DATED <date> [name],weak
+doc_7384.txt,157,main,1992-05-20,1,other_reference,,.. [name] .. [name] dated <date> .. [name] .. [name],strong
+doc_7384.txt,157,main,2003-07-31,1,unassigned,,[name] .. [name] dated <date> .. [name] <date> [name] ..,none
+doc_7384.txt,157,main,2002-10-31,1,unassigned,,[name] <date> [name] .. [name] .. [name] <date> [name] ..,none
+doc_7384.txt,157,main,2002-10-31,1,unassigned,,[name] <date> [name] .. [name] .. [name] <date> [name] ..,none
+doc_7384.txt,157,main,2012-10-31,1,unassigned,,.. [name] <date> [name] .. [name] <date> [name] ..,none
+doc_7384.txt,157,main,2012-04-30,1,unassigned,,.. [name] <date> [name] .. [name] <date> .. [name] ..,none
+doc_7384.txt,157,main,2012-04-30,1,unassigned,,[name] .. [name] <date> .. [name] <date> [name],none
+doc_7384.txt,157,main,1990-01-10 or 1990-10-01,2,other_reference,,.. [name] <date> [name] dated <date> .. [name] .. [name],strong
+doc_7384.txt,157,main,2000-09-30,1,unassigned,,<date> [name] dated <date> .. [name] <date> [name] OF NOTICE OF,none
+doc_7384.txt,221,later instrument,2000-05-24,1,execution_date,,[name] BY: .. [name] .. [name] .. <date> Date Date [name],weak
+doc_7384.txt,243,later instrument,2000-06-01,1,other_reference,,is [name] through .. term) [name] beginning <date> and ending at the,weak
+doc_7384.txt,265,later instrument,2000-05-24,1,unassigned,,this .. [name] a .. of <date> [name] ..,none
+doc_7384.txt,277,later instrument,2000-06-01,1,unassigned,,[name] and .. that .. of (date) <date> .. by,none
+doc_7484.txt,5,main,2020-01-20,1,agreement_date,effective_date,"AGREEMENT THIS [name] AGREEMENT (this Agreement"") is made this <date> (the Effective Date"") by",strong
+doc_7774.txt,13,main,1998-01-26,1,agreement_date,,This [name] Agreement (the Agreement”) is dated as of <date> .. [name],strong
+doc_7774.txt,79,main,1998-02-01,1,commencement_date,,term of this Agreement (the Term”) will begin on <date> and end on the,strong
+doc_7774.txt,124,main,1997-12-05,1,other_reference,,the [name] Agreement .. [name] and the [name] dated <date> (the [name] the,strong
+doc_7951.txt,21,main,2000-01-10,1,agreement_date,,.. [name] This Agreement entered into this the <date> .. by and ..,strong
+doc_7951.txt,35,main,2001-03-29,1,filing_or_source,,.. Source: [name] <date> .. [name] .. At,strong
+doc_7951.txt,67,main,2001-03-29,1,filing_or_source,,[name] .. Source: [name] <date> ..,strong
+doc_7951.txt,109,main,2001-03-29,1,filing_or_source,,.. to this Agreement. Source: [name] <date> .. [name] ..,strong
+doc_7951.txt,133,main,2004-12-31,1,expiry_date,,of date first .. written and shall Continue through <date> (“the Term”). [name] the,strong
+doc_7951.txt,135,main,2001-03-29,1,filing_or_source,,.. of .. Source: [name] <date> .. [name] Termination,strong
+doc_7951.txt,165,main,2001-03-29,1,filing_or_source,,.. of .. Source: [name] <date> .. by ..,strong
+doc_7951.txt,199,main,2001-03-29,1,filing_or_source,,and [name] .. Source: [name] <date>,strong
+doc_8051.txt,3,main,2016-09-30,1,filing_or_source,,[name] .. Source: [name] <date> .. [name] ..,strong
+doc_8051.txt,11,main,2016-09-30,1,filing_or_source,,.. Source: [name] <date> .. to [name] A,strong
+doc_8051.txt,19,main,2016-09-30,1,filing_or_source,,Agreement .. Source: [name] <date> .. [name] ..,strong
+doc_8051.txt,33,main,2014-12-22,1,execution_date,,[name] .. [name] Date: <date> Date: [name] ..,strong
+doc_8051.txt,37,main,2014-12-22,1,execution_date,,.. [name] Date: <date> Date: <date> .. Source: [name],strong
+doc_8051.txt,39,main,2016-09-30,1,filing_or_source,,Date: <date> .. Source: [name] <date>,strong
+doc_8292.txt,11,main,1999-02-17,1,agreement_date,effective_date,"[name] Agreement (""Agreement"") is made .. entered into on <date> (""Effective Date"") by and",strong
+doc_8527.txt,7,main,1998-01-07 or 1998-07-01,2,effective_date,,".. [name] .. This Agreement is effective <date> (""Effective Date"") .. [name]",strong
+doc_8527.txt,641,main,1998-01-07 or 1998-07-01,2,execution_date,,Title: [name] Title: [name] Date: <date> Date: ..,strong
+doc_8527.txt,642,main,1998-07-07,1,execution_date,,[name] Title: [name] Date: <date> Date: <date> ..,strong
+doc_8596.txt,5,main,2003-12-23,1,execution_date,agreement_date,"THIS [name] AGREEMENT (this Agreement"") is executed this <date> .. by and ..",strong
+doc_9042.txt,147,main,2012-09-26,1,other_reference,,.. the [name] Agreement .. the .. dated <date> .. This Agreement shall,strong
+doc_9042.txt,161,main,2012-11-19,1,execution_date,,shall .. and the .. [name] <date> .. [name] ..,strong
+doc_9132.txt,2,main,2018-11-20,1,agreement_date,effective_date,"Agreement (""Agreement"") is made and entered into on the <date> (the Effective Date"") at",strong
+doc_9132.txt,76,main,2018-11-30,1,filing_or_source,,from [name] Source: [name] .. [name] <date> .. [name] or the,strong
+doc_9132.txt,123,main,2018-11-30,1,filing_or_source,,[name] and Source: [name] .. [name] <date> .. the [name],strong
+doc_9132.txt,212,main,2018-11-30,1,filing_or_source,,this Agreement. Source: [name] .. [name] <date> .. [name] .. that,strong
+doc_9132.txt,300,main,2018-11-30,1,filing_or_source,,the .. Source: [name] .. [name] <date> .. Termination by [name],strong
+doc_9132.txt,385,main,2018-11-30,1,filing_or_source,,[name] Source: [name] .. [name] <date> .. [name] .. [name],strong
+doc_9132.txt,464,main,2018-11-30,1,filing_or_source,,as .. Source: [name] .. [name] <date> .. Amendment. This Agreement,strong
+doc_9132.txt,492,main,2018-11-30,1,filing_or_source,,in .. Source: [name] .. [name] <date> IN [name] the,strong
+doc_9132.txt,505,main,2018-11-30,1,filing_or_source,,.. Source: [name] .. [name] <date> [name] A [name],strong
+doc_9132.txt,513,main,2018-11-30,1,filing_or_source,,[name] .. Source: [name] .. [name] <date>,strong
+doc_9159.txt,5,main,2010-01-01,1,effective_date,agreement_date,"This [name] Agreement (the Agreement"") is entered into effective <date> by and .. [name]",strong
+doc_9159.txt,7,main,2005-02-07,1,other_reference,,of the [name] .. to [name] Agreements dated <date> .. [name] ..,strong
+doc_9159.txt,7,main,2006-02-01,1,other_reference,,[name] .. to [name] Agreements dated <date> .. <date> .. [name] ..,strong
+doc_9159.txt,7,main,2007-01-01,1,other_reference,,.. to [name] Agreements dated <date> .. <date> .. <date> .. [name] ..,strong
+doc_9159.txt,7,main,2008-01-01,1,other_reference,,[name] Agreements dated <date> .. <date> .. <date> .. <date> and [name] ..,strong
+doc_9159.txt,7,main,2009-01-01,1,other_reference,,dated <date> .. <date> .. <date> .. <date> and <date> .. [name] ..,strong
+doc_9159.txt,11,main,2010-01-01,1,commencement_date,,Agreement and the .. shall commence on <date> and extend through [name],strong
+doc_9159.txt,11,main,2010-12-31,1,expiry_date,,.. shall commence on <date> and extend through <date> .. [name] and,strong
+doc_9159.txt,21,main,2010-02-01,1,other_reference,,.. in .. on or before <date> in the .. of,weak
+doc_9159.txt,21,main,2010-03-01,1,other_reference,,or before the first day of each .. commencing <date> and ending with the,weak
+doc_9159.txt,21,main,2010-12-01,1,other_reference,,commencing <date> and ending with the .. on <date> .. this Agreement is,weak
+doc_9159.txt,79,main,2010-12-31,1,notice_deadline,,shall .. the .. at .. prior to <date> to terminate this Agreement,strong
+doc_9525.txt,1,main,2017-04-07,1,agreement_date,effective_date,"(this Agreement"") is made and entered into .. the <date> (""Effective Date"") by and",strong
+doc_9525.txt,13,main,2017-04-18,1,filing_or_source,,the [name] .. Source: [name] <date> .. [name] shall,strong
+doc_9525.txt,21,main,2017-04-18,1,filing_or_source,,in .. [name] .. Source: [name] <date> .. [name],strong
+doc_9525.txt,29,main,2017-04-18,1,filing_or_source,,.. or .. Source: [name] <date> .. [name] termination or,strong
+doc_9525.txt,37,main,2017-04-18,1,filing_or_source,,of [name] .. Source: [name] <date> .. [name] ..,strong
+doc_9525.txt,43,main,2017-04-17,1,execution_date,,A. [name] Title: [name] Title: [name] .. [name] Date: <date> Date: [name] ..,strong
+doc_9525.txt,43,main,2017-04-17,1,execution_date,,Title: [name] Title: [name] .. [name] Date: <date> Date: <date> .. Source: [name],strong
+doc_9525.txt,45,main,2017-04-18,1,filing_or_source,,<date> Date: <date> .. Source: [name] <date> [name] A [name],strong
+doc_9525.txt,57,main,2017-04-18,1,filing_or_source,,[name] OR [name] .. Source: [name] <date> [name],strong
+doc_9525.txt,71,main,2017-04-18,1,filing_or_source,,.. in .. Source: [name] <date> [name],strong
+doc_9525.txt,79,main,2017-04-18,1,filing_or_source,,[name] .. Source: [name] <date>,strong
+doc_9563.txt,9,main,2005-12-08,1,effective_date,,"AGREEMENT (the Agreement"") shall .. effective as of .. <date> (hereinafter Effective Date"") by",strong
+doc_9563.txt,99,main,2005-12-08,1,execution_date,,.. [name] .. [name] <date> [name] ..,weak
+doc_9563.txt,99,main,2005-12-07,1,execution_date,,[name] .. [name] <date> <date> .. Date Date,weak
