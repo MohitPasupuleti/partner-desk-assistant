@@ -1,18 +1,27 @@
-"""Local rank fusion for two already-scoped candidate lists. No model calls."""
+"""Local rank fusion for one or more already-scoped candidate lists. No model calls."""
 from copy import deepcopy
 
 
 def fuse(bm25, dense, *, group, filename, k=60, top_k=3):
+    return fuse_many((bm25, dense), group=group, filename=filename, k=k, top_k=top_k)
+
+
+def fuse_many(batches, *, group, filename, k=60, top_k=3):
     """Pass the group and filename from the trusted resolver. Use 1-based ranks."""
     if not group or not filename or any(type(x) is not int or x < 1 for x in (k, top_k)):
         raise ValueError("Expected positive limits and a resolved source")
+    batches = tuple(batches)
+    if not batches:
+        raise ValueError("No candidate lists")
+    bm25 = batches[0]
     for field in ("qid", "agreement_id"):
-        if not bm25.get(field) or bm25[field] != dense.get(field):
+        if not bm25.get(field) or any(bm25[field] != b.get(field) for b in batches):
             raise ValueError("Different requests")
-    if bm25.get("warnings") != dense.get("warnings") or bm25.get("warnings") not in ([], ["REGISTER_DIFFERS"]):
+    if (bm25.get("warnings") not in ([], ["REGISTER_DIFFERS"])
+            or any(b.get("warnings") != bm25["warnings"] for b in batches)):
         raise ValueError("Unverified warning")
     scores, sources = {}, {}
-    for batch in (bm25, dense):
+    for batch in batches:
         if batch.get("scope") != "LOCAL_ONLY" or batch.get("external_model_allowed") is not False:
             raise ValueError("Unverified scope")
         if batch.get("status") not in ("retrieved", "no_match"):
