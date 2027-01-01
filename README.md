@@ -28,7 +28,7 @@ We tested spaCy 3.8.21 with en_core_web_sm 3.8.0. The download needs network acc
 
 ## How to check the data handover
 
-[Mohit, Data Owner](docs/CONTRIBUTIONS.md#mohit-pasupuleti-mohitpasupuleti) owns the local build and the register check. The build is ready for Shivam to test retrieval locally. The final register check is still pending.
+[Mohit, Data Owner](docs/CONTRIBUTIONS.md#mohit-pasupuleti-mohitpasupuleti) owns the local build and the register check. The build is ready for Shivam to test retrieval locally. Run `python src/check_register.py` for the register check. It lists 11 contradictions, and the client's checker counted 11 of its 14 with no false alarms.
 
 | What to check | What you should see |
 |---|---|

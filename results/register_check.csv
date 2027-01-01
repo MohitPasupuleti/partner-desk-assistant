@@ -1,0 +1,12 @@
+agreement_id,field,register_value,contract_value,evidence
+AGR-9805,law,Malaysia,England,"doc_3142.txt, governing law line 49"
+AGR-9075,file,doc_3617.txt,doc_9159.txt,"both party names open doc_9159.txt, not doc_3617.txt; doc_9159.txt also fits law and date"
+AGR-8446,law,Israel,New York,"doc_7140.txt, governing law line 376"
+AGR-8142,file,doc_9159.txt,doc_3617.txt,"both party names open doc_3617.txt, not doc_9159.txt; doc_3617.txt also fits law and date"
+AGR-3022,date,1999-12-03,1999-03-12 and 1999-06-01,doc_5116.txt line 5 (agreement_date); doc_5116.txt line 19 (commencement_date)
+AGR-4789,party,"PARTY_B withheld, register line 20","withheld, see evidence",doc_8527.txt line 10: PARTY_B absent here; full name opens doc_5288.txt
+AGR-9881,law,India (Mumbai),New York,"doc_9132.txt, governing law line 422"
+AGR-5305,date,1999-06-12,1999-06-21,doc_1707.txt line 3 (agreement_date)
+AGR-6768,date,2019-11-15,2019-11-25,doc_6744.txt line 3 (agreement_date)
+AGR-3169,date,"September 28, 2019",2018-09-28,doc_7003.txt line 9 (agreement_date)
+AGR-3503,law,Quebec,Ontario,"doc_2200.txt, governing law line 901"

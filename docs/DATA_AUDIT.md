@@ -97,7 +97,7 @@ The evidence for the findings below comes from the supplied files. An earlier re
 Here’s how to read the findings. A script can flag a reference to a missing schedule. Someone still needs to check whether the schedule appears under another heading. I kept those steps separate so we can go back to the evidence when we disagree.
 
 - **Rule.** This is what the script picked up before anyone reviewed the passage.
-- **Reading.** AI assistants recorded the relevant lines in [the review files](review/). Each note carries the source hash so the script can catch a replacement file.
+- **Reviewed.** The [review notes](review/) point to the lines checked in each file. Each note includes the file hash so we can tell if the source changes.
 - **Accepted by me.** I accepted five classifications: `doc_4857`, `doc_3147` and `doc_9132` as confirmed incomplete, and `doc_5288` and `doc_8051` as suspected incomplete. I also accepted two rules. A file whose values are masked stays under review unless something else shows that text is missing. And we may use calculated end dates for the first term, on the conditions given below.
 
 ```
@@ -228,6 +228,33 @@ I kept the discrepancy and its possible explanation in separate columns. We can 
 
 Agreement dates: 25 rows match, 6 hold a signing or amendment date, 6 differ, 1 is blank and 4 cannot be tested.
 
+#### The register list we hand over
+
+`python src/check_register.py` turns the comparison above into [register_check.csv](../results/register_check.csv). Party, law and date findings cite agreement lines. File findings identify the alternative file and the fields that support it.
+
+| Field | Register lines | What we compare |
+|---|---|---|
+| Governing law | 9, 11, 21, 42 | The jurisdiction in the governing law clause. Courts, addresses and places of incorporation don't count |
+| Date | 19, 25, 32, 36 | The agreement, effective or start date the file states |
+| Party | 20 | The full name is missing here and opens another agreement |
+| File | 10, 18 | Both parties open the other file, and its law and date fit too |
+
+Lines 10 and 18 also differ on party, law and date. An exchange of file references would explain all six differences. We flag the two references and leave the original links untouched.
+
+The literal check flags 68 distinct ID and field pairs. After normalisation we count 15 mismatched cells across 11 rows. Grouping the suspected swap gives 11 distinct ID and field pairs overall. The client's checker found 11 of its 14 contradictions in the list, with no false alarms.
+
+We hold a party finding if we cannot locate one clear replacement in the opening. We also hold missing law citations and competing file matches. A revision date alone cannot confirm a start date. The [comparison on five synthetic cases](decisions/05_register_contradictions_evidence.md#comparing-the-same-five-examples) shows why the counting method matters.
+
+**What it misses.** Three of the client's contradictions aren't on our list, and the checker doesn't say which. We hold these for a person because the pack doesn't settle them:
+
+- **Line 33, party.** One of three words in the name matches. Nothing we received links the two companies.
+- **Line 20, date.** It is the last signing date, and the agreement states a separate effective date.
+- **Line 8, file.** We never received the file, so there is no agreement to compare.
+- **Lines 22, 27, 40, 41 and 44, date.** A signing or amendment date that may well be right.
+- **Blank or untestable cells.** Law on 5, 26, 40 and 41. Date on 15, 16, 17 and 28.
+
+The check also ignores company suffixes and doesn't test which party is the buyer.
+
 #### Ledger
 
 The counts here are ledger rows out of 309, or pairs of rows. A posting alone cannot establish whether money changed hands or whether the contract allowed it.
@@ -267,11 +294,11 @@ The 86 late rows can have ordinary reasons: a renewal, an extension, an amendmen
 #### Still open
 
 - We have no precision or recall for any rule. They were written and checked on the same files.
-- The assistant's readings are not a legal review. I accepted only the decisions listed at the start of this section.
+- I accepted only the classifications and rules listed at the start of this section. The remaining findings still need confirmation. Legal review is separate.
 - Only 20 files were read from the first to the last line for gaps. The other files were read around their openings, terms and signatures.
 - The privacy check does not read charts, and it knows a name only from the register, the ledger, the mails or a signature mark. A clean result means that we found nothing, not that nothing is there.
 - Phase 3 below looks at authenticity, authority and confidentiality. Decision 01 records which copies we kept.
-- The local R1 build is described below. `results/register_check.csv` (R2) is not made yet.
+- The local R1 build is described below. The register check (R2) is under [The register list we hand over](#the-register-list-we-hand-over).
 - The previous vendor's report speaks of 46 files. We have 44 candidates.
 
 ### Phase 3. Can the desk rely on what a file says?

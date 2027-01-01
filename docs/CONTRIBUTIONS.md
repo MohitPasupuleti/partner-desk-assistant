@@ -36,13 +36,13 @@ Copy one block per member. Each member fills and commits their own block.
 
 I started by checking what was actually in the ZIP. Five candidate agreements were inside a second archive. That’s why [ingest.py](../src/ingest.py) opens each archive in memory and keeps the full path in the [file inventory](../results/physical_inspection.csv).
 
-Next I compared the register with the contracts. For example, the date on register line 20 appears beside a signature in `doc_8527`. The opening gives a different effective date. The [audit](DATA_AUDIT.md) explains how we kept those dates separate. AI assistants helped review the text. [The reading files](review/) distinguish the classifications I accepted from the ones still awaiting review.
+Next I compared the register with the contracts. For example, the date on register line 20 appears beside a signature in `doc_8527`. The opening gives a different effective date. The [audit](DATA_AUDIT.md) explains how we kept those dates separate. The [review notes](review/) show which passages were reviewed, which classifications I accepted and which ones I still need to check.
 
 For Day 2 I kept one file per agreement group. The [manifest](../results/indexing_manifest.csv) explains the four exclusions. The [build](../src/build_corpus.py) keeps the original line numbers so Shivam can check a quote against the handover. Nitya and I still need to agree on masking before any text goes to an external model.
 
 | Field                                         | Entry                                                                                                                                    |
 | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| Role                                          | Data Owner. R1 covers the [corpus build](../src/build_corpus.py) and [audit](DATA_AUDIT.md). R2 is still open. |
+| Role                                          | Data Owner. R1 covers the [corpus build](../src/build_corpus.py) and [audit](DATA_AUDIT.md). R2 covers the register checker and its tests. Technical acceptance passed, but three client-checker contradictions remain unidentified and final review is open. |
 | Pull requests I wrote                         | Pending                                                                                                                                  |
 | Pull requests I reviewed                      | Pending                                                                                                                                  |
 | Decision records I own, in `docs/decisions/`  | [01](decisions/01_index_exclusions.md) covers index exclusions. [05 and 09](DECISIONS.md) cover contradictions and register trust. |
