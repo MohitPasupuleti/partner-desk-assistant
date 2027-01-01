@@ -114,15 +114,14 @@ def select_evidence_quote(state: FlowState):
         context = state["context"]
         retriever = run.get_retriever()
 
-        # The existing R3 selector is deterministic. Repeated attempts
-        # therefore recheck the same candidate; they do not guarantee
-        # selection of a different candidate.
-        for attempt in range(1, MAX_QUOTE_ATTEMPTS + 1):
-
+        # A rejection belongs to this request only. Keep the same eligible passages.
+        rejected = []
+        for _ in range(MAX_QUOTE_ATTEMPTS):
             citation = select_quote(
                 context,
                 retriever.chunks,
                 run._mask_checked,
+                excluded_quotes=rejected,
             )
 
             if citation is None:
@@ -175,6 +174,8 @@ def select_evidence_quote(state: FlowState):
                     "route": "answer",
                     "reason": "verified_answer",
                 }
+
+            rejected.append(citation["quote"])
 
         raise FlowOperationalError("quote_verification_failed")
 

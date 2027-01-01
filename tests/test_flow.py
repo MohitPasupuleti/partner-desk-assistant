@@ -131,7 +131,7 @@ def test_verified_quote_returns_answer(monkeypatch):
     monkeypatch.setattr(
         flow,
         "select_quote",
-        lambda context, chunks, mask_text: {
+        lambda context, chunks, mask_text, **kwargs: {
             "file": "doc_0001.txt",
             "quote": quote,
         },
@@ -149,6 +149,38 @@ def test_verified_quote_returns_answer(monkeypatch):
     assert result["answer"] == quote
     assert len(result["citations"]) == 1
     assert set(result) == {"route", "answer", "citations"}
+
+
+@pytest.mark.parametrize("has_alternative", [True, False])
+def test_retry_uses_another_quote_or_declines(monkeypatch, has_alternative):
+    first = "Either party may terminate on 30 days written notice."
+    second = "The supplier must give 60 days notice of termination."
+    lines = (first, second) if has_alternative else (first,)
+    file = "doc_0001.txt"
+    passages = tuple(flow.run.MaskedPassage(i, str(i), file, "main", i, i, text)
+                     for i, text in enumerate(lines, 1))
+    context = flow.run.MaskedContext("ready_for_local_checks", "checked", "termination notice", passages)
+    chunks = {p.chunk_id: dict(vars(p), scope="LOCAL_ONLY", external_model_allowed=False,
+                               source_sha256="fixture") for p in passages}
+    monkeypatch.setattr(flow.run, "get_retriever", lambda: SimpleNamespace(chunks=chunks))
+    monkeypatch.setattr(flow.run, "_mask_checked", lambda s: (s, None))
+    monkeypatch.setattr("src.extractive.source_lines", lambda *args: lines)
+    monkeypatch.setattr(flow, "source_lines", lambda *args: lines)
+    checked = []
+
+    def verify(**kwargs):
+        checked.append(kwargs["quote"])
+        return {"valid": kwargs["quote"] == second}
+
+    monkeypatch.setattr(flow, "verify_quote", verify)
+    result = flow.select_evidence_quote({"context": context})
+    if has_alternative:
+        assert checked == [first, second]
+        assert result["reply"]["citations"] == [{"file": file, "quote": second}]
+    else:
+        assert checked == [first]
+        assert result["route"] == "decline"
+        assert flow.make_decline(result)["reply"]["citations"] == []
 
 
 def test_unverified_quote_raises_operational_error(monkeypatch):
@@ -202,11 +234,13 @@ def test_unverified_quote_raises_operational_error(monkeypatch):
         ],
     )
 
-    def fake_select(*args):
+    def fake_select(*args, excluded_quotes):
+        assert excluded_quotes == ([quote] if calls["count"] else [])
+        candidate = quote if not calls["count"] else quote.replace("thirty", "sixty")
         calls["count"] += 1
         return {
             "file": "doc_0001.txt",
-            "quote": quote,
+            "quote": candidate,
         }
 
     monkeypatch.setattr(flow, "select_quote", fake_select)
@@ -252,7 +286,7 @@ def test_missing_source_passage_raises_operational_error(monkeypatch):
     monkeypatch.setattr(
         flow,
         "select_quote",
-        lambda *args: {
+        lambda *args, **kwargs: {
             "file": "doc_0001.txt",
             "quote": (
                 "Either party may terminate this agreement by giving "

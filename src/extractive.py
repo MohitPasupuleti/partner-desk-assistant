@@ -11,6 +11,7 @@ from pathlib import PurePosixPath
 import re
 from zipfile import ZipFile
 
+from .accept import normalize_words
 from .bm25_tokenizer import tokenize
 from .ingest import decode_text
 from .retrieve import ROOT
@@ -107,8 +108,12 @@ def _sentences(lines, first, last):
                 yield quote
 
 
-def select_quote(context, chunks, mask_text):
-    """Use overlap, then BM25 order, then original sentence order to break ties."""
+def select_quote(context, chunks, mask_text, *, excluded_quotes=()):
+    """Rank eligible sentences by overlap, BM25 rank and source order.
+
+    Pass previously rejected quote strings from this request on a retry.
+    Compare them as the verifier does, but return the original source wording.
+    """
     if (context.status != "ready_for_local_checks" or context.scope != "LOCAL_ONLY"
             or context.external_model_allowed is not False or _PRIVATE.search(context.question)):
         return None
@@ -121,6 +126,7 @@ def select_quote(context, chunks, mask_text):
         return None
     needs_time = re.search(r"\b(?:how (?:long|many)|when|notice period|how much notice|deadline)\b",
                            context.question, re.I)
+    rejected = {tuple(normalize_words(text)) for text in excluded_quotes}
     best, winner = None, None
     for p in context.passages:
         src = chunks.get(p.chunk_id)
@@ -132,6 +138,9 @@ def select_quote(context, chunks, mask_text):
         if not 1 <= p.start_line <= p.end_line <= len(lines):
             return None
         for quote in _sentences(lines, p.start_line, p.end_line):
+            # The same sentence can occur in more than one retrieved chunk.
+            if rejected and tuple(normalize_words(quote)) in rejected:
+                continue
             if (quote not in src["text"] or quote not in p.text or _PRIVATE.search(quote)
                     or not _RULE.search(quote) or (needs_time and not _TIME.search(quote))):
                 continue
