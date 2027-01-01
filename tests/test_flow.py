@@ -170,7 +170,7 @@ def test_retry_uses_another_quote_or_declines(monkeypatch, has_alternative):
     context = flow.run.MaskedContext(
         "ready_for_local_checks",
         "checked",
-        "termination notice",
+        "days of notice",
         passages,
     )
 

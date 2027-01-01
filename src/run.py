@@ -24,6 +24,7 @@ from .chunking import DOCUMENT_FIELDS
 from .chunking_experiment import HOLD_FLAGS, INCLUDE
 from .extractive import select_quote
 from .retrieve import DEFAULT_K, ROOT, Retriever, normalize_id, read_metadata, summary
+from .topics import find_topic
 
 
 _engine = None
@@ -81,8 +82,9 @@ def request_fields(request):
 
 def retrieve_candidates(*, qid, agreement_id, question):
     """Private local evidence. Use summary() for any terminal display."""
-    return get_retriever().retrieve(qid=qid, agreement_id=agreement_id,
-                                   question=question, top_k=DEFAULT_K)
+    # A known topic has its own clause test, so read the whole agreement.
+    return get_retriever().retrieve(qid=qid, agreement_id=agreement_id, question=question,
+                                   top_k=None if find_topic(question) else DEFAULT_K)
 
 
 # Provisional local review rules. Incompleteness alone does not exclude a file.
@@ -170,7 +172,7 @@ def _verified_passage(p, engine, group, rank, link):
         p.get("agreement_group") == group and p.get("file") == engine.files.get(group)
         and isinstance(p.get("file"), str) and re.fullmatch(r"doc_[0-9]{4}\.txt", p["file"]) is not None
         and type(p.get("rank")) is int and p["rank"] == rank
-        and type(score) in (float, int) and score > 0 and math.isfinite(score)
+        and type(score) in (float, int) and math.isfinite(score)
         and all(type(n) is int for n in (first, last, start, end))
         and 1 <= first <= last and 0 <= start < end
         and isinstance(p.get("text"), str) and len(p["text"]) == end - start
@@ -204,7 +206,8 @@ def check_evidence(request):
     if result.get("status") == "no_match" and hits == []:
         return Evidence("decline", "no_match")
     if (result.get("status") != "retrieved" or result.get("reason") is not None
-            or not isinstance(hits, list) or not 1 <= len(hits) <= DEFAULT_K):
+            or not isinstance(hits, list) or not hits
+            or (len(hits) > DEFAULT_K and not find_topic(fields["question"]))):
         return Evidence("needs_review", "unverified_result")
 
     kept, withheld, seen = [], [], set()

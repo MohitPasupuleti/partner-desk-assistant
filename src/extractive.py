@@ -15,6 +15,7 @@ from .accept import normalize_words
 from .bm25_tokenizer import tokenize
 from .ingest import decode_text
 from .retrieve import ROOT
+from .topics import clauses, find_topic, strength
 
 
 @lru_cache(maxsize=1)
@@ -108,26 +109,51 @@ def _sentences(lines, first, last):
                 yield quote
 
 
+def _quotes(passage, source, lines, topic):
+    """Offer whole clauses on a known topic. Otherwise offer single sentences."""
+    if topic is None:
+        yield from _sentences(lines, passage.start_line, passage.end_line)
+        return
+    original = "\n".join(lines)
+    offset = len("\n".join(lines[:passage.start_line - 1]))
+    for clause in clauses(source["text"]):
+        start = original.find(clause, offset)
+        before, after = original[:start], original[start + len(clause):].lstrip()
+        # A page break can cut a sentence. Never offer half a rule or hide an exception that follows.
+        cut_before = before.rstrip(" \t")[-1:] not in ("", *"\n.;:!?") or (
+            clause[0].islower() and before.rstrip()[-1:] not in ("", *".;:!?"))
+        cut_after = (clause[-1] not in ".;:!?" and after[:1].islower()) or _QUALIFIER.match(after)
+        if start >= 0 and not cut_before and not cut_after:
+            yield clause
+
+
 def select_quote(context, chunks, mask_text, *, excluded_quotes=()):
-    """Rank eligible sentences by overlap, BM25 rank and source order.
+    """Pick the clause that states a rule on the topic asked about.
+
+    Without a known topic, rank sentences by overlap, BM25 rank and source order.
 
     Pass previously rejected quote strings from this request on a retry.
     Compare them as the verifier does, but return the original source wording.
     """
     if (context.status != "ready_for_local_checks" or context.scope != "LOCAL_ONLY"
-            or context.external_model_allowed is not False or _PRIVATE.search(context.question)):
+            or context.external_model_allowed is not False):
         return None
-    terms = _terms(context.question)
+    # A masked name does not change what is asked. Any other private detail still stops here.
+    question = context.question.replace("[REDACTED_PERSON]", "")
+    if _PRIVATE.search(question):
+        return None
+    topic = find_topic(question)
+    terms = _terms(question)
     numbers = {t for t in terms if t[0].isdigit()}
-    durations = set(_DURATION.findall(context.question.lower()))
+    durations = set(_DURATION.findall(question.lower()))
     qualifiers = terms & {"without", "except", "unless", "before", "after"}
     topics = terms - numbers - {"day", "month", "year", "period", "written", "not", "without"}
-    if not topics:
+    if not topics and not topic:
         return None
     needs_time = re.search(r"\b(?:how (?:long|many)|when|notice period|how much notice|deadline)\b",
-                           context.question, re.I)
+                           question, re.I)
     rejected = {tuple(normalize_words(text)) for text in excluded_quotes}
-    best, winner = None, None
+    found = []
     for p in context.passages:
         src = chunks.get(p.chunk_id)
         if (not src or src.get("scope") != "LOCAL_ONLY" or src.get("external_model_allowed") is not False
@@ -137,12 +163,17 @@ def select_quote(context, chunks, mask_text, *, excluded_quotes=()):
         lines = source_lines(p.file, src["source_sha256"])
         if not 1 <= p.start_line <= p.end_line <= len(lines):
             return None
-        for quote in _sentences(lines, p.start_line, p.end_line):
+        for quote in _quotes(p, src, lines, topic):
             # The same sentence can occur in more than one retrieved chunk.
             if rejected and tuple(normalize_words(quote)) in rejected:
                 continue
-            if (quote not in src["text"] or quote not in p.text or _PRIVATE.search(quote)
-                    or not _RULE.search(quote) or (needs_time and not _TIME.search(quote))):
+            if quote not in src["text"] or quote not in p.text or _PRIVATE.search(quote):
+                continue
+            if topic:
+                if fit := strength(topic, quote):
+                    found.append(((fit, -p.rank), p.file, quote))
+                continue
+            if (not _RULE.search(quote) or (needs_time and not _TIME.search(quote))):
                 continue
             words = _terms(quote)
             hits = terms & words
@@ -151,14 +182,12 @@ def select_quote(context, chunks, mask_text, *, excluded_quotes=()):
                     or not durations <= set(_DURATION.findall(quote.lower()))
                     or len(hits) < min(2, len(terms)) or 2 * len(hits) < len(terms)):
                 continue
-            score = (len(hits), -p.rank)
-            if best is None or score > best:
-                best, winner = score, (p.file, quote)
-    if winner is None:
-        return None
-    filename, quote = winner
-    # A name may be detected in the isolated sentence but missed in the passage.
-    masked, reason = mask_text(quote)
-    if reason or masked != quote:
-        return None
-    return {"file": filename, "quote": quote}
+            found.append(((len(hits), -p.rank), p.file, quote))
+    for _, filename, quote in sorted(found, key=lambda item: item[0], reverse=True):
+        # A name may be detected in the isolated sentence but missed in the passage.
+        masked, reason = mask_text(quote)
+        if not reason and masked == quote:
+            return {"file": filename, "quote": quote}
+        if topic is None:
+            return None
+    return None

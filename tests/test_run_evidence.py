@@ -103,6 +103,15 @@ class EvidenceChecks(unittest.TestCase):
             self.assertEqual(reply["citations"], [cite])
         check.assert_called_with(hit["file"])
 
+    def test_topic_question_reads_the_whole_agreement(self):
+        # A meaning score can be zero or negative. It orders passages and never approves them.
+        self.install(*(dict(candidate(i), score=3 - i) for i in range(1, 6)))
+        ask = {**REQUEST, "question": "Can we leave early?"}
+        self.assertEqual(len(run.check_evidence(ask).passages), 5)
+        self.assertIsNone(self.engine.retrieve.call_args.kwargs["top_k"])
+        self.held()  # Any other question still gets the short list only.
+        self.assertEqual(self.engine.retrieve.call_args.kwargs["top_k"], run.DEFAULT_K)
+
     def test_response_must_match_the_local_request(self):
         for change in (dict(qid="another"), dict(agreement_id="AGR-5678"),
                        dict(warnings=["REGISTER_DIFFERS"]), dict(status="unexpected"),
@@ -121,7 +130,7 @@ class EvidenceChecks(unittest.TestCase):
     def test_missing_restrictions_and_malformed_sources(self):
         for change in (dict(external_model_allowed=0), dict(scope="other"), dict(flags=None),
                        dict(start_line=0), dict(end_char_exclusive=1), dict(instrument=""),
-                       dict(restrictions={}), dict(rank=2), dict(score=float("nan")), dict(score=0)):
+                       dict(restrictions={}), dict(rank=2), dict(score=float("nan")), dict(score=None)):
             self.install({**candidate(1), **change})
             self.held()
         for key, value in (("status", "EXCLUDE"), ("register_link", "REGISTER_DIFFERS")):
@@ -189,8 +198,8 @@ class EvidenceChecks(unittest.TestCase):
 class LocalCorpus(unittest.TestCase):
     def test_development_probes(self):
         for filename, question, status, ranks in (
-                ("doc_5288.txt", "termination notice", "ready_for_masking", [1, 2, 3]),
-                ("doc_7080.txt", "termination notice", "ready_for_masking", [1, 2, 3]),
+                ("doc_5288.txt", "written notice", "ready_for_masking", [1, 2, 3]),
+                ("doc_7080.txt", "written notice", "ready_for_masking", [1, 2, 3]),
                 ("doc_9042.txt", "material breach 60 days written notice", "ready_for_masking", [1, 2]),
                 # Rank 2 holds the fee that was left blank. It must stay out.
                 ("doc_8596.txt", "fee", "ready_for_masking", [1]),

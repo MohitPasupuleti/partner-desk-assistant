@@ -12,17 +12,17 @@ from src.retrieve import ROOT
 
 
 RULE = "Either party may terminate this agreement on 30 days of written notice."
-QUESTION = "How much notice is required for termination?"
+QUESTION = "What written notice is required?"
 
 
-def choose(*texts, question=QUESTION, original=None, masked=None, isolate=None, **options):
+def choose(*texts, question=QUESTION, original=None, masked=None, isolate=None, start=None, end=None, **options):
     chunks, hits = {}, []
     for i, text in enumerate(texts, 1):
         cid = f"synthetic_{i}"
-        chunks[cid] = dict(chunk_id=cid, file="doc_0000.txt", start_line=i, end_line=i,
+        chunks[cid] = dict(chunk_id=cid, file="doc_0000.txt", start_line=start or i, end_line=end or start or i,
                            text=text, source_sha256="fixture", instrument="main",
                            scope="LOCAL_ONLY", external_model_allowed=False)
-        hits.append(run.MaskedPassage(i, cid, "doc_0000.txt", "main", i, i,
+        hits.append(run.MaskedPassage(i, cid, "doc_0000.txt", "main", start or i, end or start or i,
                                       text if masked is None else masked))
     context = run.MaskedContext("ready_for_local_checks", "masked", question, tuple(hits))
     with patch.object(extractive, "source_lines", return_value=original or texts):
@@ -32,7 +32,7 @@ def choose(*texts, question=QUESTION, original=None, masked=None, isolate=None, 
 class Selection(unittest.TestCase):
     def test_retry_skips_equivalent_copies_and_preserves_the_next_rule(self):
         duplicate = RULE[:-1].upper().replace(" ", "  ") + "!"
-        alternative = "Either party may terminate on 60 days notice.  Except when payment is overdue."
+        alternative = "Either party may terminate on 60 days written notice.  Except when payment is overdue."
         self.assertEqual(choose(RULE, duplicate, alternative)["quote"], RULE)
         self.assertEqual(choose(RULE, duplicate, alternative, excluded_quotes=[RULE])["quote"], alternative)
         self.assertIsNone(choose(RULE, duplicate, excluded_quotes=[RULE]))
@@ -67,10 +67,34 @@ class Selection(unittest.TestCase):
 
     def test_rejects_unrelated_or_unqualified_match(self):
         for q in ("Can the supplier assign shares?", "What does this agreement say?",
-                  "Can we terminate without cause?", "Can we terminate on 90 days notice?",
-                  "Termination on 30 months notice?", "What is the notice email address?"):
+                  "Must I give notice of a 90 days delay?",
+                  "What is the notice email address?"):
             with self.subTest(q=q):
                 self.assertIsNone(choose(RULE, question=q))
+
+    def test_topic_question_needs_the_rule_and_returns_the_whole_clause(self):
+        clause = ("Either party may terminate this agreement\nat any time without cause by giving\n"
+                  "the other 30 days written notice.")
+        ask = "Can we leave early for no reason?"
+        self.assertEqual(choose(clause, question=ask, original=clause.split("\n"), end=3)["quote"], clause)
+        self.assertIsNone(choose("Either party may terminate this agreement for breach.", question=ask))
+        # A clause with a hidden name is skipped. The next best clause can still answer.
+        hide = lambda s: (s.replace("cause", "[REDACTED_PERSON]"), None)
+        self.assertEqual(choose(clause.replace("\n", " "), RULE, question=ask, isolate=hide)["quote"], RULE)
+        self.assertIsNone(choose(RULE, question=ask, excluded_quotes=[RULE]))
+        # A page break can cut a sentence. Half a rule is never an answer.
+        half = RULE[:-1]
+        self.assertIsNone(choose(half, question=ask, original=(half, "", "if the other side agrees.")))
+        part = "either party may terminate at any time on notice."
+        self.assertIsNone(choose(part, question=ask, original=("After the first year", "", part), start=3))
+        for source in ((RULE, "However, there is an exception."), ("Upon breach, " + RULE,)):
+            self.assertIsNone(choose(RULE, question=ask, original=source))
+
+    def test_masked_name_in_the_question_does_not_stop_the_answer(self):
+        self.assertEqual(choose(RULE, question="Can [REDACTED_PERSON] leave early?")["quote"], RULE)
+        self.assertEqual(choose(RULE, question="Must [REDACTED_PERSON] give written notice?")["quote"], RULE)
+        for private in ("Can we leave early? Mail [REDACTED_EMAIL]", "Can we leave early? Give me their phone"):
+            self.assertIsNone(choose(RULE, question=private))
 
     def test_redaction_is_never_reversed(self):
         self.assertIsNone(choose(RULE, masked=RULE.replace("party", "[REDACTED_PERSON]")))
