@@ -5,7 +5,7 @@
 - **Question:** What checks a draft before it leaves, and how many tries does the flow get?
 - **Owner:** Flow and Safety Owner
 - **Kind:** Measure it
-- **Status:** Implemented; test review pending
+- **Status:** Implemented; targeted tests passed; full-suite corpus issue pending review.
 
 ## 2. Why it matters to the desk
 
@@ -24,44 +24,54 @@ Check that the response contains an answer and a citation, and that the quote me
 
 ### Option B — Independently verify the quotation, with a maximum of two attempts
 
-Check the selected quotation against the original source text using the quote-verification function. If verification fails, try the verification process again, up to the configured limit. If it still fails, decline safely.
+Check the selected quotation against the original source text using the quote-verification function. If verification fails, repeat the verification process up to the configured limit. If it still fails, raise an operational error rather than release an unverified answer as a legitimate contractual decline.
 
-- **Benefit:** Adds a source-level check before an answer leaves the flow.
-- **Cost:** Adds verification work and can result in a decline when a quotation cannot be verified.
+- **Benefit:** Adds a source-level check before an answer leaves the flow and distinguishes source-integrity failures from ordinary declines.
+- **Cost:** Adds verification work and can prevent an answer from being returned when a quotation cannot be verified.
 
 ## 4. Sources read
 
 - `C2_W13_Build4_Project_Brief.pdf`, pages 10–12: Decision 08, requirement R7, and the quote-matching rules.
 - `src/accept.py`: quote normalization and verification logic.
 - `src/extractive.py`: quote selection and retrieval of original source text.
-- `src/flow.py`: flow integration, retry limit, and safe decline handling.
-- `tests/test_flow.py`: tests for successful verification, failed verification, and missing source passages.
+- `src/flow.py`: flow integration, retry limit, operational-error handling, graph reuse, and safe public response.
+- `tests/test_flow.py`: tests for successful verification, failed verification, missing source passages, and operational failures.
 
 ## 5. What was tested
 
 The implementation was tested with:
 
 - Successful verification of a quotation found in the cited source.
-- Failed verification resulting in a safe decline after the configured maximum attempts.
-- Missing source passage resulting in a safe decline.
+- Failed verification raising an operational error after the configured maximum attempts.
+- Missing source passage raising a source-integrity operational error.
+- Evidence retrieval failure raising an operational error.
+- Safe declines for invalid agreement IDs, unresolved evidence, and masking failures.
+- Graph compilation and reuse.
+- Public response validation to ensure exactly three fields: `route`, `answer`, and `citations`.
 
-**Targeted test result:** 12 tests passed for `tests/test_accept.py` and `tests/test_flow.py`.
+**Latest targeted test result:** 9 tests passed in `tests/test_flow.py`.
 
-**Full test-suite result:** 346 passed, 1 failed, 18 skipped, and 85 subtests passed.
+**Earlier targeted test result:** 12 tests passed for `tests/test_accept.py` and `tests/test_flow.py`.
 
-The one failure was `tests/test_check_golden.py::CommandLine::test_a_complete_set_exits_with_zero`. The error reports that the clean copy of `doc_5288.txt` or its line map is missing or out of date and asks for `python src/build_corpus.py`. This is recorded as a corpus setup issue for review, not presented as a successful test.
+**Latest full test-suite result:** 347 passed, 1 failed, 18 skipped, and 85 subtests passed.
 
-**Commit:** To be filled in after the final Git commit.
+The one failure was `tests/test_check_golden.py::CommandLine::test_a_complete_set_exits_with_zero`. The error reports that the clean copy of `doc_5288.txt` or its line map is missing or out of date and asks for `python src/build_corpus.py`. This remains a corpus setup issue for review. The shared corpus was not rebuilt as part of this Flow change.
+
+**Flow implementation commit:** `564b42c` — Improve LangGraph flow safety and evaluation interface.
 
 ## 6. Choice, rationale, trade-off and change trigger
 
 **Choice:** Option B — independently verify the quotation and configure a maximum of two attempts.
 
-The flow uses `verify_quote()` to check that the selected quotation exists in the original source text and that the cited file matches the expected file. Only a verified quotation is passed to reply validation. If verification cannot be completed successfully within the attempt limit, the flow returns a safe decline.
+The flow uses `verify_quote()` to check that the selected quotation exists in the original source text and that the cited file matches the expected file. Only a verified quotation is passed to reply validation.
+
+If verification cannot be completed successfully within the attempt limit, the flow raises `FlowOperationalError("quote_verification_failed")`. Missing or invalid source information is also treated as an operational/source-integrity failure. These failures are kept distinct from legitimate contractual declines.
 
 The retry limit is defined by `MAX_QUOTE_ATTEMPTS = 2`.
 
-**Trade-off:** The extra verification step improves evidence reliability but adds processing and can cause a decline instead of returning an uncertain answer. The current retry loop rechecks the selected candidate; because quote selection is deterministic, it does not guarantee a different candidate on the second attempt.
+The graph is compiled once and reused. The public Flow result exposes only `route`, `answer`, and `citations`; internal evidence and graph state are not included.
+
+**Trade-off:** The extra verification step improves evidence reliability but adds processing and can prevent an answer from being returned. The current retry loop rechecks the selected candidate; because quote selection is deterministic, it does not guarantee a different candidate on the second attempt.
 
 **What would change the decision:** If testing shows that retries repeatedly check the same invalid candidate, I would change the retry mechanism to select an alternative eligible passage and verify that candidate, while retaining a strict retry cap. I would also revisit the limit if golden-set evidence shows that two attempts are insufficient or unnecessarily costly.
 
@@ -73,4 +83,4 @@ The retry limit is defined by `MAX_QUOTE_ATTEMPTS = 2`.
 
 ## 8. 60-second answer
 
-I chose independent quote verification because the assistant must prove that every quotation exists in the agreement file it cites. Checking only the response structure or quote length is not enough. I integrated the verification function into the LangGraph flow and set a maximum of two attempts. If the quote cannot be verified, the flow declines instead of returning unsupported evidence. The targeted tests passed. The full suite has one separate corpus setup failure involving `doc_5288.txt`, which I have documented for review. One limitation is that the current retry checks the selected candidate again rather than guaranteeing a different quote, so I would improve candidate selection if testing shows repeated failures.
+I chose independent quote verification because the assistant must prove that every quotation exists in the agreement file it cites. Checking only the response structure or quote length is not enough. I integrated the verification function into the LangGraph flow and set a maximum of two attempts. If the quote cannot be verified, the flow raises an operational error instead of returning unsupported evidence as a normal contractual decline. The Flow tests passed, including checks for evidence retrieval failures and missing source passages. The full suite has one separate corpus setup failure involving `doc_5288.txt`, which remains pending review. One limitation is that the current retry checks the selected candidate again rather than guaranteeing a different quote, so I would improve candidate selection if testing shows repeated failures.
