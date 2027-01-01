@@ -4,7 +4,7 @@
 
 Both sheets come from tools/prepare_labels.py, and each labeller fills one alone. Wherever the two differ,
 this script lists the question and writes nothing until golden/settled.csv holds the row you agreed on.
-It also waits while an agreement number is still open in golden/mapping_review.csv.
+It also waits while an agreement number is still open in golden/mapping_review.csv, unless --skip-held leaves those out.
 Join several clauses in one evidence cell with ||. An older golden set moves to golden_set.old.jsonl first.
 """
 import argparse
@@ -116,6 +116,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description="Join two label sheets into the golden set.")
     parser.add_argument("sheets", nargs=2)
     parser.add_argument("--settled")
+    parser.add_argument("--skip-held", action="store_true", help="leave out questions whose agreement number is still open")
     parser.add_argument("--out", default="golden/golden_set.jsonl")
     args = parser.parse_args(argv)
     out, inputs = Path(args.out), [Path(p) for p in (*args.sheets, args.settled) if p]
@@ -134,6 +135,12 @@ def main(argv=None):
         check_draft(path, sheet, questions)
     if missing := questions.keys() - (one.keys() & two.keys()):
         accept.stop(f"Missing from a sheet: {', '.join(sorted(missing))}.")
+    if args.skip_held and held:
+        for qid in held:
+            for sheet in (one, two, settled):
+                sheet.pop(qid, None)
+        print(f"LEFT OUT  agreement number still open: {', '.join(sorted(held))}")
+        held = {}
     rows, still_open = merge(one, two, settled)
     for qid, reason in held.items():
         print(f"REVIEW  {qid}: {reason}")

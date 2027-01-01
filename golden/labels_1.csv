@@ -1,0 +1,117 @@
+﻿qid,source_file,agreement_id,question,label,file,evidence
+G01,doc_5288.txt,AGR-4169,Does Ingram Micro have to buy a minimum amount from NETGEAR?,decline,,
+G02,doc_5288.txt,AGR-4169,"Hi team, we hear Ingram Micro may be sold. Does the NETGEAR agreement say what either side can do if the owner changes? Need this before the call.",decline,,
+G03,doc_5288.txt,AGR-4169,NETGEAR / Ingram Micro - any cap on what they pay if something goes wrong?,answer,doc_5288.txt,"IN NO EVENT WILL EITHER PARTY OR THEIR RESPECTIVE PARENT CORPORATIONS OR SUPPLIERS BE LIABLE
+FOR (1) THE COST OF SUBSTITUTE PROCUREMENT, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, OR (2) ANY DAMAGES RESULTING FROM INACCURATE OR LOST DATA OR LOSS OF USE OR PROFITS
+ARISING OUT OF OR IN CONNECTION WITH THIS AGREEMENT, THE FURNISHING OF SERVICES, OR THE USE
+OR PERFORMANCE OF PRODUCTS, EVEN IF INFORMED OF SUCH DAMAGES. EXCEPT FOR DAMAGES ARISING
+UNDER SECTIONS 14.A AND 16.A, IN NO EVENT WILL NETGEAR's OR BAY NETWORKS' TOTAL LIABILITY
+FOR ANY DAMAGES IN ANY ACTION BASED ON OR ARISING OUT OF OR IN CONNECTION WITH THE AGREEMENT
+EXCEED THE [*] TO NETGEAR PURSUANT TO THE AGREEMENT. EXCEPT FOR DAMAGES ARISING FROM BREACH
+OF SECTIONS 6.C AND 12,13 OR 17, IN NO EVENT WELL DISTRIBUTOR's TOTAL LIABILITY FOR ANY
+DAMAGES IN ANY ACTION BASED ON OR ARISING OUT OF OR IN CONNECTION WITH THE AGREEMENT EXCEED
+THE [*] TO NETGEAR PURSUANT TO THE AGREEMENT."
+G04,doc_4861.txt,AGR-1591,Can Premier Nutrition leave the Fonterra supply agreement early without giving a reason?,decline,,
+G05,doc_4861.txt,AGR-1591,"Hello, Premier Nutrition wants to visit Fonterra's plant and look at its records. Does the supply agreement allow that?",answer,doc_4861.txt,"PNC or its contracted third-party auditors may enter and audit/inspect Supplier's
+facilities where the Ingredients are produced, stored, packaged or otherwise processed [***]
+unless food safety is at issue or PNC has a good faith reason to believe the Ingredients are
+being stored, packaged, or processed || Records of
+environmental monitoring activities by the Supplier, following Supplier's established
+environmental monitoring program and standard operating procedures will be made available
+upon request to PNC."
+G06,doc_4861.txt,AGR-1591,Premier Nutrition / Fonterra - anything on change of control?,answer,doc_4861.txt,"Neither Party may transfer or assign any of its rights or obligations under
+this Agreement without the prior written consent of the other Party, except that either
+Party may assign this Agreement to any entity controlled by it, its parents, subsidiaries,
+or affiliates, or to any purchaser of the business to which this Agreement relates subject
+to the other Parties consent which will not be unreasonably withheld or delayed."
+G07,doc_2200.txt,AGR-3503,Does Parcelway get any area that Purolator can't give to someone else?,answer,doc_2200.txt,"The Parties covenant and agree that this Agreement shall cover their        services
+throughout Canada and the United States of America. If either        Party desires to enter
+into an agreement with another party providing         for services similar to those || provided for herein, in either Canada or        the United States of America or both, or to
+provide services similar to         those provided for herein without an agreement, then
+same can only be         done with the prior written consent of the other Party."
+G08,doc_2200.txt,AGR-3503,"Hi, before we sign off on the Purolator and Parcelway deal, please check what insurance each side has to carry.",answer,doc_2200.txt,"Each Party shall purchase and maintain, at its own expense, the        following
+insurance coverages: || cargo liability insurance, subject to a combined single limit of
+not less than One Hundred Thousand dollars ($100,000.00)                inclusive per
+occurrence. The other Party shall be named as an                additional insured and the
+policy shall contain a cross                liability clause; || automobile, non-owned automobile, fleet, comprehensive general,
+public and property liability insurance with a limit of not less                than Two
+Million dollars ($2,000,000.00) inclusive of bodily                injury and property
+damage for any one occurrence arising out of                one (1) cause. The policy shall
+cover all non-air operations,                non-owned automobile, contractual liability and
+liability                specifically assumed under this Agreement. The other party shall || be named as an additional insured and the policy shall contain a                cross
+liability clause;"
+G09,doc_2200.txt,AGR-3503,Purolator / Parcelway - min volume?,decline,,
+G10,doc_1035.txt,AGR-8255,Does the mPhase and Lucent co-branding agreement carry on by itself when its first term is over?,answer,doc_1035.txt,"The Term of this Agreement will commence on the date above, and shall          continue for
+a term of one (1) year. mPhase shall have the right to          annually renew this agreement for a
+period of one year upon each annual          expiration with the written consent of Lucent, which
+written consent          shall not be unreasonably withheld."
+G11,doc_1035.txt,AGR-8255,"Hi, legal is asking about mPhase and Lucent. Is there a limit on how much one side can claim from the other?",decline,,
+G12,doc_1035.txt,AGR-8255,mPhase / Lucent - exclusive or not?,answer,doc_1035.txt,"Nothing contained in this paragraph shall be construed to          require Lucent to
+enforce any rights against third parties or to          restrict Lucent's rights to license or
+consent to such third parties'          use of the Lucent Co-Branding Logo or any other Lucent
+marks."
+G13,doc_3322.txt,AGR-4934,Does Logan's Roadhouse get any exclusive rights as a sponsor of Southern Racing Promotions?,answer,doc_3322.txt,"During the term of this Agreement, SRP will not represent any other product or company or accept as a primary, secondary, associate or contingent decal sponsor any other product reasonably deemed by Logan’s to be competitive with Logan’s. || Consistent with the NASCAR rules and regulations, and excluding any patches required by NASCAR, Logan’s shall have the exclusive right to promote its Logan’s logo on uniforms and Driver’s suit on the areas depicted on Exhibit A to this Agreement. Logan’s also shall have the exclusive right to promote its Logan’s trademark on the side of the helmet, as shown on Exhibit B to this Agreement. || SRP may not obtain any associate or secondary sponsors whose products or concepts compete with Logan’s. || Logan’s shall have the exclusive use of the hood, the rear quarter panel area above the tire and the bottom of the deck lid (rear facing panel, TV panel) of the Race Car, as shown on Exhibit C to this Agreement."
+G14,doc_3322.txt,AGR-4934,"Hi, Logan's Roadhouse may want to stop the racing sponsorship midway, for no particular reason. Can it do that, and how?",answer,doc_3322.txt,"Either party shall have the right to terminate this Agreement, subject to the following terms and conditions: || Either party (“the Terminating Party”) may terminate this Agreement upon prior written notice to the other party (the “Defaulting Party”) upon the occurrence of any of the following conditions: || In the event that such party materially breaches this   Agreement or materially defaults in the performance of any obligation hereunder and fails to cure said breach within 30 days of written notice to the Defaulting Party by the Terminating Party; || Immediately in the event that the Defaulting Party   (including, for SRP, the Driver) commits any crime involving moral turpitude or otherwise commits any act or is involved in any situation bringing itself, the Terminating Party or the products of the Terminating Party into public hatred or contempt, or engages in conduct that shocks or insults the community or brings the Terminating Party, or its products into public disrespect, scandal or ridicule; || In the event the LMSC series at NMS is canceled."
+G15,doc_3322.txt,AGR-4934,Logan's / Southern Racing - what if one of them gets bought?,decline,,
+G16,doc_6836.txt,AGR-4142,How much does InnerScope have to buy from Erchonia to keep its distributor rights?,answer,doc_6836.txt,"Distributor agrees that during the term of this agreement it meet the minimum performance goals set forth in Exhibit C to this agreement. Failure to meet these minimum performance goals for any period, shall, at Erchonia's option (i) be considered a breach of this agreement for which Erchonia shall have all the rights and remedies provided for herein upon a breach of this agreement, including termination of this agreement, or (ii) shall give Erchonia to terminate or limit the exclusivity provisions of this agreement || Minimum Performance won't be determined until FDA 50k market clearance is obtained. At that time parties will operate in good faith to set performance goals."
+G17,doc_6836.txt,AGR-4142,"Hi, InnerScope wants to hand its Erchonia agreement over to another company. Does it need Erchonia's permission first?",answer,doc_6836.txt,Distributor may not assign to any person any duties or obligations arising under this Agreement without Erchonia's prior written consent (which consent may be withheld in Erchonia's sole discretion).
+G18,doc_6836.txt,AGR-4142,Erchonia / InnerScope - ownership change clause?,answer,doc_6836.txt,"Erchonia may not assign any duties or obligations arising under this Agreement, except to a successor who acquires substantially all of the assets of Erchonia."
+G19,doc_3244.txt,AGR-8315,Can PivX check Detto's books to see whether it was paid correctly?,answer,doc_3244.txt,"PivX shall have the right, at reasonable times and on reasonable notice, to inspect and audit the books and records of Detto to verify the accuracy of any statements. In the event that such an inspection discloses any error of any amount, the parties shall by appropriate payment promptly adjust for the error."
+G20,doc_3244.txt,AGR-8315,"Hi, we are reviewing risk on the PivX reseller deal with Detto. What is the most either side could have to pay the other?",answer,doc_3244.txt,"EXCEPT FOR PIVX'S OBLIGATIONS UNDER SECTION 4.2, IN NO EVENT SHALL PIVX'S OR ITS LICENSORS' LIABILITY TO DETTO OR ANY THIRD PARTY ARISING OUT OF THIS AGREEMENT EXCEED THE TOTAL AMOUNT ACTUALLY RECEIVED BY PIVX HEREUNDER DURING THE PREVIOUS SIX (6) MONTHS. || IN NO EVENT SHALL ANY PARTY OR PIVX'S LICENSORS BE LIABLE TO ANOTHER PARTY OR ANY THIRD PARTY FOR LOSS OF DATA, COSTS OF PROCUREMENTS OF SUBSTITUTE GOODS OR SERVICES OR ANY INDIRECT, INCIDENTAL, SPECIAL, OR CONSEQUENTIAL DAMAGES UNDER ANY CAUSE OF ACTION, EVEN IF || SUCH PARTY HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES."
+G21,doc_3244.txt,AGR-8315,PivX / Detto - notice to stop the renewal?,decline,,
+G22,doc_7080.txt,AGR-3511,"Which area does SMSA Ballinger have as distributor for Snotarator, and is it the only one there?",answer,doc_7080.txt,"The Company hereby appoints and grants Distributor the exclusive right to sell the products of the Company, including the Snotarator™ Nasal Aspirator,  (""Products"") listed in the current ""Price List"" (Exhibit ""A"" attached hereto). The distribution right shall be limited to all countries and all of their territories and possessions within the continent known as South America (""Territory"")  (Exhibit ""B"" attached hereto)."
+G23,doc_7080.txt,AGR-3511,"Hello, one question on Snotarator and SMSA Ballinger. If a product causes a loss, does the agreement limit what Snotarator has to pay?",answer,doc_7080.txt,"Nor shall the Company at any time be liable for any incidental, special or consequential damages. || IN NO EVENT SHALL COMPANY BE LIABLE FOR ANY INCIDENTAL OR CONSEQUENTIAL DAMAGES AND DISTRIBUTOR'S REMEDIES SHALL BE LIMITED TO REPAIR OR REPLACEMENT OF NONCONFORMING UNITS OR PARTS."
+G24,doc_7080.txt,AGR-3511,Snotarator / SMSA Ballinger - change of control?,answer,doc_7080.txt,By the Company if: there is an unacceptable change in the control or management of the Distributor;
+G25,doc_9132.txt,AGR-9881,Can Smaaash give the same franchise territory to anyone other than I-AM Capital?,answer,doc_9132.txt,"Franchisor hereby grants to Franchisee the exclusive right, (a)
+to establish and operate Smaaash Centres in the Territory, (b) || the license
+granted herein shall be exclusive. ""Exclusivity"" shall mean that
+Franchisor shall not grant any further licenses to third parties
+in the Trademarks for use in connection with Smaaash Centres in
+the Territory,"
+G26,doc_9132.txt,AGR-9881,"Hi, I-AM Capital is having second thoughts about the Smaaash franchise. Can it walk away if Smaaash has done nothing wrong?",answer,doc_9132.txt,"This Agreement may be terminated by
+either party for ""Cause"" without the need of providing a notice
+period prior to such termination becoming effective. || ""Cause""
+shall exist if circumstances occur which, taking into || the substance and purpose of this Agreement, would make it
+unreasonable for one or both of the parties to continue the
+contractual relationship and the other party fails to cure the
+cause (assuming that such cause is susceptible to cure) within
+thirty (30) days after the date of receipt of a corresponding
+written notice (""Remedy Notice""). || Further, this Agreement
+cannot be terminated by any party except in accordance with
+Clause 8 of this Agreement."
+G27,doc_9132.txt,AGR-9881,Smaaash / I-AM Capital - liability capped at?,decline,,
+G28,doc_3147.txt,,"Hi, I need the end date of the manufacturing agreement between Stremick Heritage Foods and Premier Nutrition. Was it ever changed?",,,
+G29,doc_3147.txt,,Does Premier Nutrition have to order a minimum quantity from Stremick Heritage Foods?,,,
+G30,doc_3147.txt,,Stremick / Premier Nutrition - what happens if one is taken over?,,,
+G31,doc_9042.txt,AGR-4604,How early must Ultragenyx tell Cremer that it does not want the supply agreement renewed?,answer,doc_9042.txt,"Thereafter, the Agreement shall be automatically renewed for additional two year periods (each a ""Renewal Term"", the Initial Term and all Renewal Terms, the ""Term"") unless either Party notifies the other Party of its intention not to renew in writing at least three calendar months before the expiration of the then current Term."
+G32,doc_9042.txt,AGR-4604,"Hello, can Cremer sell the same product to other pharma companies, or is it only for Ultragenyx?",answer,doc_9042.txt,"Cremer shall supply Ultragenyx exclusively with the Product worldwide. The aforesaid exclusivity is limited to [***] (collectively, the ""Field""). Cremer may supply the Product to other customers outside of the Field."
+G33,doc_9042.txt,AGR-4604,Cremer / Ultragenyx - insurance needed?,decline,,
+G34,doc_8051.txt,AGR-2491,Who has to insure the goods when Tonglu Tongze Logistics carries them for ZTO Express?,decline,,
+G35,doc_8051.txt,AGR-2491,"Hi, if ZTO Express and Tonglu Tongze Logistics end up in a dispute, which country's law applies to the road transport agreement?",decline,,
+G36,doc_8051.txt,AGR-2491,ZTO / Tonglu Tongze - auto renewal?,answer,doc_8051.txt,Period of transportation services: this Agreement is valid for an indefinite term.
+G37,doc_3617.txt,,"Hi, Torvec wants to end its sponsorship of Phoenix Performance early. Nothing has gone wrong. Is there a way out?",,,
+G38,doc_3617.txt,,Can Phoenix Performance take on another sponsor in the same line of business as Torvec?,,,
+G39,doc_3617.txt,,Torvec / Phoenix Performance - can we check their accounts?,,,
+G40,doc_7140.txt,AGR-8446,What happens to the Walabot-HOME reseller agreement between Vayyar and Inde Living when the first term ends?,answer,doc_7140.txt,"Thereafter, this
+Agreement shall automatically be renewed for successive 1-year
+terms (each a ""Renewal Term"", || Following the Initial Term, either Party may
+terminate this Agreement without cause upon written notice to
+the other Party of at least 3 months."
+G41,doc_7140.txt,AGR-8446,"Hi, Inde Living says sales are slow. Is there a minimum it must buy from Vayyar each year?",answer,doc_7140.txt,"""MOQ"" means the minimum order
+quantity of Product units during the Initial Term, as set forth
+in Schedule 1. || If Reseller fails to
+submit Orders with an aggregate value equal to or greater than
+the MOQ, then Reseller shall pay Supplier a sum equal to the
+shortfall, within 30 days after the end of the Initial Term."
+G42,doc_7140.txt,AGR-8446,Vayyar / Inde Living - change of ownership?,answer,doc_7140.txt,"Supplier and/or Reseller may assign or
+novate this Agreement and the rights and obligations under it to
+any of its affiliates or upon any merger or acquisition or the
+sale of all or substantially all of its assets relating to the
+Agreement."
+G43,doc_9159.txt,,What insurance does Bob Stallings Racing have to keep under the GAINSCO sponsorship?,,,
+G44,doc_9159.txt,,"Hello, GAINSCO is cutting its marketing budget. Can it stop the Bob Stallings Racing sponsorship before the end without a reason?",,,
+G45,doc_9159.txt,,GAINSCO / Stallings Racing - are other sponsors allowed?,,,
+G46,doc_9563.txt,AGR-5863,By when must Envision or Sierra Mountain Minerals give notice to stop the distributor agreement from renewing?,answer,doc_9563.txt,The  term of this  Agreement  shall  be two (2)  years  from the          Effective  Date with  automatic  annual  renewals  thereafter  provided          either  party does not provide  sixty (60) days  notice of  termination          prior to the renewal date or the Agreement is not otherwise  terminated          as set forth in Section 8.
+G47,doc_9563.txt,AGR-5863,"Hi, Envision wants to add another supplier's similar product to its range. Does the Sierra Mountain Minerals agreement stop it?",decline,,
+G48,doc_9563.txt,AGR-5863,Envision / Sierra Mountain Minerals - right to audit?,decline,,
