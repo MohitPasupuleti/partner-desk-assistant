@@ -1,21 +1,25 @@
-"""R3 thin pipeline, Step 7D. Run from the repository root:
+"""R3 local extractive baseline. Run from the repository root:
 
     python -m src.run --demo             # fictional request and reply
     python -m src.run --retrieval-demo   # real local BM25, metadata only
     python -m src.run --evidence-demo    # local eligibility checks, no text
     python -m src.run --masking-demo     # local routing only, no private values
 
-Answer preparation is still pending. Do not score this checkpoint.
+    python -m src.run --extractive-demo  # real probes, private file, counts only
+    python -m src.run --questions data/index/questions.jsonl
 """
 import argparse
 from dataclasses import dataclass, field
 import json
 import math
+from pathlib import Path
 import re
+from tempfile import NamedTemporaryFile
 from threading import Lock
 
 from .chunking import DOCUMENT_FIELDS
 from .chunking_experiment import HOLD_FLAGS, INCLUDE
+from .extractive import select_quote
 from .retrieve import DEFAULT_K, Retriever, normalize_id, summary
 
 
@@ -266,10 +270,13 @@ def prepare_context(request):
 
 
 def pipeline(request):
-    """Expose only the client's reply format. A masked passage is not an answer."""
+    """Return a verified verbatim excerpt or decline. Never infer missing terms."""
     context = prepare_context(request)
     if context.status == "ready_for_local_checks":
-        raise NotImplementedError("Step 7D passed. Answer and citation checks are pending.")
+        cite = select_quote(context, get_retriever().chunks, _mask_checked)
+        if cite is None:
+            return decline("I could not verify a sufficiently relevant clause in this agreement.")
+        return validate_reply({"route": "answer", "answer": cite["quote"], "citations": [cite]})
     messages = {
         "invalid_id": "Please provide a valid agreement ID.",
         "empty_question": "Please provide a question about the agreement.",
@@ -279,6 +286,58 @@ def pipeline(request):
         "mask_failed": "Privacy masking needs manual review.",
     }
     return decline(messages.get(context.reason, "The evidence needs manual review."))
+
+
+def run_batch(requests, destination):
+    """Only publish a complete local JSONL file. Never print private values."""
+    seen, answered = set(), 0
+    temp = None
+    try:
+        with NamedTemporaryFile(mode="w", dir=destination.parent, encoding="utf-8",
+                                newline="\n", delete=False) as stream:
+            temp = Path(stream.name)
+            for row in requests:
+                qid = request_fields(row)["qid"]
+                if qid in seen:
+                    raise ValueError("Duplicate qid in question file")
+                seen.add(qid)
+                reply = validate_reply(pipeline(row))
+                answered += reply["route"] == "answer"
+                stream.write(json.dumps({"qid": qid, **reply}, ensure_ascii=False) + "\n")
+            if not seen:
+                raise ValueError("No questions supplied")
+        temp.replace(destination)
+    finally:
+        if temp is not None:
+            temp.unlink(missing_ok=True)
+    return len(seen), answered
+
+
+def _development_requests():
+    # The six Step 4E development probes across every register ID, including holds.
+    probes = ("material breach 60 days written notice", "payment terms fees invoice",
+              "amendment effective date renewal", "termination notice",
+              "confidentiality obligations", "notices email address contact phone bank account")
+    for i, key in enumerate(sorted(get_retriever().links), 1):
+        for j, question in enumerate(probes, 1):
+            yield {"qid": f"dev-{i:02d}-{j}", "agreement_id": key, "question": question}
+
+
+def batch_cli(path):
+    folder = Path(__file__).resolve().parents[1] / "data/index"
+    if not folder.is_dir() or folder.resolve() != folder:
+        raise ValueError("Build the local index first")
+    if path is None:
+        dest = folder / "thin_demo.jsonl"
+        total, answered = run_batch(_development_requests(), dest)
+    else:
+        dest = folder / "thin_answers.jsonl"
+        if path.resolve() == dest.resolve():
+            raise ValueError("Input and output must differ")
+        with path.open(encoding="utf-8-sig") as f:
+            total, answered = run_batch((json.loads(line) for line in f if line.strip()), dest)
+    print(f"Local only | {total} questions | {answered} answers | {total-answered} declines"
+          f" | data/index/{dest.name}")
 
 
 def _demo_id(filename):
@@ -351,8 +410,16 @@ if __name__ == "__main__":
     mode.add_argument("--retrieval-demo", action="store_true", help="Show ranked source locations only")
     mode.add_argument("--evidence-demo", action="store_true", help="Show eligibility and ranks only")
     mode.add_argument("--masking-demo", action="store_true", help="Show local masking routes only")
+    mode.add_argument("--extractive-demo", action="store_true", help="Write local development predictions")
+    mode.add_argument("--questions", type=Path, help="Question-only JSONL input for local predictions")
     args = parser.parse_args()
-    if args.demo:
+    if args.extractive_demo or args.questions is not None:
+        try:
+            batch_cli(args.questions)
+        except (ValueError, TypeError, KeyError, OSError) as exc:
+            parser.exit(1, f"Batch stopped ({type(exc).__name__}). Check inputs and local index. "
+                           "No new predictions published.\n")
+    elif args.demo:
         demo()
     elif args.evidence_demo:
         evidence_demo()

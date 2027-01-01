@@ -107,8 +107,10 @@ class EvidenceChecks(unittest.TestCase):
         self.assertEqual(result.withheld_ranks, (1,))
         self.assertNotIn("written notice", repr(result))
         self.assertEqual(len(self.result["passages"]), 3)
-        with self.assertRaises(NotImplementedError):
-            run.pipeline(REQUEST)
+        # Step 7E implements the previously unfinished answer stage.
+        context = run.prepare_context(REQUEST)
+        self.assertEqual(context.status, "ready_for_local_checks")
+        self.assertEqual([p.rank for p in context.passages], [2, 3])
 
     def test_no_usable_evidence(self):
         for flag in ("TEXT_LEFT_BLANK", "NOT_CONTRACT_TEXT", "INSTRUCTION_LIKE_TEXT",
