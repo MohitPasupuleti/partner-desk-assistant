@@ -57,13 +57,45 @@ class EvidenceChecks(unittest.TestCase):
             run.pipeline({**REQUEST, "label": "answer"})
         self.engine.retrieve.assert_not_called()
 
-    def test_unknown_disputed_and_warning_never_fall_back(self):
+    def test_unknown_disputed_and_uncorroborated_never_fall_back(self):
         self.held({**REQUEST, "agreement_id": "AGR-1111"})
         for route in [(None, "disputed_reference"), (None, "unresolved_reference"),
                       ("group", "REGISTER_DIFFERS")]:
             self.engine.links["AGR-1234"] = route
             self.held()
         self.engine.retrieve.assert_not_called()
+
+    def test_only_supported_metadata_differences_qualify(self):
+        row = dict(party_a_status="MATCH", party_b_status="MATCH", file_reference_note="",
+                   date_status="MATCH", date_role="agreement_date", date_role_strength="strong",
+                   law_status="MISMATCH")
+        self.assertTrue(run._metadata_only(row))
+        signing = dict(row, date_status="OTHER_ROLE", date_role="execution_date", law_status="MISSING")
+        self.assertTrue(run._metadata_only(signing))
+        for change in (dict(party_b_status="AMBIGUOUS"), dict(party_a_status="MISMATCH"),
+                       dict(file_reference_note="disputed"), dict(date_role_strength="weak"),
+                       dict(date_role="amendment_date"), dict(date_status="MISMATCH")):
+            self.assertFalse(run._metadata_only(dict(signing, **change)))
+
+    @patch.object(run, "_corroborated", return_value=True)
+    def test_warning_must_match_source_and_survive_to_answer(self, check):
+        self.engine.links["AGR-1234"] = ("group", "REGISTER_DIFFERS")
+        self.result["warnings"] = ["REGISTER_DIFFERS"]
+        self.held()  # The indexed passage still says REGISTER_FITS.
+        hit = dict(candidate(1), source_sha256="synthetic")
+        hit["restrictions"]["register_link"] = "REGISTER_DIFFERS"
+        self.install(hit)
+        with patch.dict(self.result, warnings=[]):
+            self.held()
+        cite = {"file": hit["file"], "quote": hit["text"]}
+        with patch.object(run, "_mask_text", side_effect=str), \
+                patch("src.extractive.source_lines", return_value=(hit["text"],)):
+            unrelated = dict(REQUEST, question="royalties")
+            self.assertEqual(run.pipeline(unrelated)["citations"], [])
+            reply = run.pipeline(REQUEST)
+            self.assertIn("register differs", reply["answer"])
+            self.assertEqual(reply["citations"], [cite])
+        check.assert_called_with(hit["file"])
 
     def test_response_must_match_the_local_request(self):
         for change in (dict(qid="another"), dict(agreement_id="AGR-5678"),
@@ -144,16 +176,26 @@ class LocalCorpus(unittest.TestCase):
     def test_all_register_routes(self):
         engine = run.get_retriever()
         self.assertTrue(engine.links)
+        # Single-row files with matching parties and a corroborated date in this handover.
+        supported = {"doc_2200.txt", "doc_3142.txt", "doc_7140.txt",
+                     "doc_8051.txt", "doc_9042.txt", "doc_9132.txt"}
         for key, (group, link) in engine.links.items():
             request = {**REQUEST, "agreement_id": key}
             result = run.check_evidence(request)
-            if group is None or link != "REGISTER_FITS":
+            if link == "REGISTER_DIFFERS" and engine.files[group] in supported:
+                self.assertNotEqual(result.reason, "register_difference")
+            elif group is None or link != "REGISTER_FITS":
                 self.assertEqual(result.status, "needs_review")
                 self.assertFalse(result.passages)
                 self.assertEqual(run.pipeline(request)["citations"], [])
             for p in result.passages:
                 self.assertTrue(p["agreement_group"] == group and p["file"] == engine.files[group])
                 self.assertIs(p["external_model_allowed"], False)
+
+    def test_changed_audit_cannot_clear_a_warning(self):
+        with patch.object(run, "sha256") as digest:
+            digest.return_value.hexdigest.return_value = "stale"
+            self.assertFalse(run._corroborated("doc_9042.txt"))
 
 
 if __name__ == "__main__":

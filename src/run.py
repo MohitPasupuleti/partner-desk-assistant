@@ -9,7 +9,10 @@
     python -m src.run --questions data/index/questions.jsonl
 """
 import argparse
+import csv
 from dataclasses import dataclass, field
+from hashlib import sha256
+import io
 import json
 import math
 from pathlib import Path
@@ -20,7 +23,7 @@ from threading import Lock
 from .chunking import DOCUMENT_FIELDS
 from .chunking_experiment import HOLD_FLAGS, INCLUDE
 from .extractive import select_quote
-from .retrieve import DEFAULT_K, Retriever, normalize_id, summary
+from .retrieve import DEFAULT_K, ROOT, Retriever, normalize_id, read_metadata, summary
 
 
 _engine = None
@@ -105,7 +108,36 @@ def _local_only(record):
             and record.get("external_model_allowed") is False)
 
 
-def _verified_passage(p, engine, group, rank):
+def _metadata_only(row):
+    # A signing date can support identity without establishing the effective date.
+    if (row["party_a_status"] != "MATCH" or row["party_b_status"] != "MATCH"
+            or row["file_reference_note"] or row["date_role_strength"] != "strong"):
+        return False
+    if row["date_status"] == "OTHER_ROLE":
+        return row["date_role"] == "execution_date" and row["law_status"] in {"MATCH", "MISSING"}
+    roles = row["date_role"].split(" + ")
+    return (row["date_status"] == "MATCH" and row["law_status"] == "MISMATCH"
+            and ("agreement_date" in roles or "effective_date" in roles))
+
+
+def _corroborated(file):
+    """Only accept one audited row tied to this file in the current handover."""
+    try:
+        stamp = json.loads((ROOT / "results/inspection_inputs.json").read_bytes())
+        report = ROOT / "results/register_consistency.csv"
+        data = report.read_bytes()
+        policy = json.loads((ROOT / "docs/review/local_baseline.json").read_bytes())
+        if (sha256(data).hexdigest() != stamp["reports"][report.name]
+                or stamp["inputs"]["handover/partner_desk_handover.zip"] != policy["zip_sha256"]):
+            return False
+        row, = [r for r in csv.DictReader(io.StringIO(data.decode("utf-8-sig"))) if r["file"] == file]
+        meta, = [m for m in read_metadata(ROOT) if m["file"] == file]
+        return meta["register_lines"].split() == [row["register_line"]] and _metadata_only(row)
+    except (OSError, ValueError, KeyError, TypeError, csv.Error):
+        return False
+
+
+def _verified_passage(p, engine, group, rank, link):
     """Bind the candidate to the Retriever's validated corpus snapshot."""
     if not _local_only(p) or not isinstance(p.get("chunk_id"), str):
         return False
@@ -127,7 +159,7 @@ def _verified_passage(p, engine, group, rank):
         and isinstance(p.get("instrument"), str) and bool(p["instrument"].strip())
         and isinstance(flags, list) and all(isinstance(f, str) for f in flags)
         and isinstance(rules, dict) and all(key in rules for key in DOCUMENT_FIELDS)
-        and rules["status"] == INCLUDE and rules["register_link"] == "REGISTER_FITS"
+        and rules["status"] == INCLUDE and rules["register_link"] == link
     )
 
 
@@ -142,13 +174,13 @@ def check_evidence(request):
     group, link = engine.links.get(fields["agreement_id"], (None, "unknown_agreement"))
     if group is None:
         return Evidence("needs_review", "unresolved_id")
-    # Decision 09 is open. Follow RETRIEVAL_API.md even if a warning is omitted.
-    if link != "REGISTER_FITS":
+    differs = link == "REGISTER_DIFFERS"
+    if link != "REGISTER_FITS" and not (differs and _corroborated(engine.files.get(group))):
         return Evidence("needs_review", "register_difference")
     result = retrieve_candidates(**fields)
     if (not _local_only(result) or result.get("qid") != fields["qid"]
             or result.get("agreement_id") != fields["agreement_id"]
-            or result.get("warnings") != []):
+            or result.get("warnings") != ([link] if differs else [])):
         return Evidence("needs_review", "unverified_result")
     hits = result.get("passages")
     if result.get("status") == "no_match" and hits == []:
@@ -159,7 +191,7 @@ def check_evidence(request):
 
     kept, withheld, seen = [], [], set()
     for rank, passage in enumerate(hits, 1):
-        if (not _verified_passage(passage, engine, group, rank)
+        if (not _verified_passage(passage, engine, group, rank, link)
                 or passage["chunk_id"] in seen):
             return Evidence("needs_review", "invalid_source")
         seen.add(passage["chunk_id"])
@@ -209,6 +241,7 @@ class MaskedContext:
     reason: str
     question: str = field(default="", repr=False)
     passages: tuple = field(default=(), repr=False)
+    register_differs: bool = False
     scope: str = field(default="LOCAL_ONLY", init=False)
     external_model_allowed: bool = field(default=False, init=False)
 
@@ -260,7 +293,9 @@ def mask_evidence(evidence, question):
             return MaskedContext("needs_review", reason)
         copies.append(MaskedPassage(p["rank"], p["chunk_id"], p["file"], p["instrument"],
                                     p["start_line"], p["end_line"], text))
-    return MaskedContext("ready_for_local_checks", "masked", masked_question, tuple(copies))
+    # All retained passages have already been checked against the same link.
+    differs = evidence.passages[0].get("restrictions", {}).get("register_link") == "REGISTER_DIFFERS"
+    return MaskedContext("ready_for_local_checks", "masked", masked_question, tuple(copies), differs)
 
 
 def prepare_context(request):
@@ -276,7 +311,10 @@ def pipeline(request):
         cite = select_quote(context, get_retriever().chunks, _mask_checked)
         if cite is None:
             return decline("I could not verify a sufficiently relevant clause in this agreement.")
-        return validate_reply({"route": "answer", "answer": cite["quote"], "citations": [cite]})
+        answer = cite["quote"]
+        if context.register_differs:
+            answer = "The register differs from the agreement. The agreement says:\n" + answer
+        return validate_reply({"route": "answer", "answer": answer, "citations": [cite]})
     messages = {
         "invalid_id": "Please provide a valid agreement ID.",
         "empty_question": "Please provide a question about the agreement.",
