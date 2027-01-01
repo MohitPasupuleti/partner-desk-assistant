@@ -3,7 +3,7 @@
 The other scripts find signals by rules. The files in docs/review/ hold what was read in the contracts.
 This script never writes a reading. It checks that each one still fits the supplied file, puts the
 rule result next to it, and counts gaps for files and for distinct agreement groups.
-The readings were made by the assistant. They are not a human or a legal review.
+The review notes identify the passages checked. Owner approval is recorded separately.
 """
 
 # 1. Import libraries

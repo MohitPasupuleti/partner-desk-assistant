@@ -9,6 +9,7 @@ For the full build, run `python src/build_corpus.py` from the repository root. I
 | What’s missing? | [inspect_completeness.py](inspect_completeness.py) compares the structure with references in the text. |
 | Does the file contain another agreement or amendment? | [inspect_identity.py](inspect_identity.py) compares copies and locates separate papers. |
 | Which date are we comparing? | [inspect_metadata.py](inspect_metadata.py) identifies date roles. [inspect_gaps.py](inspect_gaps.py) checks readings and calculations against the cited lines. |
+| Where does the register contradict the agreement? | [check_register.py](check_register.py) writes the R2 list and prints the lines it holds for a person. |
 | Can the desk rely on this passage? | [inspect_business_trust.py](inspect_business_trust.py) records the evidence, limitations and open questions. |
 | What reaches retrieval? | [build_corpus.py](build_corpus.py) applies the approved exclusions and writes the text, metadata and line map. |
 

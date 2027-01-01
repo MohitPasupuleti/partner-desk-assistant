@@ -216,6 +216,13 @@ def test_register_date_needs_the_right_role():
     assert metadata.register_date_verdict("2019-05-03", "", [])["date_status"] == "UNKNOWN"
 
 
+def test_footer_alone_cannot_confirm_a_register_date():
+    text = "Rev. 1/15/2020"
+    verdict = metadata.register_date_verdict("2020-01-15", text, metadata.find_date_roles(documents(text)))
+    assert verdict["date_first_screen"] == "MATCH"
+    assert verdict["date_status"] == "UNKNOWN"
+
+
 def test_earlier_of_is_not_a_fixed_end():
     text = ("This Agreement is made as of November 25, 2019. The term of this Agreement shall commence on the date hereof and "
             "continue until the earlier of (i) December 31, 2022 or (ii) the end of the lease.")

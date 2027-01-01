@@ -26,11 +26,11 @@ Decisions 1 to 4 are due with the Day 2 gate, 5 to 8 with the Day 3 gate and 9 t
 
 | No. | Kind | Decision | Role | Member | Status | Record |
 |---|---|---|---|---|---|---|
-| 1 | Settle | Which files of the pack never reach the index, and by what rule? | Data Owner | Mohit | Option B confirmed 2026-12-31 for local retrieval | [01](decisions/01_index_exclusions.md) |
+| 1 | Settle | Which files of the pack never reach the index, and by what rule? | Data Owner | Mohit | Confirmed 2026-12-31 — Keep 40 agreements for local retrieval only and flag gaps in the evidence | [01](decisions/01_index_exclusions.md) |
 | 2 | Settle | How is an agreement cut into passages: by its clauses, by length, or both? | Retrieval Owner | Shivam | Hybrid300 with zero overlap decided on 2026-12-31 | [02](decisions/02_chunking.md) |
 | 3 | Settle | What happens to a question on which your two labellers disagree? | Evaluation Owner | Kunal | open | |
 | 4 | Settle | What does masking look for, in what order, and what would it miss? | Flow and Safety Owner | Nitya | Local tests passed, approval pending | [04](decisions/04_masking_rules.md) |
-| 5 | Measure | What tells a real contradiction in the register from one fact written two ways? | Data Owner | Mohit | open | |
+| 5 | Measure | What tells a real contradiction in the register from one fact written two ways? | Data Owner | Mohit | Proposed — Normalise values, group related mismatches by likely cause and hold uncertain cases for review | [05 evidence](decisions/05_register_contradictions_evidence.md) |
 | 6 | Measure | Keyword search, dense search or both, for agreement numbers and party names? | Retrieval Owner | Shivam | open | |
 | 7 | Measure | How large must a change be before you keep it? | Evaluation Owner | Kunal | open | |
 | 8 | Measure | What checks a draft before it leaves, and how many tries does the flow get? | Flow and Safety Owner | Nitya | open | |

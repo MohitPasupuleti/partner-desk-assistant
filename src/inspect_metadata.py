@@ -351,6 +351,9 @@ def register_date_verdict(value, text, roles):
     dated = [r for r in roles if r["role"] != "filing_or_source" and r["readings"]]
     hits = [r for r in dated if {str(day) for day in readings} & set(r["date"].split(" or "))]
     if not hits:
+        # A revision date in the opening can pass the first screen on its own.
+        if screen == "MATCH":
+            return {**verdict, "date_status": "UNKNOWN", "date_reason": "no matching contractual date role"}
         found = {parse_date(day)[1][0] for r in dated if r["role"] in CONTRACTUAL for day in r["date"].split(" or ")}
         if screen == "MISMATCH":
             verdict["date_reason"] = date_difference(readings, found)
