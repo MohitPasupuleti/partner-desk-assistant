@@ -8,6 +8,7 @@ No external model calls. All evidence processing stays local.
 from typing import TypedDict, Any
 
 from langgraph.graph import StateGraph, START, END
+from langsmith import tracing_context
 
 from . import run
 from .extractive import select_quote, source_lines
@@ -356,6 +357,7 @@ def run_flow(request: dict) -> dict:
     if not isinstance(request, dict):
         request = {}
 
-    state = get_graph().invoke(request)
+    with tracing_context(enabled=False):
+        state = get_graph().invoke(request)
 
     return safe_result(state)
