@@ -1,19 +1,40 @@
+
 from types import SimpleNamespace
+
+import pytest
 
 from src import flow
 
 
+def request(qid="demo-1", agreement_id="INVALID", question="test question"):
+    return {
+        "qid": qid,
+        "agreement_id": agreement_id,
+        "question": question,
+    }
+
+
 def test_invalid_agreement_id_declines_safely():
-    result = flow.run_flow("demo-1", "INVALID", "test question")
+    result = flow.run_flow(request())
 
     assert result["route"] == "decline"
     assert result["citations"] == []
     assert "valid agreement ID" in result["answer"]
+    assert set(result) == {"route", "answer", "citations"}
 
 
 def test_graph_compiles():
     graph = flow.build_graph()
     assert graph is not None
+
+
+def test_graph_is_reused():
+    flow._compiled_graph = None
+
+    first = flow.get_graph()
+    second = flow.get_graph()
+
+    assert first is second
 
 
 def test_unresolved_evidence_declines(monkeypatch):
@@ -26,10 +47,13 @@ def test_unresolved_evidence_declines(monkeypatch):
         ),
     )
 
-    result = flow.run_flow("demo-2", "AGR-1234", "What is the notice period?")
+    result = flow.run_flow(
+        request("demo-2", "AGR-1234", "What is the notice period?")
+    )
 
     assert result["route"] == "decline"
     assert result["citations"] == []
+    assert set(result) == {"route", "answer", "citations"}
 
 
 def test_masking_failure_declines(monkeypatch):
@@ -50,7 +74,9 @@ def test_masking_failure_declines(monkeypatch):
         ),
     )
 
-    result = flow.run_flow("demo-3", "AGR-1234", "What is the notice period?")
+    result = flow.run_flow(
+        request("demo-3", "AGR-1234", "What is the notice period?")
+    )
 
     assert result["route"] == "decline"
     assert result["citations"] == []
@@ -81,13 +107,11 @@ def test_verified_quote_returns_answer(monkeypatch):
             reason="evidence_checked",
         ),
     )
-
     monkeypatch.setattr(
         flow.run,
         "mask_evidence",
         lambda evidence, question: context,
     )
-
     monkeypatch.setattr(
         flow.run,
         "get_retriever",
@@ -99,13 +123,11 @@ def test_verified_quote_returns_answer(monkeypatch):
             }
         ),
     )
-
     monkeypatch.setattr(
         flow,
         "source_lines",
         lambda filename, digest: [quote],
     )
-
     monkeypatch.setattr(
         flow,
         "select_quote",
@@ -116,47 +138,65 @@ def test_verified_quote_returns_answer(monkeypatch):
     )
 
     result = flow.run_flow(
-        "demo-4",
-        "AGR-1234",
-        "What is the termination notice period?",
+        request(
+            "demo-4",
+            "AGR-1234",
+            "What is the termination notice period?",
+        )
     )
 
     assert result["route"] == "answer"
     assert result["answer"] == quote
-    assert result["reason"] == "verified_answer"
+    assert len(result["citations"]) == 1
+    assert set(result) == {"route", "answer", "citations"}
 
 
-def test_unverified_quote_declines_after_max_attempts(monkeypatch):
-    from types import SimpleNamespace
-
+def test_unverified_quote_raises_operational_error(monkeypatch):
     calls = {"count": 0}
 
-    quote = "Either party may terminate this agreement by giving thirty days notice."
+    quote = (
+        "Either party may terminate this agreement by giving "
+        "thirty days notice."
+    )
 
     context = SimpleNamespace(
         status="ready_for_local_checks",
         reason="masking_passed",
         passages=[
-            SimpleNamespace(file="doc_0001.txt", chunk_id="chunk-1")
+            SimpleNamespace(
+                file="doc_0001.txt",
+                chunk_id="chunk-1",
+            )
         ],
     )
 
     monkeypatch.setattr(
-        flow.run, "check_evidence",
-        lambda request: SimpleNamespace(status="ready_for_masking", reason="checked"),
-    )
-    monkeypatch.setattr(
-        flow.run, "mask_evidence",
-        lambda evidence, question: context,
-    )
-    monkeypatch.setattr(
-        flow.run, "get_retriever",
-        lambda: SimpleNamespace(
-            chunks={"chunk-1": {"source_sha256": "test-digest"}}
+        flow.run,
+        "check_evidence",
+        lambda request: SimpleNamespace(
+            status="ready_for_masking",
+            reason="checked",
         ),
     )
     monkeypatch.setattr(
-        flow, "source_lines",
+        flow.run,
+        "mask_evidence",
+        lambda evidence, question: context,
+    )
+    monkeypatch.setattr(
+        flow.run,
+        "get_retriever",
+        lambda: SimpleNamespace(
+            chunks={
+                "chunk-1": {
+                    "source_sha256": "test-digest",
+                }
+            }
+        ),
+    )
+    monkeypatch.setattr(
+        flow,
+        "source_lines",
         lambda filename, digest: [
             "The agreement contains no termination provision."
         ],
@@ -164,22 +204,27 @@ def test_unverified_quote_declines_after_max_attempts(monkeypatch):
 
     def fake_select(*args):
         calls["count"] += 1
-        return {"file": "doc_0001.txt", "quote": quote}
+        return {
+            "file": "doc_0001.txt",
+            "quote": quote,
+        }
 
     monkeypatch.setattr(flow, "select_quote", fake_select)
 
-    result = flow.run_flow(
-        "demo-5", "AGR-1234", "What is the termination notice period?"
-    )
+    with pytest.raises(flow.FlowOperationalError) as error:
+        flow.run_flow(
+            request(
+                "demo-5",
+                "AGR-1234",
+                "What is the termination notice period?",
+            )
+        )
 
-    assert result["route"] == "decline"
-    assert result["reason"] == "quote_verification_failed"
+    assert error.value.reason == "quote_verification_failed"
     assert calls["count"] == flow.MAX_QUOTE_ATTEMPTS
 
 
-def test_missing_source_passage_declines(monkeypatch):
-    from types import SimpleNamespace
-
+def test_missing_source_passage_raises_operational_error(monkeypatch):
     context = SimpleNamespace(
         status="ready_for_local_checks",
         reason="masking_passed",
@@ -187,28 +232,64 @@ def test_missing_source_passage_declines(monkeypatch):
     )
 
     monkeypatch.setattr(
-        flow.run, "check_evidence",
-        lambda request: SimpleNamespace(status="ready_for_masking", reason="checked"),
+        flow.run,
+        "check_evidence",
+        lambda request: SimpleNamespace(
+            status="ready_for_masking",
+            reason="checked",
+        ),
     )
     monkeypatch.setattr(
-        flow.run, "mask_evidence",
+        flow.run,
+        "mask_evidence",
         lambda evidence, question: context,
     )
     monkeypatch.setattr(
-        flow.run, "get_retriever",
+        flow.run,
+        "get_retriever",
         lambda: SimpleNamespace(chunks={}),
     )
     monkeypatch.setattr(
-        flow, "select_quote",
+        flow,
+        "select_quote",
         lambda *args: {
             "file": "doc_0001.txt",
-            "quote": "Either party may terminate this agreement by giving thirty days notice.",
+            "quote": (
+                "Either party may terminate this agreement by giving "
+                "thirty days notice."
+            ),
         },
     )
 
-    result = flow.run_flow(
-        "demo-6", "AGR-1234", "What is the termination notice period?"
+    with pytest.raises(flow.FlowOperationalError) as error:
+        flow.run_flow(
+            request(
+                "demo-6",
+                "AGR-1234",
+                "What is the termination notice period?",
+            )
+        )
+
+    assert error.value.reason == "invalid_source"
+
+
+def test_evidence_check_exception_raises_operational_error(monkeypatch):
+    def fail_check(request):
+        raise RuntimeError("simulated retrieval failure")
+
+    monkeypatch.setattr(
+        flow.run,
+        "check_evidence",
+        fail_check,
     )
 
-    assert result["route"] == "decline"
-    assert result["reason"] == "quote_verification_failed"
+    with pytest.raises(flow.FlowOperationalError) as error:
+        flow.run_flow(
+            request(
+                "demo-7",
+                "AGR-1234",
+                "What is the notice period?",
+            )
+        )
+
+    assert error.value.reason == "evidence_check_failed"

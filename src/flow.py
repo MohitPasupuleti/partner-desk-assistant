@@ -1,7 +1,7 @@
 
 """LangGraph orchestration for the local R3 ClauseCheck pipeline.
 
-Uses the existing R3 evidence, masking and extractive functions.
+Uses existing R3 evidence, masking and extractive functions.
 No external model calls. All evidence processing stays local.
 """
 
@@ -17,6 +17,14 @@ from .accept import verify_quote
 MAX_QUOTE_ATTEMPTS = 2
 
 
+class FlowOperationalError(RuntimeError):
+    """Infrastructure or source-integrity failure, not a contractual decline."""
+
+    def __init__(self, reason):
+        self.reason = reason
+        super().__init__(reason)
+
+
 class FlowState(TypedDict, total=False):
     qid: str
     agreement_id: str
@@ -28,17 +36,31 @@ class FlowState(TypedDict, total=False):
     reason: str
 
 
+# These failures must not be counted as legitimate contractual declines.
+OPERATIONAL_FAILURES = {
+    "evidence_check_failed",
+    "privacy_masking_failed",
+    "unverified_result",
+    "invalid_source",
+    "quote_selection_failed",
+    "quote_verification_failed",
+}
+
+
 def validate_input(state: FlowState):
-    """Accept only qid, agreement_id and question."""
+    """Validate the exact dictionary-based R3 request."""
     try:
-        request = run.request_fields({
-            "qid": state.get("qid"),
-            "agreement_id": state.get("agreement_id"),
-            "question": state.get("question"),
-        })
-        return {**request, "route": "continue", "reason": "input_valid"}
+        request = run.request_fields(dict(state))
+        return {
+            **request,
+            "route": "continue",
+            "reason": "input_valid",
+        }
     except (ValueError, TypeError, KeyError):
-        return {"route": "decline", "reason": "invalid_request"}
+        return {
+            "route": "decline",
+            "reason": "invalid_request",
+        }
 
 
 def retrieve_evidence(state: FlowState):
@@ -49,14 +71,20 @@ def retrieve_evidence(state: FlowState):
             "agreement_id": state["agreement_id"],
             "question": state["question"],
         }
+
         evidence = run.check_evidence(request)
+
         return {
             "evidence": evidence,
             "route": evidence.status,
             "reason": evidence.reason,
         }
+
     except Exception:
-        return {"route": "needs_review", "reason": "evidence_check_failed"}
+        return {
+            "route": "needs_review",
+            "reason": "evidence_check_failed",
+        }
 
 
 def mask_evidence(state: FlowState):
@@ -66,22 +94,31 @@ def mask_evidence(state: FlowState):
             state["evidence"],
             state["question"],
         )
+
         return {
             "context": context,
             "route": context.status,
             "reason": context.reason,
         }
+
     except Exception:
-        return {"route": "needs_review", "reason": "privacy_masking_failed"}
+        return {
+            "route": "needs_review",
+            "reason": "privacy_masking_failed",
+        }
 
 
 def select_evidence_quote(state: FlowState):
-    """Select and independently verify a quote before returning an answer."""
+    """Select and independently verify a quote against its original source."""
     try:
         context = state["context"]
         retriever = run.get_retriever()
 
+        # The existing R3 selector is deterministic. Repeated attempts
+        # therefore recheck the same candidate; they do not guarantee
+        # selection of a different candidate.
         for attempt in range(1, MAX_QUOTE_ATTEMPTS + 1):
+
             citation = select_quote(
                 context,
                 retriever.chunks,
@@ -94,7 +131,6 @@ def select_evidence_quote(state: FlowState):
                     "reason": "no_verified_relevant_quote",
                 }
 
-            # Find the original source associated with this citation.
             matching_passage = next(
                 (
                     passage for passage in context.passages
@@ -104,18 +140,20 @@ def select_evidence_quote(state: FlowState):
             )
 
             if matching_passage is None:
-                continue
+                raise FlowOperationalError("invalid_source")
 
-            source = retriever.chunks.get(matching_passage.chunk_id)
+            source = retriever.chunks.get(
+                matching_passage.chunk_id
+            )
 
             if not source:
-                continue
+                raise FlowOperationalError("invalid_source")
 
-            # Read the original agreement using its validated source digest.
             original_lines = source_lines(
                 citation["file"],
                 source["source_sha256"],
             )
+
             original_text = "\n".join(original_lines)
 
             verification = verify_quote(
@@ -125,35 +163,35 @@ def select_evidence_quote(state: FlowState):
                 expected_file=matching_passage.file,
             )
 
-            if not verification["valid"]:
-                continue
+            if verification["valid"]:
+                reply = run.validate_reply({
+                    "route": "answer",
+                    "answer": citation["quote"],
+                    "citations": [citation],
+                })
 
-            reply = run.validate_reply({
-                "route": "answer",
-                "answer": citation["quote"],
-                "citations": [citation],
-            })
+                return {
+                    "reply": reply,
+                    "route": "answer",
+                    "reason": "verified_answer",
+                }
 
-            return {
-                "reply": reply,
-                "route": "answer",
-                "reason": "verified_answer",
-            }
+        raise FlowOperationalError("quote_verification_failed")
 
-        return {
-            "route": "decline",
-            "reason": "quote_verification_failed",
-        }
+    except FlowOperationalError:
+        raise
 
     except Exception:
-        return {
-            "route": "decline",
-            "reason": "quote_verification_failed",
-        }
+        raise FlowOperationalError("quote_selection_failed")
 
 
 def make_decline(state: FlowState):
-    """Return a safe decline without citations."""
+    """Return a safe decline for legitimate non-answer outcomes."""
+    reason = state.get("reason", "manual_review")
+
+    if reason in OPERATIONAL_FAILURES:
+        raise FlowOperationalError(reason)
+
     messages = {
         "invalid_request":
             "Please provide a valid question ID, agreement ID and question.",
@@ -179,20 +217,18 @@ def make_decline(state: FlowState):
             "Privacy masking changed a date. Manual review is required.",
         "changed_numeric_date":
             "Privacy masking changed a date. Manual review is required.",
+        "no_usable_passage":
+            "The evidence needs manual review.",
+        "multiple_instruments":
+            "The agreement contains multiple instruments. Manual review is required.",
         "no_verified_relevant_quote":
             "I could not verify a sufficiently relevant clause in this agreement.",
-        "quote_selection_failed":
-            "The evidence needs manual review.",
-        "evidence_check_failed":
-            "The evidence needs manual review.",
-        "privacy_masking_failed":
-            "Privacy masking needs manual review.",
-        "quote_verification_failed":
-        "I could not independently verify the quotation in the original agreement. Manual review is required.",
     }
 
-    reason = state.get("reason", "manual_review")
-    message = messages.get(reason, "The evidence needs manual review.")
+    message = messages.get(
+        reason,
+        "The evidence needs manual review.",
+    )
 
     reply = run.validate_reply({
         "route": "decline",
@@ -265,27 +301,40 @@ def build_graph():
     return graph.compile()
 
 
+_compiled_graph = None
+
+
+def get_graph():
+    """Compile the graph once and reuse it."""
+    global _compiled_graph
+
+    if _compiled_graph is None:
+        _compiled_graph = build_graph()
+
+    return _compiled_graph
+
+
 def safe_result(state: FlowState) -> dict:
-    """Return final output without exposing retrieved passage text."""
+    """Expose exactly the three public evaluation fields."""
     reply = state.get("reply", {})
 
-    return {
-        "qid": state.get("qid"),
+    result = {
         "route": reply.get("route", "decline"),
-        "answer": reply.get("answer", ""),
+        "answer": reply.get(
+            "answer",
+            "The evidence needs manual review.",
+        ),
         "citations": reply.get("citations", []),
-        "reason": state.get("reason"),
     }
 
+    return run.validate_reply(result)
 
-def run_flow(qid: str, agreement_id: str, question: str) -> dict:
-    """Run one request through the compiled graph."""
-    graph = build_graph()
 
-    state = graph.invoke({
-        "qid": qid,
-        "agreement_id": agreement_id,
-        "question": question,
-    })
+def run_flow(request: dict) -> dict:
+    """Run one dictionary-based request through the compiled graph."""
+    if not isinstance(request, dict):
+        request = {}
+
+    state = get_graph().invoke(request)
 
     return safe_result(state)
