@@ -14,7 +14,7 @@ Use these paths when the team runs the scorer. The table describes the expected 
 |---|---|---|
 | `golden/<system>.jsonl` | your code | Answers to your golden set |
 | `golden/<system>.json` | `accept.py score --out` | The client's terms for that system on your golden set |
-| `register_check.csv` | your code | Register rows that contradict the agreement: `agreement_id,field,register_value,contract_value,evidence`, where `field` is `date`, `law`, `party` or `file` |
+| `register_check.csv` | your code | Register rows that contradict the agreement: `agreement_id,field,register_value,contract_value,evidence`, where `field` is `date`, `law`, `party` or `file`. `python src/check_register.py` writes it with party names withheld. The full values stay in `data/index/register_check_full.csv`, outside Git |
 | `final/<system>.jsonl` | your code | Answers to the client's frozen test |
 | `final/<system>.json` | `accept.py test` | The official frozen-test result, with the commit hash |
 | `test_runs.log` | `accept.py test` | Every frozen-test run ever made in this repository, with time, commit and result |

@@ -709,7 +709,7 @@ def main(reference_date=REFERENCE_DATE):
         (PLOTS / CHART).unlink()
         raise
     print("Limits: rules and readings were made on these files, so nothing here measures accuracy. Signature marks are typed text. "
-          "The readings are the assistant's and are not a legal review.")
+          "Reviewed passages carry no legal approval.")
     show("Reports", f"results/{REPORT} ({len(rows)} rows), results/plots/{CHART}")
 
 
