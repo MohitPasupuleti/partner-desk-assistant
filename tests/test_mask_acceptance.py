@@ -6,6 +6,7 @@ All test values are fictional.
 
 import sys
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
@@ -14,6 +15,15 @@ from mask import mask_text
 
 
 class TestGroupANameMasking(unittest.TestCase):
+
+    def setUp(self):
+        # These tests exercise a supplied alias list, not recognition of unseen names.
+        names = ("Meera Testwala", "Meera", "Testwala, Meera", "M. Testwala",
+                 "Meera R. Testwala", "Meera_Testwala_exit_notes_v2",
+                 "meera testwalla", "मीरा टेस्टवाला")
+        aliases = patch("mask.KNOWN_PRIVATE_ALIASES", dict.fromkeys(names, "PERSON"))
+        aliases.start()
+        self.addCleanup(aliases.stop)
 
     def test_01_full_name(self):
         self.assertNotIn("Meera Testwala", mask_text("Meera Testwala"))

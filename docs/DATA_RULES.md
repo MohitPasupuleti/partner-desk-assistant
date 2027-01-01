@@ -37,13 +37,15 @@ Use structured-field checks, text-pattern detection and named-entity detection. 
 2. **Phone numbers:** Detect numbers with spaces, hyphens and country codes. Numeric patterns can also match transaction and reference IDs.
 3. **Email addresses:** Mask all email addresses, personal and business, including those in agreement text, register fields and supporting documents.
 4. **Bank and payment information:** Check bank-account fields, bank codes and payment references. Do not rely only on numeric length or format.
-5. **Register and finance fields:** Check `OWNER`, `OWNER_EMAIL`, `OWNER_PHONE`, `BENEFICIARY_ACCOUNT`, `BANK_CODE` and `PAYMENT_REF`.
+5. **Register and finance fields:** Check `OWNER`, `OWNER_EMAIL`, `OWNER_PHONE`, `BENEFICIARY_ACCOUNT`, `BANK_CODE` and `PAYMENT_REF`. Mask the clerk field `ENTERED_BY` as well.
 6. **Free text and supporting documents:** Scan `REMARKS`, `NARRATION`, agreement text, handover notes, forwarded correspondence and internal circulars.
 7. **Order:** Inspect structured fields, scan decoded text, apply pattern and named-entity checks, then mask or block uncertain content. This must happen before document embeddings, query embeddings or chat-model calls.
 
 The [privacy scanner](../src/check_privacy.py) looks for known field values, phone and email patterns and names near signature marks. It can miss names in ordinary wording, unusual number formats and text inside images.
 
-Where a number could be a phone number or payment reference, keep it local until reviewed.
+The [local masking functions](../src/mask.py) work on copies. We check calendar dates before masking phone-like numbers. An explicit phone or account label takes priority. The ledger has 12-digit payment references and 14-digit beneficiary accounts. We also check prefixed references for a digit so that “payment within 30 days” keeps its meaning.
+
+If a value is ambiguous, keep it local. Passing the [masking tests](decisions/04_masking_rules.md) does not authorise a request. A name that the detector misses can remain visible.
 
 Detection rules must be tested using synthetic examples without exposing private values. Original evidence and source references must remain local for citation verification.
 

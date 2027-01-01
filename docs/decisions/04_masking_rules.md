@@ -5,7 +5,7 @@
 | Owner | Nitya, Flow and Safety |
 | Kind | Settle |
 | Belongs to | Requirement R8, pipeline Link B |
-| Status | Open — implementation and team agreement pending |
+| Status | Local masking tested. Team approval and outgoing request checks pending |
 
 ## 1. Why it matters to the desk
 
@@ -34,20 +34,13 @@ We chose the second option.
 
 ## 4. What we tested ourselves
 
-No masking tests have been run yet because the masking implementation has not been created.
+On 1 January 2027 we ran the [local tests](../../README.md#run-the-masking-tests) with spaCy 3.8.21 and en_core_web_sm 3.8.0. The original 13 unit tests and 17 synthetic acceptance tests passed, but a date and ordinary payment wording still disappeared in separate checks.
 
-After implementing `src/mask.py`, tests must cover:
+We added nine regression tests. All 22 unit tests and 17 synthetic acceptance tests now pass. We checked that dates, notice periods, section numbers and agreement IDs survive, while emails in remarks, phone numbers in narration and financial identifiers are masked. We also checked repeated aliases, invisible separators, overlapping matches and a name inside a clause.
 
-- Personal names in structured fields and ordinary agreement clauses.
-- Phone numbers in different formats.
-- All email addresses, including business and personal addresses.
-- Bank account details, bank codes and payment references.
-- Register owner details.
-- Free-text fields such as `REMARKS` and `NARRATION`.
-- Personal information in handover notes, forwarded correspondence and internal circulars.
-- False positives, including company names and agreement identifiers that should remain visible.
+The eight alias examples use a list supplied by the tests. The application starts with an empty alias list. In a separate spot check, we substituted ten unfamiliar fictional names into the same notification clause. One full name remained visible. That small check shows why we still need a review step. It cannot estimate performance on new agreements.
 
-Uncertain content must be held for local review or blocked from external processing rather than sent unmasked.
+These tests used no external model. We have yet to verify the outgoing payload and call log for both chat and embeddings. The client’s R8 log check is still pending.
 
 ## 5. What we chose, and why
 
