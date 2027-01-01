@@ -18,8 +18,40 @@ Run everything from the repository root, after `pip install -r requirements.txt`
 | 6 | `python client/accept.py agree --file golden/golden_set.jsonl` | Raw agreement and Cohen's kappa |
 | 7 | `python tools/run_golden.py thin --pipeline src.run:pipeline` | The answers and score of one system, in `results/golden/` |
 | 8 | `python tools/compare_runs.py thin thin_hybrid` | The questions a change fixed and broke |
+| 9 | `python tools/run_final.py flow --pipeline src.flow:run_flow` | The answers to the desk's 100 questions, in `results/final/`. Only after the `v1-freeze` tag, and once |
 
 In step 7, `src.run:pipeline` is an example. Use the module and name of the real pipeline.
+
+## The official runs
+
+Each system gets one official run on the desk's test. `run_final.py` stops if there is no `v1-freeze` tag, if `src`, `tools` or `client` changed after it, or if the system already has an answers file. It prints counts only, never a question or an answer. If one question fails, nothing is saved.
+
+The final flow, from the repository root on the tagged commit:
+
+```bash
+python tools/run_final.py flow --pipeline src.flow:run_flow
+python client/accept.py check --pred results/final/flow.jsonl
+python client/accept.py test --pred results/final/flow.jsonl --name flow
+```
+
+The thin baseline needs its own code, from the commit in row 1 of the [evaluation log](../docs/EVAL_LOG.md). Today's `src.run:pipeline` already holds the later changes, so it is no longer the baseline:
+
+```bash
+git worktree add ../thin-baseline 016c6ec
+cd ../thin-baseline
+python src/build_corpus.py
+python src/chunking.py
+python src/index.py
+git checkout -- results
+python ../partner-desk-assistant/tools/run_final.py thin --pipeline src.run:pipeline
+cd ../partner-desk-assistant
+python client/accept.py check --pred results/final/thin.jsonl
+python client/accept.py test --pred results/final/thin.jsonl --name thin
+```
+
+`accept.py test` writes the tagged commit beside both runs. For thin, say in the README that its answers came from `016c6ec`.
+
+We rehearsed both runs with the golden questions in place of the desk's. The scores matched rows 1 and 6 of the log.
 
 ## Agreement numbers that need a check
 
