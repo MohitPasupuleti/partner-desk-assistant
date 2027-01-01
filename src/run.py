@@ -1,8 +1,9 @@
-"""R3 thin pipeline, Step 7C. Run from the repository root:
+"""R3 thin pipeline, Step 7D. Run from the repository root:
 
     python -m src.run --demo             # fictional request and reply
     python -m src.run --retrieval-demo   # real local BM25, metadata only
     python -m src.run --evidence-demo    # local eligibility checks, no text
+    python -m src.run --masking-demo     # local routing only, no private values
 
 Answer preparation is still pending. Do not score this checkpoint.
 """
@@ -171,19 +172,113 @@ def check_evidence(request):
     return Evidence("ready_for_masking", "checked", tuple(kept), tuple(withheld))
 
 
-def pipeline(request):
-    """Expose only the client's reply format. A search hit is never an answer."""
+# The Step 4E probes motivate these checks. Compare ordered occurrences, including
+# repeated words. This is a warning system, not a proof of meaning or privacy.
+_MONTH = (r"(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|"
+          r"jul(?:y)?|aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)")
+_DAY = r"\d{1,2}(?:st|nd|rd|th)?"
+_MARKERS = {
+    "condition": r"\b(?:no|not|unless|except|without|neither|nor|shall|must|may|provided\s+that)\b",
+    "duration": r"\b\d+[\s-]+(?:(?:calendar|working|business)\s+)?(?:days?|months?|years?|weeks?|hours?)\b",
+    "section": r"\b(?:section|clause|article)\s+\d+(?:\.\d+)*\b",
+    "calendar": rf"\b(?:{_DAY}[\s.,-]+{_MONTH}|{_MONTH}[\s.,-]+{_DAY})[\s.,-]+\d{{4}}\b",
+    "numeric_date": r"\b(?:\d{4}[-/]\d{2}[-/]\d{2}|\d{2}[-/]\d{2}[-/]\d{4})\b",
+}
+
+
+@dataclass(frozen=True)
+class MaskedPassage:
+    """Only copy the source locator and masked text. Offsets apply to originals."""
+    rank: int
+    chunk_id: str
+    file: str
+    instrument: str
+    start_line: int
+    end_line: int
+    text: str = field(repr=False)
+
+
+@dataclass(frozen=True)
+class MaskedContext:
+    """Local working copy. Keep the original Evidence separate for quote checks."""
+    status: str
+    reason: str
+    question: str = field(default="", repr=False)
+    passages: tuple = field(default=(), repr=False)
+    scope: str = field(default="LOCAL_ONLY", init=False)
+    external_model_allowed: bool = field(default=False, init=False)
+
+
+def _mask_text(text):
+    # The spaCy model loads only for eligible requests. Missing dependencies
+    # should stop the run rather than produce an apparently valid evaluation.
+    from .mask import mask_text
+    return mask_text(text)
+
+
+def _mask_checked(text):
+    """Return (masked copy, reason). Never include private input in an error."""
+    if not isinstance(text, str) or not text.strip():
+        return "", "mask_failed"
+    try:
+        masked = _mask_text(text)
+    except (ValueError, TypeError, RuntimeError):
+        return "", "mask_failed"
+    if not isinstance(masked, str) or not masked.strip():
+        return "", "mask_failed"
+    for kind, pattern in _MARKERS.items():
+        if re.findall(pattern, text.lower()) != re.findall(pattern, masked.lower()):
+            return "", "changed_" + kind
+    if not re.search(r"\w", re.sub(r"\[REDACTED_[A-Z_]+\]", "", masked)):
+        return "", "mask_failed"
+    return masked, None
+
+
+def mask_evidence(evidence, question):
+    """Graph node for the Evidence returned by check_evidence on this request.
+
+    Do not log either object or put them in external tracing or checkpoints.
+    Withhold the entire context if any check fails, including on a later hit.
+    """
+    if evidence.status in ("decline", "needs_review"):
+        return MaskedContext(evidence.status, evidence.reason)
+    if (evidence.status != "ready_for_masking" or not evidence.passages
+            or any(not _local_only(p) for p in evidence.passages)):
+        return MaskedContext("needs_review", "unverified_result")
+
+    masked_question, reason = _mask_checked(question)
+    if reason:
+        return MaskedContext("needs_review", reason)
+    copies = []
+    for p in evidence.passages:
+        text, reason = _mask_checked(p.get("text"))
+        if reason:
+            return MaskedContext("needs_review", reason)
+        copies.append(MaskedPassage(p["rank"], p["chunk_id"], p["file"], p["instrument"],
+                                    p["start_line"], p["end_line"], text))
+    return MaskedContext("ready_for_local_checks", "masked", masked_question, tuple(copies))
+
+
+def prepare_context(request):
+    """Run the local steps once. Only an eligible request reaches the masker."""
     evidence = check_evidence(request)
-    if evidence.status == "ready_for_masking":
-        raise NotImplementedError("Step 7C passed. Local masking and answers are pending.")
+    return mask_evidence(evidence, request["question"])
+
+
+def pipeline(request):
+    """Expose only the client's reply format. A masked passage is not an answer."""
+    context = prepare_context(request)
+    if context.status == "ready_for_local_checks":
+        raise NotImplementedError("Step 7D passed. Answer and citation checks are pending.")
     messages = {
         "invalid_id": "Please provide a valid agreement ID.",
         "empty_question": "Please provide a question about the agreement.",
         "unresolved_id": "Please confirm the agreement reference.",
         "register_difference": "The agreement and register differ. Please verify the reference.",
         "no_match": "The search found no matching evidence in this agreement.",
+        "mask_failed": "Privacy masking needs manual review.",
     }
-    return decline(messages.get(evidence.reason, "The evidence needs manual review."))
+    return decline(messages.get(context.reason, "The evidence needs manual review."))
 
 
 def _demo_id(filename):
@@ -217,6 +312,21 @@ def evidence_demo():
               "withheld", list(result.withheld_ranks))
 
 
+def masking_demo():
+    """Print routing metadata only. No model call, question or evidence text."""
+    for label, filename, question in (
+        ("notice", "doc_5288.txt", "termination notice"),
+        ("mixed", "doc_7080.txt", "termination notice"),
+        ("condition", "doc_3939.txt", "material breach 60 days written notice"),
+        ("section", "doc_3244.txt", "confidentiality obligations"),
+        ("warning", "doc_9042.txt", "termination notice"),
+        ("no_hit", "doc_5288.txt", "zzunfindabletermzz"),
+    ):
+        context = prepare_context({"qid": label, "agreement_id": _demo_id(filename),
+                                   "question": question})
+        print(label, context.status, context.reason, "ranks", [p.rank for p in context.passages])
+
+
 def demo():
     """Exercise both routes without loading the corpus or calling a model."""
     def fictional_handler(*, qid, agreement_id, question):
@@ -240,10 +350,13 @@ if __name__ == "__main__":
     mode.add_argument("--demo", action="store_true", help="Show two fictional examples")
     mode.add_argument("--retrieval-demo", action="store_true", help="Show ranked source locations only")
     mode.add_argument("--evidence-demo", action="store_true", help="Show eligibility and ranks only")
+    mode.add_argument("--masking-demo", action="store_true", help="Show local masking routes only")
     args = parser.parse_args()
     if args.demo:
         demo()
     elif args.evidence_demo:
         evidence_demo()
+    elif args.masking_demo:
+        masking_demo()
     else:
         retrieval_demo()
