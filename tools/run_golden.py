@@ -18,7 +18,7 @@ from langsmith import tracing_context
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "src"), str(ROOT / "client")]
-import accept  # noqa: E402  the client's scorer, used as it is
+from client import accept  # noqa: E402  src.accept only verifies Flow quotations.
 
 
 def answer(pipeline, golden):

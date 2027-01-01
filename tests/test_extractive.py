@@ -15,7 +15,7 @@ RULE = "Either party may terminate this agreement on 30 days of written notice."
 QUESTION = "How much notice is required for termination?"
 
 
-def choose(*texts, question=QUESTION, original=None, masked=None, isolate=None):
+def choose(*texts, question=QUESTION, original=None, masked=None, isolate=None, **options):
     chunks, hits = {}, []
     for i, text in enumerate(texts, 1):
         cid = f"synthetic_{i}"
@@ -26,10 +26,27 @@ def choose(*texts, question=QUESTION, original=None, masked=None, isolate=None):
                                       text if masked is None else masked))
     context = run.MaskedContext("ready_for_local_checks", "masked", question, tuple(hits))
     with patch.object(extractive, "source_lines", return_value=original or texts):
-        return extractive.select_quote(context, chunks, isolate or (lambda s: (s, None)))
+        return extractive.select_quote(context, chunks, isolate or (lambda s: (s, None)), **options)
 
 
 class Selection(unittest.TestCase):
+    def test_retry_skips_equivalent_copies_and_preserves_the_next_rule(self):
+        duplicate = RULE[:-1].upper().replace(" ", "  ") + "!"
+        alternative = "Either party may terminate on 60 days notice.  Except when payment is overdue."
+        self.assertEqual(choose(RULE, duplicate, alternative)["quote"], RULE)
+        self.assertEqual(choose(RULE, duplicate, alternative, excluded_quotes=[RULE])["quote"], alternative)
+        self.assertIsNone(choose(RULE, duplicate, excluded_quotes=[RULE]))
+
+    def test_retry_can_use_a_different_sentence_in_the_same_chunk(self):
+        other = "Termination requires 60 days written notice from the supplier."
+        self.assertEqual(choose(RULE + " " + other, excluded_quotes=[RULE])["quote"], other)
+
+    def test_retry_keeps_relevance_source_and_masking_checks(self):
+        other = "Termination requires 60 days written notice from the supplier."
+        self.assertIsNone(choose(RULE, other, question="Termination on 30 days notice?", excluded_quotes=[RULE]))
+        self.assertIsNone(choose(RULE, other, original=(RULE, other.replace("60", "90")), excluded_quotes=[RULE]))
+        self.assertIsNone(choose(RULE, other, excluded_quotes=[RULE], isolate=lambda s: ("[REDACTED_PERSON]", None)))
+
     def test_verbatim_even_when_a_more_relevant_hit_is_second(self):
         weak = "Each notice must be posted within 10 days."
         self.assertEqual(choose(weak, RULE), {"file": "doc_0000.txt", "quote": RULE})
