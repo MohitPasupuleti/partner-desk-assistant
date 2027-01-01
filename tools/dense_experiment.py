@@ -22,7 +22,8 @@ def download():
 
 
 def offline(event, args):
-    if event.startswith("socket."):
+    # Windows platform.system() reads the local host name when ONNX Runtime loads.
+    if event.startswith("socket.") and event != "socket.gethostname":
         raise RuntimeError("Networking disabled for retrieval")
 
 
