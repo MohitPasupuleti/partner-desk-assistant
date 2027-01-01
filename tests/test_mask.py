@@ -3,6 +3,7 @@
 import sys
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
@@ -129,6 +130,19 @@ class MaskRegressionTests(unittest.TestCase):
                      "31/03/2026 - 01/04/2026", "AGR-1234, Section 5.2.1, 12.5%"):
             with self.subTest(text=text):
                 self.assertEqual(mask_text(text), text)
+
+    def test_contract_roles_are_not_people(self):
+        for text, hidden in (("Supplier's", False), ("2.2 Supplier", False), ("9 12.1", False), ("98765", True),
+                             ("Party A. 2.", False), ("Party Anna", True), ("FRANCHISORS", False),
+                             ("John Supplier", True), ("Supplier John", True), ("Baker", True), ("Driver", True)):
+            entity = SimpleNamespace(label_="PERSON", text=text, start_char=0, end_char=len(text))
+            with self.subTest(text=text), patch("mask._NLP", return_value=SimpleNamespace(ents=[entity])):
+                self.assertEqual("[REDACTED_PERSON]" in mask_text(text), hidden)
+
+    def test_page_and_clause_numbers_are_not_phones(self):
+        text = "Governing Law.\n\n9\n\n\n\n12.1 This lease is governed by the laws of Ontario."
+        self.assertEqual(mask_text(text), text)
+        self.assertIn("[REDACTED_PHONE]", mask_text("Call 555 12 34 now"))
 
     def test_phone_context_and_invalid_dates_still_mask(self):
         for text in ("Phone: 31/03/2026", "Account number: 2026-03-31", "31/02/2026"):
