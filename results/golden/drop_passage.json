@@ -1,0 +1,21 @@
+{
+  "key": "golden/golden_set.jsonl",
+  "pred": "results/golden/drop_passage.jsonl",
+  "commit": "7d77b60",
+  "n": 39,
+  "with_clause": 27,
+  "without_clause": 12,
+  "answered": 5,
+  "grounded": 5,
+  "right_clause": 0,
+  "wrong_clause": 3,
+  "wrongly_declined": 24,
+  "correct_decline": 10,
+  "false_clause": 2,
+  "terms": {
+    "Answers whose every quote is in the cited file": true,
+    "Right clause, where the agreement has one": false,
+    "False clause, where the agreement has none": false
+  },
+  "all_terms_pass": false
+}
