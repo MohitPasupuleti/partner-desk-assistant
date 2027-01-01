@@ -124,7 +124,12 @@ def _local_only(record):
 def _metadata_only(row):
     # A signing date can support identity without establishing the effective date.
     if (row["party_a_status"] != "MATCH" or row["party_b_status"] != "MATCH"
-            or row["file_reference_note"] or row["date_role_strength"] != "strong"):
+            or row["file_reference_note"]):
+        return False
+    # Both parties and the law match. The register only gives another date.
+    if row["law_status"] == "MATCH" and row["date_status"] in {"MISMATCH", "OTHER_ROLE"}:
+        return True
+    if row["date_role_strength"] != "strong":
         return False
     if row["date_status"] == "OTHER_ROLE":
         return row["date_role"] == "execution_date" and row["law_status"] in {"MATCH", "MISSING"}
@@ -134,7 +139,7 @@ def _metadata_only(row):
 
 
 def _corroborated(file):
-    """Only accept one audited row tied to this file in the current handover."""
+    """Every audited row tied to this file in the current handover must pass."""
     try:
         stamp = json.loads((ROOT / "results/inspection_inputs.json").read_bytes())
         report = ROOT / "results/register_consistency.csv"
@@ -143,9 +148,9 @@ def _corroborated(file):
         if (sha256(data).hexdigest() != stamp["reports"][report.name]
                 or stamp["inputs"]["handover/partner_desk_handover.zip"] != policy["zip_sha256"]):
             return False
-        row, = [r for r in csv.DictReader(io.StringIO(data.decode("utf-8-sig"))) if r["file"] == file]
+        rows = [r for r in csv.DictReader(io.StringIO(data.decode("utf-8-sig"))) if r["file"] == file]
         meta, = [m for m in read_metadata(ROOT) if m["file"] == file]
-        return meta["register_lines"].split() == [row["register_line"]] and _metadata_only(row)
+        return meta["register_lines"].split() == [r["register_line"] for r in rows] and all(map(_metadata_only, rows))
     except (OSError, ValueError, KeyError, TypeError, csv.Error):
         return False
 

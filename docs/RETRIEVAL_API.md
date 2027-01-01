@@ -55,12 +55,12 @@ and a filter on the resolved agreement group. Score ties use chunk ID order.
 
 The response has qid, agreement_id (normalized), status, reason, warnings,
 scope, external_model_allowed and passages. REGISTER_DIFFERS means a register
-detail disagrees with the file. R3 keeps the warning. It checks for one audited
-row, matching parties and a strongly supported date. A law mismatch can pass
-with a matching agreement or effective date. A signing date can pass when
-the law matches or is missing. It does not establish the effective date.
-Other discrepancies, multiple rows and missing or stale audit evidence block
-the answer. The usual passage, masking and quote checks still apply. R3
+detail disagrees with the file. R3 keeps the warning. Every audited row for the
+file must have matching parties and no file note. A law mismatch can pass
+with a matching agreement or effective date. A different date can pass when
+the law matches. A signing date can also pass when the law is missing. None of
+these establishes the effective date. Other discrepancies and missing or stale
+audit evidence block the answer. The usual passage, masking and quote checks still apply. R3
 discloses the discrepancy separately from the verbatim citation.
 Check the instrument and effective dates for each request. An ID is a lookup
 key, not proof of user authorization.

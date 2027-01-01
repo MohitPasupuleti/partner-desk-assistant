@@ -76,6 +76,12 @@ class EvidenceChecks(unittest.TestCase):
                        dict(file_reference_note="disputed"), dict(date_role_strength="weak"),
                        dict(date_role="amendment_date"), dict(date_status="MISMATCH")):
             self.assertFalse(run._metadata_only(dict(signing, **change)))
+        # Both parties and the law match. Only the date in the register is different.
+        other_date = dict(row, law_status="MATCH", date_status="MISMATCH", date_role="", date_role_strength="")
+        self.assertTrue(run._metadata_only(other_date))
+        for change in (dict(party_a_status="MISMATCH"), dict(file_reference_note="disputed"),
+                       dict(law_status="MISSING"), dict(date_status="UNKNOWN")):
+            self.assertFalse(run._metadata_only(dict(other_date, **change)))
 
     @patch.object(run, "_corroborated", return_value=True)
     def test_warning_must_match_source_and_survive_to_answer(self, check):
@@ -199,7 +205,8 @@ class LocalCorpus(unittest.TestCase):
         engine = run.get_retriever()
         self.assertTrue(engine.links)
         # Single-row files with matching parties and a corroborated date in this handover.
-        supported = {"doc_2200.txt", "doc_3142.txt", "doc_7140.txt",
+        supported = {"doc_1707.txt", "doc_4326.txt", "doc_5116.txt", "doc_6744.txt", "doc_7003.txt",
+                     "doc_2200.txt", "doc_3142.txt", "doc_7140.txt",
                      "doc_8051.txt", "doc_9042.txt", "doc_9132.txt"}
         for key, (group, link) in engine.links.items():
             request = {**REQUEST, "agreement_id": key}
