@@ -114,8 +114,10 @@ def select_evidence_quote(state: FlowState):
         context = state["context"]
         retriever = run.get_retriever()
 
-        # A rejection belongs to this request only. Keep the same eligible passages.
+        # A rejection belongs to this request only.
+        # Keep the same eligible passages.
         rejected = []
+
         for _ in range(MAX_QUOTE_ATTEMPTS):
             citation = select_quote(
                 context,
@@ -125,6 +127,9 @@ def select_evidence_quote(state: FlowState):
             )
 
             if citation is None:
+                if rejected:
+                    raise FlowOperationalError("quote_verification_failed")
+
                 return {
                     "route": "decline",
                     "reason": "no_verified_relevant_quote",
@@ -132,7 +137,8 @@ def select_evidence_quote(state: FlowState):
 
             matching_passage = next(
                 (
-                    passage for passage in context.passages
+                    passage
+                    for passage in context.passages
                     if passage.file == citation["file"]
                 ),
                 None,
@@ -163,9 +169,22 @@ def select_evidence_quote(state: FlowState):
             )
 
             if verification["valid"]:
+                # Preserve the original extracted quotation.
+                answer = citation["quote"]
+
+                # Add the warning only when the register differs.
+                # getattr provides backward compatibility with
+                # test contexts that do not define this attribute.
+                if getattr(context, "register_differs", False):
+                    answer = (
+                        "The register differs from the agreement. "
+                        "The agreement says:\n" + answer
+                    )
+
+                # Keep the original citation object unchanged.
                 reply = run.validate_reply({
                     "route": "answer",
-                    "answer": citation["quote"],
+                    "answer": answer,
                     "citations": [citation],
                 })
 
@@ -175,6 +194,7 @@ def select_evidence_quote(state: FlowState):
                     "reason": "verified_answer",
                 }
 
+            # Exclude rejected quotations from the next attempt.
             rejected.append(citation["quote"])
 
         raise FlowOperationalError("quote_verification_failed")
