@@ -14,6 +14,18 @@ python src/build_corpus.py
 python tests/test_corpus.py
 ```
 
+## Run the masking tests
+
+The masking code also needs an English spaCy model. Install it once in the same virtual environment as the requirements, then run both synthetic test files.
+
+```bash
+python -m spacy download en_core_web_sm
+python tests/test_mask.py
+python tests/test_mask_acceptance.py
+```
+
+We tested spaCy 3.8.21 with en_core_web_sm 3.8.0. The download needs network access. The tests run locally. See [Decision 04](docs/decisions/04_masking_rules.md) for the cases the model missed.
+
 ## How to check the data handover
 
 [Mohit, Data Owner](docs/CONTRIBUTIONS.md#mohit-pasupuleti-mohitpasupuleti) owns the local build and the register check. The build is ready for Shivam to test retrieval locally. The final register check is still pending.

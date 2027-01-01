@@ -48,7 +48,19 @@ For Day 2 I kept one file per agreement group. The [manifest](../results/indexin
 | Decision records I own, in `docs/decisions/`  | [01](decisions/01_index_exclusions.md) covers index exclusions. [05 and 09](DECISIONS.md) cover contradictions and register trust. |
 | One decision I took, and the number behind it | I kept 40 files for local retrieval. Only 16 of those 40 had no completeness warning. Dropping the other 24 would also remove usable clauses. [Evidence](../results/document_inventory.csv) |
 | One thing I got wrong, and what it taught me  | Pending personal reflection                                                                                                              |
-| My chapter in the video                       | Minutes 1 to 3. I’ll show the nested ZIP, the duplicate pair and the note removed from 9042. Then I’ll compare register line 20 with the opening and signature dates in 8527. |
+| My chapter in the video | Minutes 1 to 3. I'll show the nested ZIP, the duplicate pair and the note removed from 9042. Then I'll compare register line 20 with the opening and signature dates in 8527. |
+
+### Nitya (@nitya-555)
+
+| Field | Entry |
+|---|---|
+| Role | Flow and Safety Owner (R6, R7 and R8) |
+| Pull requests I wrote | PR #4 — DATA_RULES.md (currently in review) |
+| Pull requests I reviewed | Pending |
+| Decision records I own, in docs/decisions/ | 04 (masking rules), 08 (draft checks and retry limit), 12 (decline threshold) |
+| One decision I took, and the number behind it | D4 draft: check structured personal-data fields and scan free text before any external model call. Measurement is pending. |
+| One thing I got wrong, and what it taught me | To be completed after implementation and testing. |
+| My chapter in the video | Planned chapter: Flow and Safety. Demonstrate the LangGraph flow, one supported answer, one decline, quote verification and the privacy check. |
 
 ### Shivam Singh (Shiv-25-AI)
 
@@ -60,4 +72,4 @@ For Day 2 I kept one file per agreement group. The [manifest](../results/indexin
 | Decision records I own | 02, 06, 10 |
 | One decision I took, and the number behind it | Pending |
 | One thing I got wrong, and what it taught me | Pending |
-| My chapter in the video |  |
+| My chapter in the video | |

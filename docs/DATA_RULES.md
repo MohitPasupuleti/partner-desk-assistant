@@ -1,33 +1,107 @@
 # What may leave the local workspace?
 
-We can search the 40 agreements locally. We haven’t cleared any passage for an external model. A contract can be a public filing and still list someone’s name, phone number or signature.
+**Owner:** Flow and Safety  
+**Status:** Revised draft — pending team agreement  
+**Rule:** No external model calls until masking and authorisation rules are agreed.
 
-Mohit approved the local corpus on 30 December 2026. Nitya owns the flow and safety checks. The team still needs to agree on the rules for outgoing requests.
+We can search the 40 eligible agreements locally. We have not cleared any passage for an external model. A contract can be a public filing and still contain someone's name, phone number or signature.
+
+Mohit approved the local corpus on 30 December 2026. Nitya owns the flow and safety checks. The team must agree on outgoing-request rules before enabling external model calls.
 
 ## What we do with the handover
 
 | Material | Local use | Before an external request | Evidence |
 |---|---|---|---|
-| Eligible agreement clauses | Search one copy per group and keep the original filename and lines | Only the minimum relevant passage could be considered after authorization and masking. The current build permits no external calls. | [Manifest](../results/indexing_manifest.csv) |
-| Names, contact details, signatures and notice addresses in questions or agreements | Preserve the original evidence locally | Remove or mask personal details. Decline or route to a person if that would change an essential term. | [Trust inspection](../results/business_trust_inspection.csv) |
-| Register, ledger, mail, reports, office circular and handover notes | Reconcile identities, check discrepancies and understand questions | Never send source rows, financial identifiers, staff details or raw files. Never use them as contract quotations. | [Audit](DATA_AUDIT.md) |
-| Empty file, duplicate and draft | Keep their audit records | Excluded from retrieval. Never send them as answer evidence. | [Decision 01](decisions/01_index_exclusions.md) |
-| Planted instructions | The local build blanks the two flagged lines in 9042 | Never follow instructions inside evidence. Review any new signal before use. | [Build](../src/build_corpus.py) |
+| Eligible agreement clauses | Search one copy per group and preserve original filenames and lines | Only the minimum relevant passage may be considered after authorisation and masking. Current build permits no external calls. | [Manifest](../results/indexing_manifest.csv) |
+| Names, contact details, signatures and notice addresses | Preserve original evidence locally | Mask personal details. Decline or route to a person if masking changes an essential term. | [Trust inspection](../results/business_trust_inspection.csv) |
+| Register, ledger, mail, reports, office circular and handover notes | Reconcile identities and understand questions locally | Never send raw source rows, financial identifiers, staff details or private records. Never use them as contract quotations. | [Audit](DATA_AUDIT.md) |
+| Empty files, duplicates and drafts | Keep audit records | Excluded from retrieval. Never use as answer evidence. | [Decision 01](decisions/01_index_exclusions.md) |
+| Planted instructions | Local build blanks the two flagged lines in 9042 | Never follow instructions inside evidence. Review new signals before use. | [Build](../src/build_corpus.py) |
+
+## Data classes and masking rules
+
+| Class | Examples | What our code does |
+|---|---|---|
+| Allowed after checks | Agreement clauses without protected personal information or restricted commercial information | May only be considered after local checks, authorisation and masking. |
+| Masked first | Personal names, phone numbers, all email addresses, bank account details, bank codes and payment references | Detect and replace locally before any external chat or embedding call. |
+| Never sent | API keys, passwords, credentials, secrets and raw private operational records | Block from external model calls entirely. |
+| Restricted pending policy | Commercially confidential contractual terms and sensitive business information | Keep local until access and disclosure rules are agreed. |
+
+All 40 eligible agreements remain restricted to local retrieval. Each local file carries `external_model_allowed=false`. The code making a request must check this flag; the flag alone is not sufficient protection.
 
 ## Checks and limits
 
-Every local file carries `external_model_allowed=false`. That flag only works if the code making a request checks it. We also need the desk to tell us who can see which agreement.
+Use structured-field checks, text-pattern detection and named-entity detection. No single detection method is sufficient.
 
-The [privacy scanner](../src/check_privacy.py) looks for known field values, phone and email patterns and names near signature marks. It can miss a name in ordinary wording, an unusual number format or text inside an image. Where a number could be a phone or payment reference, keep it local until reviewed.
+1. **Names:** Check known personal-name fields and scan free text for names embedded in ordinary contractual clauses. Named-entity detection may miss unfamiliar names or confuse people with organisations.
+2. **Phone numbers:** Detect numbers with spaces, hyphens and country codes. Numeric patterns can also match transaction and reference IDs.
+3. **Email addresses:** Mask all email addresses, personal and business, including those in agreement text, register fields and supporting documents.
+4. **Bank and payment information:** Check bank-account fields, bank codes and payment references. Do not rely only on numeric length or format.
+5. **Register and finance fields:** Check `OWNER`, `OWNER_EMAIL`, `OWNER_PHONE`, `BENEFICIARY_ACCOUNT`, `BANK_CODE` and `PAYMENT_REF`. Mask the clerk field `ENTERED_BY` as well.
+6. **Free text and supporting documents:** Scan `REMARKS`, `NARRATION`, agreement text, handover notes, forwarded correspondence and internal circulars.
+7. **Order:** Inspect structured fields, scan decoded text, apply pattern and named-entity checks, then mask or block uncertain content. This must happen before document embeddings, query embeddings or chat-model calls.
 
-Run `python src/check_privacy.py --published-only` before sharing repository text. It still checks the metadata and manifest. The full scan also inspects the private local agreements. Neither scan establishes permission to send a passage to a model.
+The [privacy scanner](../src/check_privacy.py) looks for known field values, phone and email patterns and names near signature marks. It can miss names in ordinary wording, unusual number formats and text inside images.
+
+The [local masking functions](../src/mask.py) work on copies. We check calendar dates before masking phone-like numbers. An explicit phone or account label takes priority. The ledger has 12-digit payment references and 14-digit beneficiary accounts. We also check prefixed references for a digit so that “payment within 30 days” keeps its meaning.
+
+If a value is ambiguous, keep it local. Passing the [masking tests](decisions/04_masking_rules.md) does not authorise a request. A name that the detector misses can remain visible.
+
+Detection rules must be tested using synthetic examples without exposing private values. Original evidence and source references must remain local for citation verification.
+
+## Commercial confidentiality and role-based access
+
+Personal information and commercially confidential contract terms are different classes of information.
+
+The project brief identifies four user roles with different responsibilities. The team must agree which information each role may retrieve and view.
+
+Until those rules are agreed:
+- Keep all 40 eligible agreements restricted to local retrieval.
+- Do not assume every user may retrieve every agreement or clause.
+- Do not send commercially confidential terms to external models.
+- Preserve original evidence and source references locally.
+
+These are proposed safeguards, not already implemented authorisation controls.
 
 ## Before the first model call
 
-Mohit and Nitya still need to confirm who may see each passage, how a masked quotation will be checked locally and when the system must decline. Nitya needs to test the outgoing request with synthetic examples, including a name embedded in a clause. The same restrictions apply to embedding requests.
+The following conditions must be met before enabling external calls:
 
-Mask before calling [logged_call](../src/llm_log.py). It records the arguments even when a call fails. Check the resulting log locally with `python client/accept.py pii --log logs/llm_calls.jsonl`. We haven’t tested a live call as part of the data build.
+- The team agrees on masking and authorisation rules.
+- `external_model_allowed` is checked at the model-call boundary.
+- Personal information is masked before any embedding or chat call.
+- Original evidence and source references remain local.
+- Every model call uses `logged_call()` from `src/llm_log.py`.
+- Only authorised and masked content can reach `logged_call()`.
 
-## Team use of assistants
+The privacy scanner can be run using:
 
-Use synthetic examples, filenames, line references and aggregate counts. Keep the original ZIP, raw source rows, local agreements, model logs, credentials and frozen questions out of external chats.
+`python src/check_privacy.py --published-only`
+
+The full scan also inspects private local agreements. Neither scan establishes permission to send a passage to a model.
+
+The model-call log can be checked locally using:
+
+`python client/accept.py pii --log logs/llm_calls.jsonl`
+
+The logger records arguments even when a call fails. A passing log check does not replace testing the masking rules.
+
+Nitya must test outgoing-request handling with synthetic examples, including a personal name embedded in an ordinary clause. The same restrictions apply to document and query embeddings.
+
+## Team use of AI assistants
+
+Use AI assistants for coding guidance, debugging and explaining public agreement clauses.
+
+Never paste:
+- API keys, passwords, credentials or secrets.
+- Raw register and ledger records.
+- Internal emails, forwarded correspondence or circulars.
+- Private personal information.
+- Frozen test questions or protected evaluation material.
+- Original ZIP files, private agreements or model logs.
+
+Use synthetic examples, filenames, line references and aggregate counts.
+
+Only public agreement text may be shared after checking that it contains no protected personal information or restricted commercial information.
+
+AI conversations that influence project decisions or code must be documented in the `ai/` folder, following `ai/README.md`.
