@@ -170,22 +170,10 @@ def select_evidence_quote(state: FlowState):
             )
 
             if verification["valid"]:
-                # Preserve the original extracted quotation.
-                answer = citation["quote"]
-
-                # Add the warning only when the register differs.
-                # getattr provides backward compatibility with
-                # test contexts that do not define this attribute.
-                if getattr(context, "register_differs", False):
-                    answer = (
-                        "The register differs from the agreement. "
-                        "The agreement says:\n" + answer
-                    )
-
                 # Keep the original citation object unchanged.
                 reply = run.validate_reply({
                     "route": "answer",
-                    "answer": answer,
+                    "answer": run.add_warnings(context, citation["quote"]),
                     "citations": [citation],
                 })
 

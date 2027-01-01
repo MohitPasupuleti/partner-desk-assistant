@@ -87,11 +87,24 @@ def retrieve_candidates(*, qid, agreement_id, question):
 
 # Provisional local review rules. Incompleteness alone does not exclude a file.
 REVIEW_FLAGS = HOLD_FLAGS | {
-    "REVIEW_REQUIRED", "MAY_BE_IN_LOST_PART", "TEXT_LEFT_BLANK", "MASKED_ON_PURPOSE",
-    "VERSION_UNRESOLVED", "NO_CLAUSE_FOUND", "DEPENDS_ON_OTHER_DOCUMENT",
+    "MAY_BE_IN_LOST_PART", "TEXT_LEFT_BLANK", "MASKED_ON_PURPOSE",
+    "VERSION_UNRESOLVED", "DEPENDS_ON_OTHER_DOCUMENT",
     "TRANSFER_NOT_SHOWN", "SIGNING_NOT_SHOWN", "LATER_PAPER_CHANGES_CLAUSE",
     "OTHER_DOCUMENT_CONTROLS", "SIGNING_INCONSISTENT", "SIGNATURE_BLANK", "PARTLY_SIGNED",
 }
+
+
+def _stems(text):
+    return {w[:6] for w in re.findall(r"[a-z]+", text.lower())} - {"a", "and", "during", "for", "of", "withou"}
+
+
+def _on_absent_topic(flags, question):
+    """The review found no clause on this topic, so its nearest text cannot answer a question about it."""
+    # shortcut: compares word beginnings, so a reworded question can miss its topic.
+    # Replace when the answer step can judge meaning.
+    asked = _stems(question)
+    topics = [f.partition(":")[2] for f in flags if f.startswith("NO_CLAUSE_FOUND")]
+    return any(not topic or asked & _stems(topic) for topic in topics)
 
 
 @dataclass(frozen=True)
@@ -197,6 +210,7 @@ def check_evidence(request):
         seen.add(passage["chunk_id"])
         # A later step still has to verify relevance, conditions and exact quotes.
         if (REVIEW_FLAGS.intersection(passage["flags"])
+                or _on_absent_topic(passage["flags"], fields["question"])
                 or len(re.findall(r"[a-z0-9]+", passage["text"].lower())) < 5):
             withheld.append(rank)
         else:
@@ -242,6 +256,7 @@ class MaskedContext:
     question: str = field(default="", repr=False)
     passages: tuple = field(default=(), repr=False)
     register_differs: bool = False
+    incomplete: bool = False
     scope: str = field(default="LOCAL_ONLY", init=False)
     external_model_allowed: bool = field(default=False, init=False)
 
@@ -295,7 +310,18 @@ def mask_evidence(evidence, question):
                                     p["start_line"], p["end_line"], text))
     # All retained passages have already been checked against the same link.
     differs = evidence.passages[0].get("restrictions", {}).get("register_link") == "REGISTER_DIFFERS"
-    return MaskedContext("ready_for_local_checks", "masked", masked_question, tuple(copies), differs)
+    incomplete = any("REVIEW_REQUIRED" in p.get("flags", ()) for p in evidence.passages)
+    return MaskedContext("ready_for_local_checks", "masked", masked_question, tuple(copies), differs, incomplete)
+
+
+def add_warnings(context, quote):
+    """Put what the desk must know before the agreement's own words."""
+    notes = []
+    if getattr(context, "register_differs", False):
+        notes.append("The register differs from the agreement.")
+    if getattr(context, "incomplete", False):
+        notes.append("Part of this agreement may be missing or hidden.")
+    return " ".join([*notes, "The agreement says:\n"]) + quote if notes else quote
 
 
 def prepare_context(request):
@@ -311,10 +337,7 @@ def pipeline(request):
         cite = select_quote(context, get_retriever().chunks, _mask_checked)
         if cite is None:
             return decline("I could not verify a sufficiently relevant clause in this agreement.")
-        answer = cite["quote"]
-        if context.register_differs:
-            answer = "The register differs from the agreement. The agreement says:\n" + answer
-        return validate_reply({"route": "answer", "answer": answer, "citations": [cite]})
+        return validate_reply({"route": "answer", "answer": add_warnings(context, cite["quote"]), "citations": [cite]})
     messages = {
         "invalid_id": "Please provide a valid agreement ID.",
         "empty_question": "Please provide a question about the agreement.",

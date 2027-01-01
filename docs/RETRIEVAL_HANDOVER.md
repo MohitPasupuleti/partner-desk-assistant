@@ -32,7 +32,7 @@ I confirmed [Option B](decisions/01_index_exclusions.md) on 31 December 2026. Ca
 | `indexing_manifest.csv` | One row for each of 44 candidate files. Only `INCLUDE_WITH_RESTRICTIONS` is eligible. Group by `agreement_group`, retrieve `canonical_file` and cite the filename you actually used. Excluded rows are audit evidence only. |
 | `metadata.jsonl` | One object per eligible file. Join on `file`. The source hash is `sha256`, the local hash is `clean_sha256`. The encoding describes the source. Local text is UTF-8. `heading_offsets` are zero-based Unicode character offsets for possible headings, including inline ones. |
 | `contracts/doc_*.txt` | One file per eligible agreement group. Keep the filename and heading with every passage. |
-| `source_mapping.jsonl` | One object per file and line. `line` is a one-based integer for both source and clean text, split on LF. `instrument` identifies the paper. `action` explains transformations. `flags` carries observed limitations. A blank flag gives no safety guarantee. |
+| `source_mapping.jsonl` | One object per file and line. `line` is a one-based integer for both source and clean text, split on LF. `instrument` identifies the paper. `action` explains transformations. `flags` carries observed limitations. `NO_CLAUSE_FOUND:<topic>` names the topic that has no clause, and blocks a passage only for a question on that topic. A blank flag gives no safety guarantee. |
 
 For example, group 1633 uses file 7080. Never redirect a request for the draft to 3142 as if the latter were signed. Register line numbers are leads, not guaranteed mappings. An empty field means no value was recorded.
 

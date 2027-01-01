@@ -146,11 +146,32 @@ class EvidenceChecks(unittest.TestCase):
 
     def test_no_usable_evidence(self):
         for flag in ("TEXT_LEFT_BLANK", "NOT_CONTRACT_TEXT", "INSTRUCTION_LIKE_TEXT",
-                     "REVIEW_REQUIRED", "MASKED_ON_PURPOSE", "TRANSFER_NOT_SHOWN"):
+                     "MASKED_ON_PURPOSE", "TRANSFER_NOT_SHOWN", "VERSION_UNRESOLVED", "NO_CLAUSE_FOUND"):
             self.install(candidate(1, [flag]))
             self.held()
         self.install({**candidate(1), "text": "Too short", "end_char_exclusive": 9})
         self.held()
+
+    def test_absence_label_blocks_only_its_own_topic(self):
+        self.install(candidate(1, ["NO_CLAUSE_FOUND:change_of_control"]))
+        self.assertEqual(run.check_evidence(REQUEST).status, "ready_for_masking")
+        for question in ("What happens on a change of ownership?", "Who controls the brand?"):
+            self.held({**REQUEST, "question": question})
+        self.install(candidate(1, ["NO_CLAUSE_FOUND:exit_without_cause"]))
+        for question in ("Can they exit?", "Can they leave for no cause?"):
+            self.held({**REQUEST, "question": question})
+        # A joining word is not a topic.
+        self.assertTrue(run.check_evidence({**REQUEST, "question": "notice without a date"}).passages)
+
+    def test_incomplete_agreement_warns_in_the_answer(self):
+        for flags, warned in ((["REVIEW_REQUIRED"], True), ([], False)):
+            hit = dict(candidate(1, flags), source_sha256="synthetic")
+            self.install(hit)
+            with patch.object(run, "_mask_text", side_effect=str), \
+                    patch("src.extractive.source_lines", return_value=(hit["text"],)):
+                reply = run.pipeline(REQUEST)
+            self.assertEqual(reply["citations"], [{"file": hit["file"], "quote": hit["text"]}])
+            self.assertEqual("may be missing or hidden" in reply["answer"], warned)
 
     def test_no_overlap_is_a_search_decline(self):
         self.result.update(status="no_match", passages=[], reason="no_term_overlap")
@@ -163,9 +184,10 @@ class LocalCorpus(unittest.TestCase):
     def test_development_probes(self):
         for filename, question, status, ranks in (
                 ("doc_5288.txt", "termination notice", "ready_for_masking", [1, 2, 3]),
-                ("doc_7080.txt", "termination notice", "ready_for_masking", [2, 3]),
-                ("doc_9042.txt", "material breach 60 days written notice", "needs_review", []),
-                ("doc_8596.txt", "fee", "needs_review", []),
+                ("doc_7080.txt", "termination notice", "ready_for_masking", [1, 2, 3]),
+                ("doc_9042.txt", "material breach 60 days written notice", "ready_for_masking", [1, 2]),
+                # Rank 2 holds the fee that was left blank. It must stay out.
+                ("doc_8596.txt", "fee", "ready_for_masking", [1]),
                 ("doc_5288.txt", "zzunfindabletermzz", "decline", [])):
             with self.subTest(file=filename, expected=status):
                 result = run.check_evidence(dict(qid="dev", agreement_id=run._demo_id(filename),

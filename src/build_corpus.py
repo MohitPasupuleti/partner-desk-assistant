@@ -74,9 +74,15 @@ def prepare(name, document, notes, policy):
     starts = policy["instruments"].get(name, {})
     caution = defaultdict(set)
     for row in notes:
+        # An identical copy has the same wording, so there is no version to choose.
+        if row["status"] == "VERSION_UNRESOLVED" and row["topic"] == "Same bytes under two names":
+            continue
+        status = row["status"]
+        if status == "NO_CLAUSE_FOUND":
+            status += ":" + "_".join(row["topic"].lower().split())
         if row["instrument"] or row["dimension"] in ("personal data", "confidentiality", "embedded", "completeness"):
             for number in row["line_numbers"].split():
-                caution[int(number)].add(row["status"])
+                caution[int(number)].add(status)
     lines, mapping, instrument = [], [], "main"
     for n, (line, action) in enumerate(clean_lines(document["text"], omitted), 1):
         instrument = starts.get(str(n), instrument)

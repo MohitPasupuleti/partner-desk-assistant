@@ -53,6 +53,16 @@ class LocalBuild(unittest.TestCase):
             corpus.prepare("doc_1.txt", {"text": "sample"}, [{"status": "INSTRUCTION_LIKE_TEXT", "line_numbers": "1"}],
                            {"omit_lines": {}, "instruments": {}})
 
+    def test_absence_label_keeps_its_topic(self):
+        note = dict(instrument="main", dimension="applicability", line_numbers="1")
+        notes = [dict(note, status="NO_CLAUSE_FOUND", topic="Change of control"),
+                 dict(note, status="VERSION_UNRESOLVED", topic="Same bytes under two names"),
+                 dict(note, status="VERSION_UNRESOLVED", topic="Draft banner", line_numbers="2")]
+        text = "1. Either party may assign this agreement.\n2. This is a draft."
+        _, mapping, _ = corpus.prepare("doc_1.txt", {"text": text}, notes, {"omit_lines": {}, "instruments": {}})
+        self.assertEqual([row["flags"] for row in mapping],
+                         ["NO_CLAUSE_FOUND:change_of_control", "VERSION_UNRESOLVED"])
+
     def test_unrelated_local_files_are_preserved(self):
         with TemporaryDirectory() as tmp, patch.object(corpus, "CLEAN", Path(tmp) / "clean"):
             corpus.CLEAN.mkdir()

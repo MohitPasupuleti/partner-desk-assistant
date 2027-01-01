@@ -96,7 +96,7 @@ class LocalBaseline(unittest.TestCase):
         from src import llm_log
         cases = (
             ("doc_4893.txt", "termination notice", "answer"),
-            ("doc_9042.txt", "termination notice", "decline"),
+            ("doc_9042.txt", "termination notice", "answer"),
             ("doc_5288.txt", "zzunfindabletermzz", "decline"),
         )
         with patch.object(llm_log, "logged_call", side_effect=AssertionError("Model call")), \
@@ -107,7 +107,8 @@ class LocalBaseline(unittest.TestCase):
                 self.assertEqual(reply["route"], expected)
                 if expected == "answer":
                     cite, = reply["citations"]
-                    self.assertTrue(cite["file"] == file and cite["quote"] == reply["answer"])
+                    self.assertTrue(cite["file"] == file and reply["answer"].endswith(cite["quote"]))
+                    self.assertEqual(file == "doc_9042.txt", "may be missing or hidden" in reply["answer"])
                     eligible = run.check_evidence(request)
                     self.assertTrue(any(cite["quote"] in p["text"] for p in eligible.passages))
                 else:
