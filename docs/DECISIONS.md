@@ -32,7 +32,7 @@ Decisions 1 to 4 are due with the Day 2 gate, 5 to 8 with the Day 3 gate and 9 t
 | 4 | Settle | What does masking look for, in what order, and what would it miss? | Flow and Safety Owner | Nitya | Local tests passed, approval pending | [04](decisions/04_masking_rules.md) |
 | 5 | Measure | What tells a real contradiction in the register from one fact written two ways? | Data Owner | Mohit | Proposed — Normalise values, group related mismatches by likely cause and hold uncertain cases for review | [05 evidence](decisions/05_register_contradictions_evidence.md) |
 | 6 | Measure | Keyword search, dense search or both, for agreement numbers and party names? | Retrieval Owner | Shivam | open | |
-| 7 | Measure | How large must a change be before you keep it? | Evaluation Owner | Kunal | open | |
+| 7 | Measure | How large must a change be before you keep it? | Evaluation Owner | Kunal | Decided 2027-01-01: keep a change only if the gain is over 2 standard errors, with no extra false clause. Written record to follow | [test](../tools/rule_check.py) |
 | 8 | Measure | What checks a draft before it leaves, and how many tries does the flow get? | Flow and Safety Owner | Nitya | open | |
 | 9 | Argue | Some register rows are wrong. How far do you trust the register to pick the file for a question? | Data Owner | Mohit | open | |
 | 10 | Argue | How many passages reach the model, in what order, and what score is too weak to send? | Retrieval Owner | Shivam | open | |
