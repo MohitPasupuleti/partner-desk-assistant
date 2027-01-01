@@ -10,7 +10,11 @@ from typing import TypedDict, Any
 from langgraph.graph import StateGraph, START, END
 
 from . import run
-from .extractive import select_quote
+from .extractive import select_quote, source_lines
+from .accept import verify_quote
+
+
+MAX_QUOTE_ATTEMPTS = 2
 
 
 class FlowState(TypedDict, total=False):
@@ -72,38 +76,79 @@ def mask_evidence(state: FlowState):
 
 
 def select_evidence_quote(state: FlowState):
-    """Select an exact source excerpt after evidence and masking gates."""
+    """Select and independently verify a quote before returning an answer."""
     try:
         context = state["context"]
+        retriever = run.get_retriever()
 
-        citation = select_quote(
-            context,
-            run.get_retriever().chunks,
-            run._mask_checked,
-        )
+        for attempt in range(1, MAX_QUOTE_ATTEMPTS + 1):
+            citation = select_quote(
+                context,
+                retriever.chunks,
+                run._mask_checked,
+            )
 
-        if citation is None:
+            if citation is None:
+                return {
+                    "route": "decline",
+                    "reason": "no_verified_relevant_quote",
+                }
+
+            # Find the original source associated with this citation.
+            matching_passage = next(
+                (
+                    passage for passage in context.passages
+                    if passage.file == citation["file"]
+                ),
+                None,
+            )
+
+            if matching_passage is None:
+                continue
+
+            source = retriever.chunks.get(matching_passage.chunk_id)
+
+            if not source:
+                continue
+
+            # Read the original agreement using its validated source digest.
+            original_lines = source_lines(
+                citation["file"],
+                source["source_sha256"],
+            )
+            original_text = "\n".join(original_lines)
+
+            verification = verify_quote(
+                quote=citation["quote"],
+                source_text=original_text,
+                cited_file=citation["file"],
+                expected_file=matching_passage.file,
+            )
+
+            if not verification["valid"]:
+                continue
+
+            reply = run.validate_reply({
+                "route": "answer",
+                "answer": citation["quote"],
+                "citations": [citation],
+            })
+
             return {
-                "route": "decline",
-                "reason": "no_verified_relevant_quote",
+                "reply": reply,
+                "route": "answer",
+                "reason": "verified_answer",
             }
 
-        reply = run.validate_reply({
-            "route": "answer",
-            "answer": citation["quote"],
-            "citations": [citation],
-        })
-
         return {
-            "reply": reply,
-            "route": "answer",
-            "reason": "verified_answer",
+            "route": "decline",
+            "reason": "quote_verification_failed",
         }
 
     except Exception:
         return {
             "route": "decline",
-            "reason": "quote_selection_failed",
+            "reason": "quote_verification_failed",
         }
 
 
@@ -142,6 +187,8 @@ def make_decline(state: FlowState):
             "The evidence needs manual review.",
         "privacy_masking_failed":
             "Privacy masking needs manual review.",
+        "quote_verification_failed":
+        "I could not independently verify the quotation in the original agreement. Manual review is required.",
     }
 
     reason = state.get("reason", "manual_review")
