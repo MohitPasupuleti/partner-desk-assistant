@@ -1,0 +1,249 @@
+"""R3 thin pipeline, Step 7C. Run from the repository root:
+
+    python -m src.run --demo             # fictional request and reply
+    python -m src.run --retrieval-demo   # real local BM25, metadata only
+    python -m src.run --evidence-demo    # local eligibility checks, no text
+
+Answer preparation is still pending. Do not score this checkpoint.
+"""
+import argparse
+from dataclasses import dataclass, field
+import json
+import math
+import re
+from threading import Lock
+
+from .chunking import DOCUMENT_FIELDS
+from .chunking_experiment import HOLD_FLAGS, INCLUDE
+from .retrieve import DEFAULT_K, Retriever, normalize_id, summary
+
+
+_engine = None
+_load_lock = Lock()
+
+
+def get_retriever():
+    """Share one validated snapshot across batch workers. Restart after a rebuild."""
+    global _engine
+    with _load_lock:
+        if _engine is None:
+            _engine = Retriever()
+        return _engine
+
+
+def decline(reason):
+    return {"route": "decline", "answer": reason, "citations": []}
+
+
+def validate_reply(reply):
+    """Check the output format. Evidence and privacy checks belong before this."""
+    if not isinstance(reply, dict) or set(reply) != {"route", "answer", "citations"}:
+        raise ValueError("Expected route, answer and citations only")
+    route, text, citations = reply["route"], reply["answer"], reply["citations"]
+    if not isinstance(text, str) or not text.strip() or not isinstance(citations, list):
+        raise ValueError("Expected a nonempty response and a list of citations")
+    if route == "decline":
+        if citations:
+            raise ValueError("A decline cannot include citations")
+        return reply
+    if route != "answer" or not 1 <= len(citations) <= 3:
+        raise ValueError("Use answer with one to three citations or decline with none")
+    for citation in citations:
+        if not isinstance(citation, dict) or set(citation) != {"file", "quote"}:
+            raise ValueError("Expected file and quote only")
+        filename, quote = citation["file"], citation["quote"]
+        if not isinstance(filename, str) or not re.fullmatch(r"doc_[0-9]{4}\.txt", filename):
+            raise ValueError("Use the original agreement filename without a path")
+        # Match the client's word counting for punctuation and line breaks.
+        if not isinstance(quote, str) or not 5 <= len(re.findall(r"[a-z0-9]+", quote.lower())) <= 120:
+            raise ValueError("A quotation must contain 5 to 120 words")
+    return reply
+
+
+def request_fields(request):
+    """Reject extra fields such as golden labels before retrieval."""
+    if not isinstance(request, dict) or set(request) != {"qid", "agreement_id", "question"}:
+        raise ValueError("Expected qid, agreement_id and question only")
+    qid, question = request["qid"], request["question"]
+    if not isinstance(qid, str) or not qid.strip():
+        raise ValueError("Each request needs a nonempty question ID")
+    return {"qid": qid, "agreement_id": normalize_id(request["agreement_id"]),
+            "question": question.strip() if isinstance(question, str) else ""}
+
+
+def retrieve_candidates(*, qid, agreement_id, question):
+    """Private local evidence. Use summary() for any terminal display."""
+    return get_retriever().retrieve(qid=qid, agreement_id=agreement_id,
+                                   question=question, top_k=DEFAULT_K)
+
+
+# Provisional local review rules. Incompleteness alone does not exclude a file.
+REVIEW_FLAGS = HOLD_FLAGS | {
+    "REVIEW_REQUIRED", "MAY_BE_IN_LOST_PART", "TEXT_LEFT_BLANK", "MASKED_ON_PURPOSE",
+    "VERSION_UNRESOLVED", "NO_CLAUSE_FOUND", "DEPENDS_ON_OTHER_DOCUMENT",
+    "TRANSFER_NOT_SHOWN", "SIGNING_NOT_SHOWN", "LATER_PAPER_CHANGES_CLAUSE",
+    "OTHER_DOCUMENT_CONTROLS", "SIGNING_INCONSISTENT", "SIGNATURE_BLANK", "PARTLY_SIGNED",
+}
+
+
+@dataclass(frozen=True)
+class Evidence:
+    """Private, local handoff. Only the demo's selected metadata may be printed."""
+    status: str
+    reason: str
+    passages: tuple = field(default=(), repr=False)
+    withheld_ranks: tuple = ()
+
+
+def _local_only(record):
+    return (isinstance(record, dict) and record.get("scope") == "LOCAL_ONLY"
+            and record.get("external_model_allowed") is False)
+
+
+def _verified_passage(p, engine, group, rank):
+    """Bind the candidate to the Retriever's validated corpus snapshot."""
+    if not _local_only(p) or not isinstance(p.get("chunk_id"), str):
+        return False
+    source = engine.chunks.get(p["chunk_id"])
+    if not source or {k: v for k, v in p.items() if k not in ("rank", "score")} != source:
+        return False
+    rules, flags = p.get("restrictions"), p.get("flags")
+    first, last = p.get("start_line"), p.get("end_line")
+    start, end = p.get("start_char"), p.get("end_char_exclusive")
+    score = p.get("score")
+    return (
+        p.get("agreement_group") == group and p.get("file") == engine.files.get(group)
+        and isinstance(p.get("file"), str) and re.fullmatch(r"doc_[0-9]{4}\.txt", p["file"]) is not None
+        and type(p.get("rank")) is int and p["rank"] == rank
+        and type(score) in (float, int) and score > 0 and math.isfinite(score)
+        and all(type(n) is int for n in (first, last, start, end))
+        and 1 <= first <= last and 0 <= start < end
+        and isinstance(p.get("text"), str) and len(p["text"]) == end - start
+        and isinstance(p.get("instrument"), str) and bool(p["instrument"].strip())
+        and isinstance(flags, list) and all(isinstance(f, str) for f in flags)
+        and isinstance(rules, dict) and all(key in rules for key in DOCUMENT_FIELDS)
+        and rules["status"] == INCLUDE and rules["register_link"] == "REGISTER_FITS"
+    )
+
+
+def check_evidence(request):
+    """Check scope and provenance before selecting candidates for local masking."""
+    fields = request_fields(request)
+    if not fields["agreement_id"]:
+        return Evidence("decline", "invalid_id")
+    if not fields["question"]:
+        return Evidence("decline", "empty_question")
+    engine = get_retriever()
+    group, link = engine.links.get(fields["agreement_id"], (None, "unknown_agreement"))
+    if group is None:
+        return Evidence("needs_review", "unresolved_id")
+    # Decision 09 is open. Follow RETRIEVAL_API.md even if a warning is omitted.
+    if link != "REGISTER_FITS":
+        return Evidence("needs_review", "register_difference")
+    result = retrieve_candidates(**fields)
+    if (not _local_only(result) or result.get("qid") != fields["qid"]
+            or result.get("agreement_id") != fields["agreement_id"]
+            or result.get("warnings") != []):
+        return Evidence("needs_review", "unverified_result")
+    hits = result.get("passages")
+    if result.get("status") == "no_match" and hits == []:
+        return Evidence("decline", "no_match")
+    if (result.get("status") != "retrieved" or result.get("reason") is not None
+            or not isinstance(hits, list) or not 1 <= len(hits) <= DEFAULT_K):
+        return Evidence("needs_review", "unverified_result")
+
+    kept, withheld, seen = [], [], set()
+    for rank, passage in enumerate(hits, 1):
+        if (not _verified_passage(passage, engine, group, rank)
+                or passage["chunk_id"] in seen):
+            return Evidence("needs_review", "invalid_source")
+        seen.add(passage["chunk_id"])
+        # A later step still has to verify relevance, conditions and exact quotes.
+        if (REVIEW_FLAGS.intersection(passage["flags"])
+                or len(re.findall(r"[a-z0-9]+", passage["text"].lower())) < 5):
+            withheld.append(rank)
+        else:
+            kept.append(passage)
+    if not kept:
+        return Evidence("needs_review", "no_usable_passage", withheld_ranks=tuple(withheld))
+    if len({p["instrument"] for p in kept}) != 1:
+        return Evidence("needs_review", "multiple_instruments")
+    return Evidence("ready_for_masking", "checked", tuple(kept), tuple(withheld))
+
+
+def pipeline(request):
+    """Expose only the client's reply format. A search hit is never an answer."""
+    evidence = check_evidence(request)
+    if evidence.status == "ready_for_masking":
+        raise NotImplementedError("Step 7C passed. Local masking and answers are pending.")
+    messages = {
+        "invalid_id": "Please provide a valid agreement ID.",
+        "empty_question": "Please provide a question about the agreement.",
+        "unresolved_id": "Please confirm the agreement reference.",
+        "register_difference": "The agreement and register differ. Please verify the reference.",
+        "no_match": "The search found no matching evidence in this agreement.",
+    }
+    return decline(messages.get(evidence.reason, "The evidence needs manual review."))
+
+
+def _demo_id(filename):
+    """For development demos only. Never infer IDs from real questions."""
+    engine = get_retriever()
+    ids = [key for key, (group, _) in engine.links.items()
+           if engine.files.get(group) == filename]
+    if len(ids) != 1:
+        raise ValueError("The demo requires one unambiguous agreement mapping.")
+    return ids[0]
+
+
+def retrieval_demo():
+    result = retrieve_candidates(qid="demo", agreement_id=_demo_id("doc_9042.txt"),
+                                 question="material breach 60 days written notice")
+    print(json.dumps(summary(result), indent=2))
+
+
+def evidence_demo():
+    """Only print case names, status codes and rank numbers."""
+    for name, filename, question in (
+        ("notice", "doc_5288.txt", "termination notice"),
+        ("mixed", "doc_7080.txt", "termination notice"),
+        ("warning", "doc_9042.txt", "material breach 60 days written notice"),
+        ("fee", "doc_8596.txt", "fee"),
+        ("no_hit", "doc_5288.txt", "zzunfindabletermzz"),
+    ):
+        result = check_evidence({"qid": name, "agreement_id": _demo_id(filename),
+                                 "question": question})
+        print(name, result.status, result.reason, "kept", [p["rank"] for p in result.passages],
+              "withheld", list(result.withheld_ranks))
+
+
+def demo():
+    """Exercise both routes without loading the corpus or calling a model."""
+    def fictional_handler(*, qid, agreement_id, question):
+        return {
+            "route": "answer",
+            "answer": "The fictional agreement requires thirty days of notice.",
+            "citations": [{"file": "doc_0000.txt",
+                           "quote": "Either party must give thirty days of written notice."}],
+        }
+
+    question = {"qid": "demo-1", "agreement_id": "AGR-0000", "question": "How much notice is required?"}
+    blank = {**question, "qid": "demo-2", "question": ""}
+    print("Synthetic examples only. No agreement was searched.")
+    print(json.dumps(validate_reply(fictional_handler(**request_fields(question))), indent=2))
+    print(json.dumps(pipeline(blank), indent=2))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Check the R3 interface or local BM25 retrieval.")
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--demo", action="store_true", help="Show two fictional examples")
+    mode.add_argument("--retrieval-demo", action="store_true", help="Show ranked source locations only")
+    mode.add_argument("--evidence-demo", action="store_true", help="Show eligibility and ranks only")
+    args = parser.parse_args()
+    if args.demo:
+        demo()
+    elif args.evidence_demo:
+        evidence_demo()
+    else:
+        retrieval_demo()
