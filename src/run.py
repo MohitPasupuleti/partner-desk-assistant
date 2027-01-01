@@ -290,7 +290,7 @@ def mask_evidence(evidence, question):
     """Graph node for the Evidence returned by check_evidence on this request.
 
     Do not log either object or put them in external tracing or checkpoints.
-    Withhold the entire context if any check fails, including on a later hit.
+    Withhold each passage that fails a check, and the entire context if none is left.
     """
     if evidence.status in ("decline", "needs_review"):
         return MaskedContext(evidence.status, evidence.reason)
@@ -301,16 +301,19 @@ def mask_evidence(evidence, question):
     masked_question, reason = _mask_checked(question)
     if reason:
         return MaskedContext("needs_review", reason)
-    copies = []
+    copies, failed = [], None
     for p in evidence.passages:
         text, reason = _mask_checked(p.get("text"))
         if reason:
-            return MaskedContext("needs_review", reason)
+            failed = failed or reason
+            continue
         copies.append(MaskedPassage(p["rank"], p["chunk_id"], p["file"], p["instrument"],
                                     p["start_line"], p["end_line"], text))
+    if not copies:
+        return MaskedContext("needs_review", failed)
     # All retained passages have already been checked against the same link.
     differs = evidence.passages[0].get("restrictions", {}).get("register_link") == "REGISTER_DIFFERS"
-    incomplete = any("REVIEW_REQUIRED" in p.get("flags", ()) for p in evidence.passages)
+    incomplete = failed is not None or any("REVIEW_REQUIRED" in p.get("flags", ()) for p in evidence.passages)
     return MaskedContext("ready_for_local_checks", "masked", masked_question, tuple(copies), differs, incomplete)
 
 
