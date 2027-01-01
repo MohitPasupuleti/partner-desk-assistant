@@ -1,0 +1,8 @@
+method,chunks,mean_words,max_words,under_30,over_300,split_heading_spans,total_heading_spans,extra_words,eligible_words,whole_probes,probe_count,mixed_instruments,withheld_line_hits
+fixed200,832,163.3,200,62,0,480,1555,0,135864,3,3,0,0
+fixed300,620,219.1,300,58,0,316,1555,0,135864,2,3,0,0
+fixed300_50,668,232.5,300,30,0,203,1555,19450,135864,2,3,0,0
+headings,1555,87.4,1653,422,48,0,1555,0,135864,2,3,0,0
+hybrid200,1028,132.2,200,62,0,143,1555,0,135864,3,3,0,0
+hybrid300,702,193.5,300,42,0,48,1555,0,135864,3,3,0,0
+hybrid300_50,710,196.4,300,38,0,48,1555,3600,135864,3,3,0,0

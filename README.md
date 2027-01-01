@@ -83,7 +83,42 @@ The headings below are the client’s targets. We’ll add the baseline and fina
 | Thin pipeline | | | | | |
 | Final flow | | | | | |
 
-The index, question and scoring commands, LangGraph diagram, Codespaces timings and token costs are still pending. We’ll add a deployment recommendation once we have the scores.
+The index and question commands, LangGraph diagram, Codespaces timings and token costs are still pending. We’ll add a deployment recommendation once we have the scores.
+
+## How we test the answers
+
+I’m Kunal, the Evaluation Owner. My part is to show whether the assistant is right, and whether each change really made it better. That covers the golden set (R4) and the measured changes (R5).
+
+### Why we need our own test
+
+The desk will judge us on 100 questions that we keep closed until the freeze. Until then we need a practice test of our own, called the golden set. Some of its questions must have no answer in the agreement, because an invented clause costs the desk more trust than a missed one.
+
+### What is ready
+
+| Part | Status |
+|---|---|
+| 48 draft questions over 16 agreements, written as plain lines, short mails and shorthand | [Drafted](golden/questions.csv), no labels yet |
+| A script that finds agreement numbers and makes two blank label sheets | Ready. 39 of 48 numbers are filled in, [nine need a check](tools/README.md#agreement-numbers-that-need-a-check) |
+| A script that joins the sheets and lists every disagreement | Ready |
+| A checker that finds mistakes in the answer key | Ready |
+| A runner that sends every question to a pipeline and scores it | Tested with stand-in pipelines only |
+| A comparison that shows what each change fixed and broke | Ready |
+| Labels from two people, and how far they agree | Not started |
+| Baseline score and at least three measured changes | Waiting for the labels and the first pipeline |
+
+The [tools guide](tools/README.md) has every command, in order.
+
+### How a question becomes a score
+
+1. Mohit and I each label every question alone: `answer` if a clause settles it, `decline` if there is none.
+2. We compare the two sheets and settle each disagreement by reading the agreement together. Both first labels are kept.
+3. The checker confirms that every quoted clause is really in the file it names, and that the file is the approved copy of the right agreement.
+4. The runner sends the questions to the pipeline without the labels, and the desk’s own scorer marks the answers.
+5. Each change is tested alone and compared question by question. The result goes into the [evaluation log](docs/EVAL_LOG.md) with a decision to keep or revert.
+
+### How far to trust the numbers
+
+Our plan is about 30 questions with a clause and 18 without. With 30 questions, one standard error at 60% is about 9 points, so a gain of three points could easily be luck. That is why we also count which questions were fixed and which were broken.
 
 ## Source
 
