@@ -168,7 +168,8 @@ def main(argv=None):
     questions = {q["qid"]: q for q in questions}
 
     fixes = [("SET", m) for m in check_set(rows)]
-    missing = questions.keys() - {row.get("qid") for row in rows}
+    absent = questions.keys() - {row.get("qid") for row in rows}
+    missing = absent - held.keys()
     if missing:
         fixes.append(("SET", f"missing draft questions: {', '.join(sorted(missing))}"))
     looks = []
@@ -191,6 +192,8 @@ def main(argv=None):
     declines = sum(r.get("expect") == "decline" for r in rows)
     print(f"\n{len(rows)} questions, {len({r.get('agreement_id') for r in rows})} agreements, "
           f"{len(rows) - declines} answers, {declines} declines.")
+    if absent & held.keys():
+        print(f"Left out, agreement number still open: {', '.join(sorted(absent & held.keys()))}.")
     print(f"Labellers differed on {len(differ)}: {', '.join(differ) or 'none'}.")
     print(f"{'NOT READY' if fixes else 'READY'}: {len(fixes)} to fix, {len(looks)} to look at.")
     return 1 if fixes else 0

@@ -33,7 +33,7 @@ The register can point to the wrong file. A filename that matches one register r
 
 Start with empty label, file and evidence columns in the draft. A reviewed number must belong to the source file. For the disputed pair on register lines 10 and 18, a documented review can use either candidate.
 
-Step 2 leaves these nine numbers blank and lists them in `golden/mapping_review.csv`. You can still label the questions, because `source_file` in the sheet says which agreement to read. When someone has confirmed a number, write it in `agreement_id` and say how you know in `basis`. Leave the label sheets alone, unless they already hold a different number. Then clear `agreement_id` for that question in both. Step 4 picks the number up, and writes no golden set while one is still open.
+Step 2 leaves these nine numbers blank and lists them in `golden/mapping_review.csv`. You can still label the questions, because `source_file` in the sheet says which agreement to read. When someone has confirmed a number, write it in `agreement_id` and say how you know in `basis`. Leave the label sheets alone, unless they already hold a different number. Then clear `agreement_id` for that question in both. Step 4 picks the number up, and writes no golden set while one is still open. To go on without the open ones, add `--skip-held` to step 4. It names every question it leaves out.
 
 Each question is tied to its file by its qid, in `SOURCES` in `prepare_labels.py`. Sorting the rows changes nothing. The qids are made in threes from `FILES`, so to add or drop a single question, add a line under `SOURCES`, such as `SOURCES["G49"] = "doc_7080.txt"` or `del SOURCES["G28"]`. Do that before step 2, and decide it together.
 

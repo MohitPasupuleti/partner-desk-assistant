@@ -236,7 +236,7 @@ class CommandLine(unittest.TestCase):
             texts = {file: "\n".join(quotes) for file, quotes in texts.items()}
             (Path(d) / "contracts").mkdir()
             for file, text in texts.items():
-                (Path(d) / "contracts" / file).write_text(text + (" changed" if stale else ""), encoding="utf-8")
+                (Path(d) / "contracts" / file).write_text(text + (" changed" if stale else ""), encoding="utf-8", newline="\n")
             (Path(d) / "source_mapping.jsonl").write_text("\n".join(
                 json.dumps(dict(file=f, line=n, flags=flags, instrument=papers[n % len(papers)], action="source"))
                 for f, text in texts.items() for n in range(1, text.count("\n") + 2)))
@@ -267,6 +267,7 @@ class CommandLine(unittest.TestCase):
         self.assertEqual(self.run_on(rows), 0)
         self.assertEqual(self.run_on(rows, missing=True), 1)
         self.assertEqual(self.run_on(rows, held={"G20": "disputed"}), 1)
+        self.assertEqual(self.run_on(rows, missing=True, held={"G99": "disputed"}), 0)
         with self.assertRaises(SystemExit) as stopped:
             self.run_on(rows, stale=True)
         self.assertIn("build_corpus", str(stopped.exception))

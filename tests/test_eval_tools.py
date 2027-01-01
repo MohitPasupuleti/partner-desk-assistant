@@ -94,7 +94,7 @@ class MergeLabels(unittest.TestCase):
             self.assertEqual([q for q, _ in self.merge([one], [two])[1]], ["G1"])
         self.assertEqual(self.merge([both], [row("G1", evidence=f"{OTHER} || {CLAUSE}")])[1], [])
 
-    def run_files(self, one, two, settled=None, held=(), questions=None):
+    def run_files(self, one, two, settled=None, held=(), questions=None, extra=()):
         """Run the script on sheets saved the way Excel saves them. Returns (exit code or message, golden rows or None, print)."""
         draft = [dict(qid=q, agreement_id="" if q in held else "AGR-1", question="Can we leave early?") for q in questions or ("G1", "G2")]
         with TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()) as printed, \
@@ -109,7 +109,7 @@ class MergeLabels(unittest.TestCase):
                         out.writerows(rows)
             target = Path(tmp) / "golden.jsonl"
             target.write_text("from an earlier merge")
-            args = [str(paths["1"]), str(paths.get("2", paths["1"])), "--out", str(target)]
+            args = [str(paths["1"]), str(paths.get("2", paths["1"])), "--out", str(target), *extra]
             try:
                 code = merge_labels.main(args + (["--settled", str(paths["settled"])] if settled else []))
             except SystemExit as stopped:
@@ -152,6 +152,15 @@ class MergeLabels(unittest.TestCase):
         code, golden, printed = self.run_files(rows, rows, held=("G1",))
         self.assertEqual((code, golden), (1, None))
         self.assertIn("G1: disputed", printed)
+
+    def test_skip_held_leaves_out_only_the_held_questions(self):
+        mine = [{**row("G1"), "agreement_id": "", "label": "", "file": "", "evidence": ""}, no("G2")]
+        theirs = [{**row("G1"), "agreement_id": ""}, no("G2")]
+        code, golden, printed = self.run_files(mine, theirs, held=("G1",), extra=("--skip-held",))
+        self.assertEqual((code, [r["qid"] for r in golden]), (0, ["G2"]))
+        self.assertIn("G1", printed)
+        code, golden, _ = self.run_files(mine, [theirs[0], row("G2")], held=("G1",), extra=("--skip-held",))
+        self.assertEqual((code, golden), (1, None))
 
     def test_a_number_reviewed_after_labelling_is_filled_in(self):
         blank = [{**row("G1"), "agreement_id": ""}, no("G2")]
