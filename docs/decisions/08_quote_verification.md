@@ -5,7 +5,7 @@
 - **Question:** What checks a draft before it leaves, and how many tries does the flow get?
 - **Owner:** Flow and Safety Owner
 - **Kind:** Measure it
-- **Status:** Implemented; quotation retry and register-warning integration completed; targeted tests passed. Full golden-set evaluation remains pending.
+- **Status:** Implemented; quotation retry and register-warning integration completed; targeted tests passed. Exact passage and instrument binding in final Flow verification remains under review. Full golden-set evaluation remains pending.
 
 ## 2. Why it matters to the desk
 
@@ -80,7 +80,9 @@ A subsequent review confirmed that the Windows golden checker issue is resolved 
 
 **Choice:** Option B — independently verify quotations and allow a maximum of two selection attempts.
 
-The flow uses `verify_quote()` to check that the selected quotation exists in the original source text and that the cited file matches the expected file.
+The selector checks candidate quotations against eligible passages, including their source chunk metadata and line ranges. The final Flow verification uses `verify_quote()` against the original source text and checks the cited filename.
+
+However, the final verification does not independently bind the quotation to the exact selected chunk, instrument and passage line range. This limitation has been identified for review and must not be treated as a completed end-to-end verification guarantee.
 
 The retry mechanism excludes previously rejected quotations and equivalent quotations from subsequent selection attempts. This prevents the deterministic selector from repeatedly returning the same rejected evidence.
 
@@ -90,4 +92,4 @@ The flow distinguishes between these outcomes:
 
 1. **No relevant quotation found initially:** Return a genuine decline with reason `no_verified_relevant_quote`.
 2. **Quotation fails verification and an alternative exists:** Attempt to select and verify the alternative.
-3. **Quotation fails verification and no alternative exists:** Raise `FlowOperationalError("quote_verification_failed")`, requiring operational/manual review
+3. **Quotation fails verification and no alternative exists:** Raise `FlowOperationalError("quote_verification_failed")`, requiring operational/manual review.
