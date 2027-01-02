@@ -39,14 +39,20 @@ def get_candidates(request):
 ```
 
 Pass only the three request fields. Keep expected answers, labels and reference
-evidence out of the retriever. The development default is three passages,
-pending Decision 10. Pass `top_k=None` to read every passage of the agreement.
-R3 does this when the question names a topic in `src/topics.py`. The answer
-step then quotes a clause only if one sentence in it states a rule on that topic. A positive BM25 score is a lexical match, not a probability
-or a confidence threshold. The retriever uses this project's local BM25
-implementation with k1=1.2 and b=0.75, global document frequencies and lengths,
-and a filter on the resolved agreement group. Score ties use chunk ID order.
+evidence out of the retriever.
 
+As established in [Decision 10](decisions/10_passage_selection.md),
+general questions retrieve up to three matching passages.
+Recognized contractual topics use `top_k=None` to search the entire
+verified agreement.
+
+Passages are ranked by descending BM25 score, with chunk ID used to
+resolve ties. A positive BM25 score indicates lexical relevance.
+Contractual relevance, evidence restrictions and quotation verification
+determine whether an answer can be returned.
+
+The retriever uses BM25 with k1=1.2 and b=0.75, global document
+frequencies and lengths, and agreement-level filtering.
 ## How to handle results
 
 | Status | Meaning | Action |
