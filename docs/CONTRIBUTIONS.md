@@ -50,6 +50,18 @@ For Day 2 I kept one file per agreement group. The [manifest](../results/indexin
 | One thing I got wrong, and what it taught me | I initially counted six mismatches on register lines 10 and 18. When I checked the files against each other, the parties, law and date on each row all fit the other file. I flagged the two file references and left the register unchanged. I now check whether I have the right agreement before I question the individual fields. [R2 findings](../results/register_check.csv) |
 | My chapter in the video | Minutes 1 to 3. I'll show the nested ZIP, the duplicate pair and the note removed from 9042. Then I'll compare register line 20 with the opening and signature dates in 8527. |
 
+### Kunal Pidiha (@KunalwritesCode)
+
+| Field | Entry |
+|---|---|
+| Role | Evaluation Owner. R4 covers the [golden set](../golden/README.md) and R5 covers the [evaluation log](EVAL_LOG.md). My scripts are in [tools](../tools/README.md). I also connected the desk's page to our flow through a [local API](../src/api.py). |
+| Pull requests I wrote | [#12](https://github.com/MohitPasupuleti/partner-desk-assistant/pull/12): the golden set with both first labels. [#20](https://github.com/MohitPasupuleti/partner-desk-assistant/pull/20): the decision 7 rule and its test. [#23](https://github.com/MohitPasupuleti/partner-desk-assistant/pull/23): the answer step, five measured changes, the command for the official runs and the README. It includes [#21](https://github.com/MohitPasupuleti/partner-desk-assistant/pull/21) and [#22](https://github.com/MohitPasupuleti/partner-desk-assistant/pull/22), and Mohit added the stricter quote check. |
+| Pull requests I reviewed | The baseline and register fixes from Shivam and Mohit in [#13](https://github.com/MohitPasupuleti/partner-desk-assistant/pull/13) and [#15](https://github.com/MohitPasupuleti/partner-desk-assistant/pull/15), and Shivam's search experiments in [#16](https://github.com/MohitPasupuleti/partner-desk-assistant/pull/16) and [#19](https://github.com/MohitPasupuleti/partner-desk-assistant/pull/19). I also checked Mohit's quote check in [#23](https://github.com/MohitPasupuleti/partner-desk-assistant/pull/23). |
+| Decision records I own, in `docs/decisions/` | [03](decisions/03_labeller_disagreements.md): settling labels we disagree on. [07](decisions/07_keep_or_revert.md): when to keep a change. [11](decisions/11_golden_set_questions.md): choosing the questions. |
+| One decision I took, and the number behind it | Keep a change only if the gain is over 2 standard errors, with no extra false clause. The easier rule keeps a change that does nothing 50% of the time. This one keeps it 2% of the time. |
+| One thing I got wrong, and what it taught me | I first marked G47 as having no clause. Mohit's reasoning showed me that the agreement does deal with the question. I now ask whether a clause deals with the question before I ask whether the answer is yes or no. |
+| My chapter in the video | Minutes 5 to 7: the golden set and how far we agreed, the baseline, and each measured change with its standard error. |
+
 ### Nitya (@nitya-555)
 
 | Field | Entry |

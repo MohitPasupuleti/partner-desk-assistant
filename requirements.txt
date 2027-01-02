@@ -11,3 +11,6 @@ pandas
 python-dotenv
 matplotlib
 seaborn
+fastapi
+uvicorn
+httpx

@@ -34,8 +34,8 @@ def normalize_id(value):
     return "AGR-" + match[1] if match else ""
 
 
-def read_register(root):
-    """Read the approved register locally. Keep just ID, line and file reference."""
+def register_rows(root):
+    """Read the approved register locally. Yield (ID, line, private row)."""
     source = root / "handover/partner_desk_handover.zip"
     policy = json.loads((root / "docs/review/local_baseline.json").read_bytes())
     raw = source.read_bytes()
@@ -60,9 +60,15 @@ def read_register(root):
         key = normalize_id(value)
         if not key or None in row or row["FILE_REF"] is None:
             raise ValueError("Malformed register row")
+        yield key, line_number + rows.line_num, row
+
+
+def read_register(root):
+    """Keep just ID, line and file reference."""
+    for key, line, row in register_rows(root):
         ref = row["FILE_REF"].strip().lower()
         filename = ref.removesuffix(".txt") + ".txt" if ref else ""
-        yield key, line_number + rows.line_num, filename
+        yield key, line, filename
 
 
 def read_metadata(root):
