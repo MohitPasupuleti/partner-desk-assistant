@@ -1,0 +1,11 @@
+metric,count
+requests,44
+validated_replies,44
+answers,24
+declines,20
+verified_quotes,24
+declines_warning,14
+declines_needs_review,4
+declines_no_match,2
+logged_model_calls,0
+socket_connect_attempts,0

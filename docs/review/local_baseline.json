@@ -1,0 +1,16 @@
+{
+  "scope": "Mohit approved local retrieval only, 2026-12-30. No external model use.",
+  "zip_sha256": "ab01270ecad2bdac0fc986d46013552126b891328846ce92c8dacb85cc8b4ed0",
+  "excluded": {
+    "doc_3984.txt": "Empty source",
+    "doc_6592.txt": "Office circular, no contractual evidence",
+    "doc_6887.txt": "Marked draft of 3142, execution unresolved",
+    "doc_1633.txt": "Byte duplicate of registered 7080"
+  },
+  "omit_lines": {"doc_9042.txt": [187, 188]},
+  "instruments": {
+    "doc_3147.txt": {"302": "Amendment No. 2"},
+    "doc_5288.txt": {"773": "announced amendment, heading only"},
+    "doc_7384.txt": {"153": "Schedule 2", "159": "release notice", "231": "bid", "275": "partial assignment"}
+  }
+}

@@ -8,6 +8,7 @@ The golden set is your own test: questions the desk might ask, with the right ou
 - At least 8 of them must be declined, because the agreement has no clause on the point.
 - None copied from `client/frozen_test.jsonl`. The scorer refuses a golden set that repeats a frozen question.
 - Two members label every question on their own, without seeing the other's label. Then you compare, settle each disagreement by reading the agreement together, and record the final label.
+- Keep `questions.csv` as it is. Label in the two sheets that `tools/prepare_labels.py` makes, and confirm the agreement numbers on hold in `mapping_review.csv`. The [tools guide](../tools/README.md) has the steps.
 - Write the questions the way the desk writes: some as a line, some as a mail, some in shorthand. Read `mail/` in the hand-over.
 
 ## File format: `golden/golden_set.jsonl`

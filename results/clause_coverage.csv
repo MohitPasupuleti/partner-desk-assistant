@@ -1,0 +1,721 @@
+file,agreement_group,topic,main_term_context,signal,line_numbers,instruments
+doc_1035.txt,doc_1035.txt,term,RELATIVE_CALCULABLE,REVIEW_HITS,75,main
+doc_1035.txt,doc_1035.txt,effective date,,NO_PATTERN_HIT,,
+doc_1035.txt,doc_1035.txt,expiry,RELATIVE_CALCULABLE,REVIEW_HITS,77,main
+doc_1035.txt,doc_1035.txt,renewal,BY_AGREEMENT,REVIEW_HITS,76,main
+doc_1035.txt,doc_1035.txt,automatic renewal,BY_AGREEMENT,NO_PATTERN_HIT,,
+doc_1035.txt,doc_1035.txt,non-renewal,BY_AGREEMENT,NO_PATTERN_HIT,,
+doc_1035.txt,doc_1035.txt,notice,,REVIEW_HITS,40 79,main
+doc_1035.txt,doc_1035.txt,termination,,REVIEW_HITS,31 40 42 52 78 80 82 84,main
+doc_1035.txt,doc_1035.txt,convenience,,NO_PATTERN_HIT,,
+doc_1035.txt,doc_1035.txt,breach,,REVIEW_HITS,39 40,main
+doc_1035.txt,doc_1035.txt,cure,,NO_PATTERN_HIT,,
+doc_1035.txt,doc_1035.txt,immediate termination,,NO_PATTERN_HIT,,
+doc_1035.txt,doc_1035.txt,after termination,,REVIEW_HITS,82,main
+doc_1035.txt,doc_1035.txt,survival,,NO_PATTERN_HIT,,
+doc_1035.txt,doc_1035.txt,assignment,,REVIEW_HITS,92,main
+doc_1035.txt,doc_1035.txt,change of control,,NO_PATTERN_HIT,,
+doc_1035.txt,doc_1035.txt,exclusivity,,NO_PATTERN_HIT,,
+doc_1035.txt,doc_1035.txt,exception,,NO_PATTERN_HIT,,
+doc_1697.txt,doc_1697.txt,term,RELATIVE_NOT_CALCULABLE,REVIEW_HITS,9 17 71,main
+doc_1697.txt,doc_1697.txt,effective date,,REVIEW_HITS,61,main
+doc_1697.txt,doc_1697.txt,expiry,RELATIVE_NOT_CALCULABLE,REVIEW_HITS,69,main
+doc_1697.txt,doc_1697.txt,renewal,AUTOMATIC,REVIEW_HITS,61,main
+doc_1697.txt,doc_1697.txt,automatic renewal,AUTOMATIC,NO_PATTERN_HIT,,
+doc_1697.txt,doc_1697.txt,non-renewal,AUTOMATIC,REVIEW_HITS,61,main
+doc_1697.txt,doc_1697.txt,notice,,REVIEW_HITS,17 57 61 67,main
+doc_1697.txt,doc_1697.txt,termination,,REVIEW_HITS,55 59 61 67 69,main
+doc_1697.txt,doc_1697.txt,convenience,,NO_PATTERN_HIT,,
+doc_1697.txt,doc_1697.txt,breach,,REVIEW_HITS,39 41 67 69 79,main
+doc_1697.txt,doc_1697.txt,cure,,REVIEW_HITS,25 39 41 43 67,main
+doc_1697.txt,doc_1697.txt,immediate termination,,NO_PATTERN_HIT,,
+doc_1697.txt,doc_1697.txt,after termination,,NO_PATTERN_HIT,,
+doc_1697.txt,doc_1697.txt,survival,,REVIEW_HITS,69,main
+doc_1697.txt,doc_1697.txt,assignment,,REVIEW_HITS,13 79,main
+doc_1697.txt,doc_1697.txt,change of control,,NO_PATTERN_HIT,,
+doc_1697.txt,doc_1697.txt,exclusivity,,REVIEW_HITS,13 15 17 25 39 41 43 73,main
+doc_1697.txt,doc_1697.txt,exception,,REVIEW_HITS,13 15 17 45 47 55 57 61 67 69 71 73,main
+doc_1707.txt,doc_1707.txt,term,RELATIVE_NOT_CALCULABLE,REVIEW_HITS,190 284 287,main
+doc_1707.txt,doc_1707.txt,effective date,,REVIEW_HITS,4 44 83 103,main
+doc_1707.txt,doc_1707.txt,expiry,RELATIVE_NOT_CALCULABLE,REVIEW_HITS,288 342 348 349 403,main
+doc_1707.txt,doc_1707.txt,renewal,AUTOMATIC,REVIEW_HITS,285 287 290,main
+doc_1707.txt,doc_1707.txt,automatic renewal,AUTOMATIC,REVIEW_HITS,290,main
+doc_1707.txt,doc_1707.txt,non-renewal,AUTOMATIC,NO_PATTERN_HIT,,
+doc_1707.txt,doc_1707.txt,notice,,REVIEW_HITS,84 103 173 218 271 288 289 299 301 316 319 375 445 464 465,main
+doc_1707.txt,doc_1707.txt,termination,,REVIEW_HITS,84 103 106 215 218 282 285 298 299 310 315 318 342 343 344 346 348 349 403 448,main
+doc_1707.txt,doc_1707.txt,convenience,,REVIEW_HITS,421,main
+doc_1707.txt,doc_1707.txt,breach,,REVIEW_HITS,218 242 244 298 300 301 346 383,main
+doc_1707.txt,doc_1707.txt,cure,,REVIEW_HITS,300,main
+doc_1707.txt,doc_1707.txt,immediate termination,,REVIEW_HITS,299,main
+doc_1707.txt,doc_1707.txt,after termination,,REVIEW_HITS,342 403,main
+doc_1707.txt,doc_1707.txt,survival,,REVIEW_HITS,347 349 517,main
+doc_1707.txt,doc_1707.txt,assignment,,REVIEW_HITS,241 339,main
+doc_1707.txt,doc_1707.txt,change of control,,NO_PATTERN_HIT,,
+doc_1707.txt,doc_1707.txt,exclusivity,,REVIEW_HITS,187 191 209 212 492,main
+doc_1707.txt,doc_1707.txt,exception,,REVIEW_HITS,74 82 195 208 228 280 285 311 345 378 383 442 516 518 521,main
+doc_2200.txt,doc_2200.txt,term,OPEN_ENDED,REVIEW_HITS,295 518,main
+doc_2200.txt,doc_2200.txt,effective date,,REVIEW_HITS,990 996,main
+doc_2200.txt,doc_2200.txt,expiry,OPEN_ENDED,REVIEW_HITS,416 893,main
+doc_2200.txt,doc_2200.txt,renewal,NONE_STATED,REVIEW_HITS,425 426,main
+doc_2200.txt,doc_2200.txt,automatic renewal,NONE_STATED,NO_PATTERN_HIT,,
+doc_2200.txt,doc_2200.txt,non-renewal,NONE_STATED,NO_PATTERN_HIT,,
+doc_2200.txt,doc_2200.txt,notice,,REVIEW_HITS,415 614 621 627 673 676 678 680 695 696 697 775 921 930 935 978,main
+doc_2200.txt,doc_2200.txt,termination,,REVIEW_HITS,75 520 553 620 632 634 670 672 676 893 977 986 990 992 997,main
+doc_2200.txt,doc_2200.txt,convenience,,REVIEW_HITS,670 672,main
+doc_2200.txt,doc_2200.txt,breach,,REVIEW_HITS,555 556 571 573 576 605 613 616 618 633 645 647 649 650 664 665 666 715 737 766 987,main
+doc_2200.txt,doc_2200.txt,cure,,REVIEW_HITS,613,main
+doc_2200.txt,doc_2200.txt,immediate termination,,NO_PATTERN_HIT,,
+doc_2200.txt,doc_2200.txt,after termination,,NO_PATTERN_HIT,,
+doc_2200.txt,doc_2200.txt,survival,,NO_PATTERN_HIT,,
+doc_2200.txt,doc_2200.txt,assignment,,REVIEW_HITS,591 778 780 868,main
+doc_2200.txt,doc_2200.txt,change of control,,REVIEW_HITS,185 675,main
+doc_2200.txt,doc_2200.txt,exclusivity,,REVIEW_HITS,893,main
+doc_2200.txt,doc_2200.txt,exception,,REVIEW_HITS,66 69 80 118 159 161 225 228 265 341 393 464 496 505 552 790 796 825 826 875 887 888 921,main
+doc_3142.txt,doc_3142.txt,term,RELATIVE_NOT_CALCULABLE,REVIEW_HITS,17 25 41,main
+doc_3142.txt,doc_3142.txt,effective date,,NO_PATTERN_HIT,,
+doc_3142.txt,doc_3142.txt,expiry,RELATIVE_NOT_CALCULABLE,REVIEW_HITS,41,main
+doc_3142.txt,doc_3142.txt,renewal,AUTOMATIC,REVIEW_HITS,9,main
+doc_3142.txt,doc_3142.txt,automatic renewal,AUTOMATIC,REVIEW_HITS,9,main
+doc_3142.txt,doc_3142.txt,non-renewal,AUTOMATIC,NO_PATTERN_HIT,,
+doc_3142.txt,doc_3142.txt,notice,,REVIEW_HITS,9 41 49 57,main
+doc_3142.txt,doc_3142.txt,termination,,REVIEW_HITS,9 41 49,main
+doc_3142.txt,doc_3142.txt,convenience,,REVIEW_HITS,41,main
+doc_3142.txt,doc_3142.txt,breach,,REVIEW_HITS,9 41 49 65,main
+doc_3142.txt,doc_3142.txt,cure,,REVIEW_HITS,41,main
+doc_3142.txt,doc_3142.txt,immediate termination,,REVIEW_HITS,49,main
+doc_3142.txt,doc_3142.txt,after termination,,NO_PATTERN_HIT,,
+doc_3142.txt,doc_3142.txt,survival,,REVIEW_HITS,89,main
+doc_3142.txt,doc_3142.txt,assignment,,REVIEW_HITS,41 65,main
+doc_3142.txt,doc_3142.txt,change of control,,NO_PATTERN_HIT,,
+doc_3142.txt,doc_3142.txt,exclusivity,,REVIEW_HITS,9 57 65,main
+doc_3142.txt,doc_3142.txt,exception,,REVIEW_HITS,33 65,main
+doc_3147.txt,doc_3147.txt,term,EXPLICIT_EXPIRY,REVIEW_HITS,41 47 115 171 181 205,main
+doc_3147.txt,doc_3147.txt,effective date,,REVIEW_HITS,7 205 304 312,Amendment No. 2 | main
+doc_3147.txt,doc_3147.txt,expiry,EXPLICIT_EXPIRY,REVIEW_HITS,205 229 312,Amendment No. 2 | main
+doc_3147.txt,doc_3147.txt,renewal,BY_AGREEMENT,REVIEW_HITS,205,main
+doc_3147.txt,doc_3147.txt,automatic renewal,BY_AGREEMENT,NO_PATTERN_HIT,,
+doc_3147.txt,doc_3147.txt,non-renewal,BY_AGREEMENT,NO_PATTERN_HIT,,
+doc_3147.txt,doc_3147.txt,notice,,REVIEW_HITS,95 103 167 181 203 205 227 229 235 247 414,Amendment No. 2 | main
+doc_3147.txt,doc_3147.txt,termination,,REVIEW_HITS,17 41 191 203 205 227 229,main
+doc_3147.txt,doc_3147.txt,convenience,,NO_PATTERN_HIT,,
+doc_3147.txt,doc_3147.txt,breach,,REVIEW_HITS,75 163 165 181 205 227 229 275,main
+doc_3147.txt,doc_3147.txt,cure,,REVIEW_HITS,205 229,main
+doc_3147.txt,doc_3147.txt,immediate termination,,REVIEW_HITS,205,main
+doc_3147.txt,doc_3147.txt,after termination,,REVIEW_HITS,191 229 312,Amendment No. 2 | main
+doc_3147.txt,doc_3147.txt,survival,,REVIEW_HITS,205 312,Amendment No. 2 | main
+doc_3147.txt,doc_3147.txt,assignment,,REVIEW_HITS,219 259,main
+doc_3147.txt,doc_3147.txt,change of control,,REVIEW_HITS,259,main
+doc_3147.txt,doc_3147.txt,exclusivity,,REVIEW_HITS,259,main
+doc_3147.txt,doc_3147.txt,exception,,REVIEW_HITS,45 69 117 165 203 205 233 257 334 430,Amendment No. 2 | main
+doc_3244.txt,doc_3244.txt,term,RELATIVE_NOT_CALCULABLE,REVIEW_HITS,29 37 105,main
+doc_3244.txt,doc_3244.txt,effective date,,REVIEW_HITS,13 67 105,main
+doc_3244.txt,doc_3244.txt,expiry,RELATIVE_NOT_CALCULABLE,REVIEW_HITS,33 109,main
+doc_3244.txt,doc_3244.txt,renewal,NONE_STATED,NO_PATTERN_HIT,,
+doc_3244.txt,doc_3244.txt,automatic renewal,NONE_STATED,NO_PATTERN_HIT,,
+doc_3244.txt,doc_3244.txt,non-renewal,NONE_STATED,NO_PATTERN_HIT,,
+doc_3244.txt,doc_3244.txt,notice,,REVIEW_HITS,33 45 67 69 79 89 101 107 121,main
+doc_3244.txt,doc_3244.txt,termination,,REVIEW_HITS,33 103 107 109 111 113,main
+doc_3244.txt,doc_3244.txt,convenience,,REVIEW_HITS,107,main
+doc_3244.txt,doc_3244.txt,breach,,REVIEW_HITS,75 83 101 107,main
+doc_3244.txt,doc_3244.txt,cure,,REVIEW_HITS,97 107 123,main
+doc_3244.txt,doc_3244.txt,immediate termination,,NO_PATTERN_HIT,,
+doc_3244.txt,doc_3244.txt,after termination,,REVIEW_HITS,109 113,main
+doc_3244.txt,doc_3244.txt,survival,,REVIEW_HITS,113,main
+doc_3244.txt,doc_3244.txt,assignment,,REVIEW_HITS,107 131,main
+doc_3244.txt,doc_3244.txt,change of control,,NO_PATTERN_HIT,,
+doc_3244.txt,doc_3244.txt,exclusivity,,REVIEW_HITS,19 33 47 123 137,main
+doc_3244.txt,doc_3244.txt,exception,,REVIEW_HITS,19 21 47 57 75 87 91 121 123 131 133,main
+doc_3322.txt,doc_3322.txt,term,EXPLICIT_EXPIRY,REVIEW_HITS,17 19 23 111,main
+doc_3322.txt,doc_3322.txt,effective date,,NO_PATTERN_HIT,,
+doc_3322.txt,doc_3322.txt,expiry,EXPLICIT_EXPIRY,REVIEW_HITS,51,main
+doc_3322.txt,doc_3322.txt,renewal,NONE_STATED,NO_PATTERN_HIT,,
+doc_3322.txt,doc_3322.txt,automatic renewal,NONE_STATED,NO_PATTERN_HIT,,
+doc_3322.txt,doc_3322.txt,non-renewal,NONE_STATED,NO_PATTERN_HIT,,
+doc_3322.txt,doc_3322.txt,notice,,REVIEW_HITS,27 93 95 103 111 119,main
+doc_3322.txt,doc_3322.txt,termination,,REVIEW_HITS,19 73 91 93 95 97 101,main
+doc_3322.txt,doc_3322.txt,convenience,,REVIEW_HITS,105 129,main
+doc_3322.txt,doc_3322.txt,breach,,REVIEW_HITS,95 103,main
+doc_3322.txt,doc_3322.txt,cure,,REVIEW_HITS,95,main
+doc_3322.txt,doc_3322.txt,immediate termination,,NO_PATTERN_HIT,,
+doc_3322.txt,doc_3322.txt,after termination,,REVIEW_HITS,73,main
+doc_3322.txt,doc_3322.txt,survival,,NO_PATTERN_HIT,,
+doc_3322.txt,doc_3322.txt,assignment,,REVIEW_HITS,125 131,main
+doc_3322.txt,doc_3322.txt,change of control,,NO_PATTERN_HIT,,
+doc_3322.txt,doc_3322.txt,exclusivity,,REVIEW_HITS,35 57,main
+doc_3322.txt,doc_3322.txt,exception,,REVIEW_HITS,19 23 29 57 81 91 105 125 143,main
+doc_3617.txt,doc_3617.txt,term,EXPLICIT_EXPIRY,REVIEW_HITS,13 47,main
+doc_3617.txt,doc_3617.txt,effective date,,REVIEW_HITS,3 13,main
+doc_3617.txt,doc_3617.txt,expiry,EXPLICIT_EXPIRY,REVIEW_HITS,69 115,main
+doc_3617.txt,doc_3617.txt,renewal,BY_AGREEMENT,REVIEW_HITS,13,main
+doc_3617.txt,doc_3617.txt,automatic renewal,BY_AGREEMENT,NO_PATTERN_HIT,,
+doc_3617.txt,doc_3617.txt,non-renewal,BY_AGREEMENT,NO_PATTERN_HIT,,
+doc_3617.txt,doc_3617.txt,notice,,REVIEW_HITS,89,main
+doc_3617.txt,doc_3617.txt,termination,,REVIEW_HITS,13 15 17 19 69 107 115,main
+doc_3617.txt,doc_3617.txt,convenience,,REVIEW_HITS,53 127 143,main
+doc_3617.txt,doc_3617.txt,breach,,REVIEW_HITS,19 119,main
+doc_3617.txt,doc_3617.txt,cure,,REVIEW_HITS,139,main
+doc_3617.txt,doc_3617.txt,immediate termination,,REVIEW_HITS,17 107,main
+doc_3617.txt,doc_3617.txt,after termination,,REVIEW_HITS,19 69,main
+doc_3617.txt,doc_3617.txt,survival,,REVIEW_HITS,113 115,main
+doc_3617.txt,doc_3617.txt,assignment,,REVIEW_HITS,17 95 97 107,main
+doc_3617.txt,doc_3617.txt,change of control,,NO_PATTERN_HIT,,
+doc_3617.txt,doc_3617.txt,exclusivity,,REVIEW_HITS,65 83 131,main
+doc_3617.txt,doc_3617.txt,exception,,REVIEW_HITS,13 73 93 119 135,main
+doc_3939.txt,doc_3939.txt,term,RELATIVE_CALCULABLE,REVIEW_HITS,43 45 49 105 241 333 335 341,main
+doc_3939.txt,doc_3939.txt,effective date,,NO_PATTERN_HIT,,
+doc_3939.txt,doc_3939.txt,expiry,RELATIVE_CALCULABLE,REVIEW_HITS,105 335,main
+doc_3939.txt,doc_3939.txt,renewal,AUTOMATIC,NO_PATTERN_HIT,,
+doc_3939.txt,doc_3939.txt,automatic renewal,AUTOMATIC,NO_PATTERN_HIT,,
+doc_3939.txt,doc_3939.txt,non-renewal,AUTOMATIC,NO_PATTERN_HIT,,
+doc_3939.txt,doc_3939.txt,notice,,REVIEW_HITS,47 51 163 269 311 335 337 357 359 373 389 467 469 479 481 493,main
+doc_3939.txt,doc_3939.txt,termination,,REVIEW_HITS,287 333 335 337 373 375 377 387 395 397 499,main
+doc_3939.txt,doc_3939.txt,convenience,,REVIEW_HITS,377,main
+doc_3939.txt,doc_3939.txt,breach,,REVIEW_HITS,87 339 341 423,main
+doc_3939.txt,doc_3939.txt,cure,,REVIEW_HITS,85 341 423 457 575,main
+doc_3939.txt,doc_3939.txt,immediate termination,,REVIEW_HITS,337 373,main
+doc_3939.txt,doc_3939.txt,after termination,,REVIEW_HITS,387 397,main
+doc_3939.txt,doc_3939.txt,survival,,NO_PATTERN_HIT,,
+doc_3939.txt,doc_3939.txt,assignment,,REVIEW_HITS,77 373 431 433,main
+doc_3939.txt,doc_3939.txt,change of control,,NO_PATTERN_HIT,,
+doc_3939.txt,doc_3939.txt,exclusivity,,REVIEW_HITS,29 103 203 241 315 513,main
+doc_3939.txt,doc_3939.txt,exception,,REVIEW_HITS,115 123 181 195 205 217 229 241 303 307 335 393 397 401 429 499 503,main
+doc_4186.txt,doc_4186.txt,term,DURATION_MISSING,REVIEW_HITS,21 43 320 518,main
+doc_4186.txt,doc_4186.txt,effective date,,REVIEW_HITS,2 21,main
+doc_4186.txt,doc_4186.txt,expiry,DURATION_MISSING,REVIEW_HITS,379 485,main
+doc_4186.txt,doc_4186.txt,renewal,AUTOMATIC,REVIEW_HITS,22 24,main
+doc_4186.txt,doc_4186.txt,automatic renewal,AUTOMATIC,REVIEW_HITS,22,main
+doc_4186.txt,doc_4186.txt,non-renewal,AUTOMATIC,NO_PATTERN_HIT,,
+doc_4186.txt,doc_4186.txt,notice,,REVIEW_HITS,124 222 278 365 367 370 392 419 420 438 439 511,main
+doc_4186.txt,doc_4186.txt,termination,,REVIEW_HITS,84 87 361 366 367 368 370 375 379 380 429 431 446 485 500 536,main
+doc_4186.txt,doc_4186.txt,convenience,,REVIEW_HITS,191 367 369,main
+doc_4186.txt,doc_4186.txt,breach,,REVIEW_HITS,361 363 364 365 380 535,main
+doc_4186.txt,doc_4186.txt,cure,,REVIEW_HITS,247 364 394 512,main
+doc_4186.txt,doc_4186.txt,immediate termination,,REVIEW_HITS,370,main
+doc_4186.txt,doc_4186.txt,after termination,,NO_PATTERN_HIT,,
+doc_4186.txt,doc_4186.txt,survival,,REVIEW_HITS,485,main
+doc_4186.txt,doc_4186.txt,assignment,,REVIEW_HITS,374 555 556 562 565,main
+doc_4186.txt,doc_4186.txt,change of control,,NO_PATTERN_HIT,,
+doc_4186.txt,doc_4186.txt,exclusivity,,NO_PATTERN_HIT,,
+doc_4186.txt,doc_4186.txt,exception,,REVIEW_HITS,15 22 28 89 91 106 127 186 207 236 273 285 315 375 376 379 384 419 437 478 480 483 489 505 533 535 550 552 563,main
+doc_4326.txt,doc_4326.txt,term,RELATIVE_CALCULABLE,REVIEW_HITS,1 13 49,main
+doc_4326.txt,doc_4326.txt,effective date,,REVIEW_HITS,1 13 55,main
+doc_4326.txt,doc_4326.txt,expiry,RELATIVE_CALCULABLE,REVIEW_HITS,25 55,main
+doc_4326.txt,doc_4326.txt,renewal,BY_AGREEMENT,NO_PATTERN_HIT,,
+doc_4326.txt,doc_4326.txt,automatic renewal,BY_AGREEMENT,NO_PATTERN_HIT,,
+doc_4326.txt,doc_4326.txt,non-renewal,BY_AGREEMENT,NO_PATTERN_HIT,,
+doc_4326.txt,doc_4326.txt,notice,,REVIEW_HITS,1 25 49,main
+doc_4326.txt,doc_4326.txt,termination,,REVIEW_HITS,1 13 25 55,main
+doc_4326.txt,doc_4326.txt,convenience,,REVIEW_HITS,55,main
+doc_4326.txt,doc_4326.txt,breach,,REVIEW_HITS,13 19,main
+doc_4326.txt,doc_4326.txt,cure,,NO_PATTERN_HIT,,
+doc_4326.txt,doc_4326.txt,immediate termination,,NO_PATTERN_HIT,,
+doc_4326.txt,doc_4326.txt,after termination,,REVIEW_HITS,1 13 25,main
+doc_4326.txt,doc_4326.txt,survival,,REVIEW_HITS,25,main
+doc_4326.txt,doc_4326.txt,assignment,,REVIEW_HITS,7 19,main
+doc_4326.txt,doc_4326.txt,change of control,,NO_PATTERN_HIT,,
+doc_4326.txt,doc_4326.txt,exclusivity,,REVIEW_HITS,7 25 43,main
+doc_4326.txt,doc_4326.txt,exception,,REVIEW_HITS,7 13 19 25 49 55,main
+doc_4468.txt,doc_4468.txt,term,RELATIVE_CALCULABLE,REVIEW_HITS,95,main
+doc_4468.txt,doc_4468.txt,effective date,,NO_PATTERN_HIT,,
+doc_4468.txt,doc_4468.txt,expiry,RELATIVE_CALCULABLE,NO_PATTERN_HIT,,
+doc_4468.txt,doc_4468.txt,renewal,AUTOMATIC,REVIEW_HITS,95 97,main
+doc_4468.txt,doc_4468.txt,automatic renewal,AUTOMATIC,REVIEW_HITS,95,main
+doc_4468.txt,doc_4468.txt,non-renewal,AUTOMATIC,REVIEW_HITS,95,main
+doc_4468.txt,doc_4468.txt,notice,,REVIEW_HITS,95 97 99,main
+doc_4468.txt,doc_4468.txt,termination,,REVIEW_HITS,93 95 99 107,main
+doc_4468.txt,doc_4468.txt,convenience,,REVIEW_HITS,99,main
+doc_4468.txt,doc_4468.txt,breach,,REVIEW_HITS,71 125,main
+doc_4468.txt,doc_4468.txt,cure,,NO_PATTERN_HIT,,
+doc_4468.txt,doc_4468.txt,immediate termination,,NO_PATTERN_HIT,,
+doc_4468.txt,doc_4468.txt,after termination,,NO_PATTERN_HIT,,
+doc_4468.txt,doc_4468.txt,survival,,REVIEW_HITS,107,main
+doc_4468.txt,doc_4468.txt,assignment,,NO_PATTERN_HIT,,
+doc_4468.txt,doc_4468.txt,change of control,,NO_PATTERN_HIT,,
+doc_4468.txt,doc_4468.txt,exclusivity,,NO_PATTERN_HIT,,
+doc_4468.txt,doc_4468.txt,exception,,REVIEW_HITS,81 95 119,main
+doc_4684.txt,doc_4684.txt,term,DURATION_MASKED,REVIEW_HITS,119,main
+doc_4684.txt,doc_4684.txt,effective date,,REVIEW_HITS,49,main
+doc_4684.txt,doc_4684.txt,expiry,DURATION_MASKED,REVIEW_HITS,159,main
+doc_4684.txt,doc_4684.txt,renewal,MASKED,NO_PATTERN_HIT,,
+doc_4684.txt,doc_4684.txt,automatic renewal,MASKED,NO_PATTERN_HIT,,
+doc_4684.txt,doc_4684.txt,non-renewal,MASKED,NO_PATTERN_HIT,,
+doc_4684.txt,doc_4684.txt,notice,,REVIEW_HITS,51 53 71 79 165,main
+doc_4684.txt,doc_4684.txt,termination,,REVIEW_HITS,49 51 53 71 79 81 159 185,main
+doc_4684.txt,doc_4684.txt,convenience,,NO_PATTERN_HIT,,
+doc_4684.txt,doc_4684.txt,breach,,REVIEW_HITS,53 91 95 97 127 131 151,main
+doc_4684.txt,doc_4684.txt,cure,,REVIEW_HITS,99,main
+doc_4684.txt,doc_4684.txt,immediate termination,,NO_PATTERN_HIT,,
+doc_4684.txt,doc_4684.txt,after termination,,REVIEW_HITS,81,main
+doc_4684.txt,doc_4684.txt,survival,,REVIEW_HITS,153 159,main
+doc_4684.txt,doc_4684.txt,assignment,,REVIEW_HITS,123 139 147,main
+doc_4684.txt,doc_4684.txt,change of control,,NO_PATTERN_HIT,,
+doc_4684.txt,doc_4684.txt,exclusivity,,NO_PATTERN_HIT,,
+doc_4684.txt,doc_4684.txt,exception,,REVIEW_HITS,45 49 63 67 71 93 103 151 159 185,main
+doc_4857.txt,doc_4857.txt,term,EXPLICIT_EXPIRY,NO_PATTERN_HIT,,
+doc_4857.txt,doc_4857.txt,effective date,,NO_PATTERN_HIT,,
+doc_4857.txt,doc_4857.txt,expiry,EXPLICIT_EXPIRY,REVIEW_HITS,33,main
+doc_4857.txt,doc_4857.txt,renewal,BY_OPTION,NO_PATTERN_HIT,,
+doc_4857.txt,doc_4857.txt,automatic renewal,BY_OPTION,NO_PATTERN_HIT,,
+doc_4857.txt,doc_4857.txt,non-renewal,BY_OPTION,NO_PATTERN_HIT,,
+doc_4857.txt,doc_4857.txt,notice,,REVIEW_HITS,33 51 61,main
+doc_4857.txt,doc_4857.txt,termination,,REVIEW_HITS,33,main
+doc_4857.txt,doc_4857.txt,convenience,,NO_PATTERN_HIT,,
+doc_4857.txt,doc_4857.txt,breach,,NO_PATTERN_HIT,,
+doc_4857.txt,doc_4857.txt,cure,,REVIEW_HITS,71 81,main
+doc_4857.txt,doc_4857.txt,immediate termination,,NO_PATTERN_HIT,,
+doc_4857.txt,doc_4857.txt,after termination,,NO_PATTERN_HIT,,
+doc_4857.txt,doc_4857.txt,survival,,NO_PATTERN_HIT,,
+doc_4857.txt,doc_4857.txt,assignment,,NO_PATTERN_HIT,,
+doc_4857.txt,doc_4857.txt,change of control,,NO_PATTERN_HIT,,
+doc_4857.txt,doc_4857.txt,exclusivity,,NO_PATTERN_HIT,,
+doc_4857.txt,doc_4857.txt,exception,,REVIEW_HITS,25 33 51 53 67,main
+doc_4861.txt,doc_4861.txt,term,RELATIVE_CALCULABLE,REVIEW_HITS,31 230 364 427 446 462,main
+doc_4861.txt,doc_4861.txt,effective date,,REVIEW_HITS,9 238 364,main
+doc_4861.txt,doc_4861.txt,expiry,RELATIVE_CALCULABLE,REVIEW_HITS,367,main
+doc_4861.txt,doc_4861.txt,renewal,AUTOMATIC,REVIEW_HITS,365 366,main
+doc_4861.txt,doc_4861.txt,automatic renewal,AUTOMATIC,REVIEW_HITS,365,main
+doc_4861.txt,doc_4861.txt,non-renewal,AUTOMATIC,REVIEW_HITS,366,main
+doc_4861.txt,doc_4861.txt,notice,,REVIEW_HITS,76 211 214 319 372 452 539 602,main
+doc_4861.txt,doc_4861.txt,termination,,REVIEW_HITS,170 171 173 216 362 367 370 381 384 390 528 553 651 656,main
+doc_4861.txt,doc_4861.txt,convenience,,REVIEW_HITS,390,main
+doc_4861.txt,doc_4861.txt,breach,,REVIEW_HITS,155 292 301 370 371 372 373 401 454 492 504 553 650,main
+doc_4861.txt,doc_4861.txt,cure,,REVIEW_HITS,645 646 648 649,main
+doc_4861.txt,doc_4861.txt,immediate termination,,NO_PATTERN_HIT,,
+doc_4861.txt,doc_4861.txt,after termination,,REVIEW_HITS,390,main
+doc_4861.txt,doc_4861.txt,survival,,REVIEW_HITS,651,main
+doc_4861.txt,doc_4861.txt,assignment,,REVIEW_HITS,385 563 565 667,main
+doc_4861.txt,doc_4861.txt,change of control,,NO_PATTERN_HIT,,
+doc_4861.txt,doc_4861.txt,exclusivity,,REVIEW_HITS,41 554,main
+doc_4861.txt,doc_4861.txt,exception,,REVIEW_HITS,52 87 137 168 178 191 215 280 342 344 346 365 367 373 393 416 475 564 575 658 664,main
+doc_4893.txt,doc_4893.txt,term,EXPLICIT_EXPIRY,NO_PATTERN_HIT,,
+doc_4893.txt,doc_4893.txt,effective date,,NO_PATTERN_HIT,,
+doc_4893.txt,doc_4893.txt,expiry,EXPLICIT_EXPIRY,REVIEW_HITS,27 51,main
+doc_4893.txt,doc_4893.txt,renewal,NONE_STATED,NO_PATTERN_HIT,,
+doc_4893.txt,doc_4893.txt,automatic renewal,NONE_STATED,NO_PATTERN_HIT,,
+doc_4893.txt,doc_4893.txt,non-renewal,NONE_STATED,NO_PATTERN_HIT,,
+doc_4893.txt,doc_4893.txt,notice,,REVIEW_HITS,57 59,main
+doc_4893.txt,doc_4893.txt,termination,,REVIEW_HITS,27 53 55 57 59 61,main
+doc_4893.txt,doc_4893.txt,convenience,,NO_PATTERN_HIT,,
+doc_4893.txt,doc_4893.txt,breach,,REVIEW_HITS,57 59,main
+doc_4893.txt,doc_4893.txt,cure,,NO_PATTERN_HIT,,
+doc_4893.txt,doc_4893.txt,immediate termination,,REVIEW_HITS,59,main
+doc_4893.txt,doc_4893.txt,after termination,,NO_PATTERN_HIT,,
+doc_4893.txt,doc_4893.txt,survival,,NO_PATTERN_HIT,,
+doc_4893.txt,doc_4893.txt,assignment,,REVIEW_HITS,5,main
+doc_4893.txt,doc_4893.txt,change of control,,NO_PATTERN_HIT,,
+doc_4893.txt,doc_4893.txt,exclusivity,,NO_PATTERN_HIT,,
+doc_4893.txt,doc_4893.txt,exception,,REVIEW_HITS,17 19 21 27,main
+doc_5116.txt,doc_5116.txt,term,EXPLICIT_EXPIRY,REVIEW_HITS,19 47,main
+doc_5116.txt,doc_5116.txt,effective date,,NO_PATTERN_HIT,,
+doc_5116.txt,doc_5116.txt,expiry,EXPLICIT_EXPIRY,REVIEW_HITS,63 111 139,main
+doc_5116.txt,doc_5116.txt,renewal,AUTOMATIC,REVIEW_HITS,59,main
+doc_5116.txt,doc_5116.txt,automatic renewal,AUTOMATIC,NO_PATTERN_HIT,,
+doc_5116.txt,doc_5116.txt,non-renewal,AUTOMATIC,NO_PATTERN_HIT,,
+doc_5116.txt,doc_5116.txt,notice,,REVIEW_HITS,55 75 103 109,main
+doc_5116.txt,doc_5116.txt,termination,,REVIEW_HITS,19 31 63 75 113 139,main
+doc_5116.txt,doc_5116.txt,convenience,,NO_PATTERN_HIT,,
+doc_5116.txt,doc_5116.txt,breach,,REVIEW_HITS,63 85,main
+doc_5116.txt,doc_5116.txt,cure,,REVIEW_HITS,85,main
+doc_5116.txt,doc_5116.txt,immediate termination,,NO_PATTERN_HIT,,
+doc_5116.txt,doc_5116.txt,after termination,,REVIEW_HITS,63,main
+doc_5116.txt,doc_5116.txt,survival,,REVIEW_HITS,139,main
+doc_5116.txt,doc_5116.txt,assignment,,REVIEW_HITS,127 129,main
+doc_5116.txt,doc_5116.txt,change of control,,NO_PATTERN_HIT,,
+doc_5116.txt,doc_5116.txt,exclusivity,,REVIEW_HITS,81,main
+doc_5116.txt,doc_5116.txt,exception,,REVIEW_HITS,25 51 55 85 113 117,main
+doc_5150.txt,doc_5150.txt,term,RELATIVE_CALCULABLE,REVIEW_HITS,9 25 41,main
+doc_5150.txt,doc_5150.txt,effective date,,REVIEW_HITS,17,main
+doc_5150.txt,doc_5150.txt,expiry,RELATIVE_CALCULABLE,REVIEW_HITS,33 41,main
+doc_5150.txt,doc_5150.txt,renewal,BY_AGREEMENT,NO_PATTERN_HIT,,
+doc_5150.txt,doc_5150.txt,automatic renewal,BY_AGREEMENT,NO_PATTERN_HIT,,
+doc_5150.txt,doc_5150.txt,non-renewal,BY_AGREEMENT,NO_PATTERN_HIT,,
+doc_5150.txt,doc_5150.txt,notice,,REVIEW_HITS,9 17 25 33 41 49 57,main
+doc_5150.txt,doc_5150.txt,termination,,REVIEW_HITS,25 33 41 57,main
+doc_5150.txt,doc_5150.txt,convenience,,REVIEW_HITS,25 33 41 57,main
+doc_5150.txt,doc_5150.txt,breach,,REVIEW_HITS,9 33 41 57,main
+doc_5150.txt,doc_5150.txt,cure,,REVIEW_HITS,49,main
+doc_5150.txt,doc_5150.txt,immediate termination,,REVIEW_HITS,41,main
+doc_5150.txt,doc_5150.txt,after termination,,REVIEW_HITS,25 33 41,main
+doc_5150.txt,doc_5150.txt,survival,,REVIEW_HITS,41,main
+doc_5150.txt,doc_5150.txt,assignment,,REVIEW_HITS,41 57,main
+doc_5150.txt,doc_5150.txt,change of control,,NO_PATTERN_HIT,,
+doc_5150.txt,doc_5150.txt,exclusivity,,REVIEW_HITS,1 17 25 57,main
+doc_5150.txt,doc_5150.txt,exception,,REVIEW_HITS,1 9 17 25 33 41 57,main
+doc_5156.txt,doc_5156.txt,term,RELATIVE_NOT_CALCULABLE,REVIEW_HITS,23 25 33 47 49 53 55 61 85,main
+doc_5156.txt,doc_5156.txt,effective date,,NO_PATTERN_HIT,,
+doc_5156.txt,doc_5156.txt,expiry,RELATIVE_NOT_CALCULABLE,REVIEW_HITS,134,main
+doc_5156.txt,doc_5156.txt,renewal,BY_AGREEMENT,REVIEW_HITS,23 49,main
+doc_5156.txt,doc_5156.txt,automatic renewal,BY_AGREEMENT,NO_PATTERN_HIT,,
+doc_5156.txt,doc_5156.txt,non-renewal,BY_AGREEMENT,REVIEW_HITS,49,main
+doc_5156.txt,doc_5156.txt,notice,,REVIEW_HITS,25 43 53 57 142,main
+doc_5156.txt,doc_5156.txt,termination,,REVIEW_HITS,21 23 25 27 51 134,main
+doc_5156.txt,doc_5156.txt,convenience,,REVIEW_HITS,144,main
+doc_5156.txt,doc_5156.txt,breach,,REVIEW_HITS,25 87 102 108 130,main
+doc_5156.txt,doc_5156.txt,cure,,REVIEW_HITS,25 57,main
+doc_5156.txt,doc_5156.txt,immediate termination,,NO_PATTERN_HIT,,
+doc_5156.txt,doc_5156.txt,after termination,,NO_PATTERN_HIT,,
+doc_5156.txt,doc_5156.txt,survival,,REVIEW_HITS,134,main
+doc_5156.txt,doc_5156.txt,assignment,,REVIEW_HITS,79 102 108 142,main
+doc_5156.txt,doc_5156.txt,change of control,,NO_PATTERN_HIT,,
+doc_5156.txt,doc_5156.txt,exclusivity,,REVIEW_HITS,61 85,main
+doc_5156.txt,doc_5156.txt,exception,,REVIEW_HITS,23 33 43 85 87 92 112 130 132,main
+doc_5288.txt,doc_5288.txt,term,RELATIVE_CALCULABLE,REVIEW_HITS,62 505,main
+doc_5288.txt,doc_5288.txt,effective date,,REVIEW_HITS,10 137 139 143 146 148 160 162 217 299 565 681 730 734,main
+doc_5288.txt,doc_5288.txt,expiry,RELATIVE_CALCULABLE,REVIEW_HITS,581 583 584 587 594 598,main
+doc_5288.txt,doc_5288.txt,renewal,AUTOMATIC,REVIEW_HITS,74 566,main
+doc_5288.txt,doc_5288.txt,automatic renewal,AUTOMATIC,REVIEW_HITS,566,main
+doc_5288.txt,doc_5288.txt,non-renewal,AUTOMATIC,NO_PATTERN_HIT,,
+doc_5288.txt,doc_5288.txt,notice,,REVIEW_HITS,24 137 198 208 216 570 574 577 607 680,main
+doc_5288.txt,doc_5288.txt,termination,,REVIEW_HITS,563 566 569 570 574 576 579 581 583 585 587 595 598,main
+doc_5288.txt,doc_5288.txt,convenience,,REVIEW_HITS,569 576,main
+doc_5288.txt,doc_5288.txt,breach,,REVIEW_HITS,192 205 573 574 575 637,main
+doc_5288.txt,doc_5288.txt,cure,,REVIEW_HITS,231 317 326 339 573 688,main
+doc_5288.txt,doc_5288.txt,immediate termination,,NO_PATTERN_HIT,,
+doc_5288.txt,doc_5288.txt,after termination,,REVIEW_HITS,574,main
+doc_5288.txt,doc_5288.txt,survival,,REVIEW_HITS,587 594,main
+doc_5288.txt,doc_5288.txt,assignment,,REVIEW_HITS,703 705,main
+doc_5288.txt,doc_5288.txt,change of control,,NO_PATTERN_HIT,,
+doc_5288.txt,doc_5288.txt,exclusivity,,REVIEW_HITS,75 166 317 347 511 517,main
+doc_5288.txt,doc_5288.txt,exception,,REVIEW_HITS,58 63 80 103 133 167 171 175 176 194 206 214 249 273 299 300 341 495 522 566 579 596 603 606 614 620 634 637 644 694 718,main
+doc_5589.txt,doc_5589.txt,term,EXPLICIT_EXPIRY,NO_PATTERN_HIT,,
+doc_5589.txt,doc_5589.txt,effective date,,REVIEW_HITS,9 17 19,main
+doc_5589.txt,doc_5589.txt,expiry,EXPLICIT_EXPIRY,NO_PATTERN_HIT,,
+doc_5589.txt,doc_5589.txt,renewal,AUTOMATIC,REVIEW_HITS,43 49 51,main
+doc_5589.txt,doc_5589.txt,automatic renewal,AUTOMATIC,REVIEW_HITS,49,main
+doc_5589.txt,doc_5589.txt,non-renewal,AUTOMATIC,NO_PATTERN_HIT,,
+doc_5589.txt,doc_5589.txt,notice,,REVIEW_HITS,33 41 75,main
+doc_5589.txt,doc_5589.txt,termination,,REVIEW_HITS,21 49 51 75,main
+doc_5589.txt,doc_5589.txt,convenience,,REVIEW_HITS,75,main
+doc_5589.txt,doc_5589.txt,breach,,NO_PATTERN_HIT,,
+doc_5589.txt,doc_5589.txt,cure,,NO_PATTERN_HIT,,
+doc_5589.txt,doc_5589.txt,immediate termination,,REVIEW_HITS,21 51,main
+doc_5589.txt,doc_5589.txt,after termination,,NO_PATTERN_HIT,,
+doc_5589.txt,doc_5589.txt,survival,,NO_PATTERN_HIT,,
+doc_5589.txt,doc_5589.txt,assignment,,NO_PATTERN_HIT,,
+doc_5589.txt,doc_5589.txt,change of control,,NO_PATTERN_HIT,,
+doc_5589.txt,doc_5589.txt,exclusivity,,REVIEW_HITS,15 19 83,main
+doc_5589.txt,doc_5589.txt,exception,,REVIEW_HITS,75 83,main
+doc_6744.txt,doc_6744.txt,term,CONDITIONAL_EXPIRY,REVIEW_HITS,15,main
+doc_6744.txt,doc_6744.txt,effective date,,NO_PATTERN_HIT,,
+doc_6744.txt,doc_6744.txt,expiry,CONDITIONAL_EXPIRY,REVIEW_HITS,15,main
+doc_6744.txt,doc_6744.txt,renewal,NONE_STATED,NO_PATTERN_HIT,,
+doc_6744.txt,doc_6744.txt,automatic renewal,NONE_STATED,NO_PATTERN_HIT,,
+doc_6744.txt,doc_6744.txt,non-renewal,NONE_STATED,NO_PATTERN_HIT,,
+doc_6744.txt,doc_6744.txt,notice,,REVIEW_HITS,15 31 59 69 93,main
+doc_6744.txt,doc_6744.txt,termination,,REVIEW_HITS,15 53 69 71 73 75,main
+doc_6744.txt,doc_6744.txt,convenience,,REVIEW_HITS,71 109,main
+doc_6744.txt,doc_6744.txt,breach,,REVIEW_HITS,53 55 57 59 69 75 105,main
+doc_6744.txt,doc_6744.txt,cure,,REVIEW_HITS,59 69 79 105,main
+doc_6744.txt,doc_6744.txt,immediate termination,,REVIEW_HITS,69,main
+doc_6744.txt,doc_6744.txt,after termination,,REVIEW_HITS,71,main
+doc_6744.txt,doc_6744.txt,survival,,REVIEW_HITS,73,main
+doc_6744.txt,doc_6744.txt,assignment,,REVIEW_HITS,51 79 111,main
+doc_6744.txt,doc_6744.txt,change of control,,NO_PATTERN_HIT,,
+doc_6744.txt,doc_6744.txt,exclusivity,,REVIEW_HITS,77 79,main
+doc_6744.txt,doc_6744.txt,exception,,REVIEW_HITS,15 25 77 107 111,main
+doc_6836.txt,doc_6836.txt,term,RELATIVE_NOT_CALCULABLE,REVIEW_HITS,7 17 19 43 47 73 121,main
+doc_6836.txt,doc_6836.txt,effective date,,NO_PATTERN_HIT,,
+doc_6836.txt,doc_6836.txt,expiry,RELATIVE_NOT_CALCULABLE,NO_PATTERN_HIT,,
+doc_6836.txt,doc_6836.txt,renewal,AUTOMATIC,REVIEW_HITS,73,main
+doc_6836.txt,doc_6836.txt,automatic renewal,AUTOMATIC,REVIEW_HITS,73,main
+doc_6836.txt,doc_6836.txt,non-renewal,AUTOMATIC,NO_PATTERN_HIT,,
+doc_6836.txt,doc_6836.txt,notice,,REVIEW_HITS,13 23 51 75 147 157,main
+doc_6836.txt,doc_6836.txt,termination,,REVIEW_HITS,19 71 73 75 77 79 81 83 89,main
+doc_6836.txt,doc_6836.txt,convenience,,REVIEW_HITS,89,main
+doc_6836.txt,doc_6836.txt,breach,,REVIEW_HITS,19 75 81 149,main
+doc_6836.txt,doc_6836.txt,cure,,NO_PATTERN_HIT,,
+doc_6836.txt,doc_6836.txt,immediate termination,,REVIEW_HITS,75 77,main
+doc_6836.txt,doc_6836.txt,after termination,,REVIEW_HITS,79 81 89,main
+doc_6836.txt,doc_6836.txt,survival,,REVIEW_HITS,83,main
+doc_6836.txt,doc_6836.txt,assignment,,REVIEW_HITS,101 103 153,main
+doc_6836.txt,doc_6836.txt,change of control,,NO_PATTERN_HIT,,
+doc_6836.txt,doc_6836.txt,exclusivity,,REVIEW_HITS,1 7 11 19 119 121,main
+doc_6836.txt,doc_6836.txt,exception,,REVIEW_HITS,11 31 51 53 73 81 97 153 161,main
+doc_7003.txt,doc_7003.txt,term,DURATION_MASKED,REVIEW_HITS,17,main
+doc_7003.txt,doc_7003.txt,effective date,,REVIEW_HITS,9 17 35 51,main
+doc_7003.txt,doc_7003.txt,expiry,DURATION_MASKED,REVIEW_HITS,35,main
+doc_7003.txt,doc_7003.txt,renewal,NONE_STATED,NO_PATTERN_HIT,,
+doc_7003.txt,doc_7003.txt,automatic renewal,NONE_STATED,NO_PATTERN_HIT,,
+doc_7003.txt,doc_7003.txt,non-renewal,NONE_STATED,NO_PATTERN_HIT,,
+doc_7003.txt,doc_7003.txt,notice,,REVIEW_HITS,17 35 43,main
+doc_7003.txt,doc_7003.txt,termination,,REVIEW_HITS,35,main
+doc_7003.txt,doc_7003.txt,convenience,,REVIEW_HITS,35,main
+doc_7003.txt,doc_7003.txt,breach,,REVIEW_HITS,35,main
+doc_7003.txt,doc_7003.txt,cure,,REVIEW_HITS,35,main
+doc_7003.txt,doc_7003.txt,immediate termination,,REVIEW_HITS,35,main
+doc_7003.txt,doc_7003.txt,after termination,,NO_PATTERN_HIT,,
+doc_7003.txt,doc_7003.txt,survival,,NO_PATTERN_HIT,,
+doc_7003.txt,doc_7003.txt,assignment,,REVIEW_HITS,35 43,main
+doc_7003.txt,doc_7003.txt,change of control,,NO_PATTERN_HIT,,
+doc_7003.txt,doc_7003.txt,exclusivity,,REVIEW_HITS,9 19,main
+doc_7003.txt,doc_7003.txt,exception,,REVIEW_HITS,9 17 27 35,main
+doc_7080.txt,doc_1633.txt,term,EXPLICIT_EXPIRY,REVIEW_HITS,37 49 51,main
+doc_7080.txt,doc_1633.txt,effective date,,REVIEW_HITS,3 79,main
+doc_7080.txt,doc_1633.txt,expiry,EXPLICIT_EXPIRY,NO_PATTERN_HIT,,
+doc_7080.txt,doc_1633.txt,renewal,BY_AGREEMENT,NO_PATTERN_HIT,,
+doc_7080.txt,doc_1633.txt,automatic renewal,BY_AGREEMENT,NO_PATTERN_HIT,,
+doc_7080.txt,doc_1633.txt,non-renewal,BY_AGREEMENT,NO_PATTERN_HIT,,
+doc_7080.txt,doc_1633.txt,notice,,REVIEW_HITS,13 21 31 55 57 63 69 87 89,main
+doc_7080.txt,doc_1633.txt,termination,,REVIEW_HITS,51 53 59 97,main
+doc_7080.txt,doc_1633.txt,convenience,,NO_PATTERN_HIT,,
+doc_7080.txt,doc_1633.txt,breach,,REVIEW_HITS,23 55 57 81,main
+doc_7080.txt,doc_1633.txt,cure,,NO_PATTERN_HIT,,
+doc_7080.txt,doc_1633.txt,immediate termination,,NO_PATTERN_HIT,,
+doc_7080.txt,doc_1633.txt,after termination,,REVIEW_HITS,59,main
+doc_7080.txt,doc_1633.txt,survival,,NO_PATTERN_HIT,,
+doc_7080.txt,doc_1633.txt,assignment,,REVIEW_HITS,7 57 111,main
+doc_7080.txt,doc_1633.txt,change of control,,NO_PATTERN_HIT,,
+doc_7080.txt,doc_1633.txt,exclusivity,,REVIEW_HITS,7,main
+doc_7080.txt,doc_1633.txt,exception,,REVIEW_HITS,13 21 41 51 59 79 83 89 105 145,main
+doc_7140.txt,doc_7140.txt,term,RELATIVE_CALCULABLE,REVIEW_HITS,22 124 259 262,main
+doc_7140.txt,doc_7140.txt,effective date,,REVIEW_HITS,3 258 411,main
+doc_7140.txt,doc_7140.txt,expiry,RELATIVE_CALCULABLE,NO_PATTERN_HIT,,
+doc_7140.txt,doc_7140.txt,renewal,AUTOMATIC,REVIEW_HITS,260 261,main
+doc_7140.txt,doc_7140.txt,automatic renewal,AUTOMATIC,REVIEW_HITS,260,main
+doc_7140.txt,doc_7140.txt,non-renewal,AUTOMATIC,NO_PATTERN_HIT,,
+doc_7140.txt,doc_7140.txt,notice,,REVIEW_HITS,176 263 355,main
+doc_7140.txt,doc_7140.txt,termination,,REVIEW_HITS,257 263 267 273 279 280 281 285 286 293 297 299 354,main
+doc_7140.txt,doc_7140.txt,convenience,,REVIEW_HITS,263 361,main
+doc_7140.txt,doc_7140.txt,breach,,REVIEW_HITS,249 254 268 269 344,main
+doc_7140.txt,doc_7140.txt,cure,,REVIEW_HITS,246 269 349 357 359 360,main
+doc_7140.txt,doc_7140.txt,immediate termination,,NO_PATTERN_HIT,,
+doc_7140.txt,doc_7140.txt,after termination,,REVIEW_HITS,281 285,main
+doc_7140.txt,doc_7140.txt,survival,,REVIEW_HITS,280,main
+doc_7140.txt,doc_7140.txt,assignment,,REVIEW_HITS,272 300 304,main
+doc_7140.txt,doc_7140.txt,change of control,,NO_PATTERN_HIT,,
+doc_7140.txt,doc_7140.txt,exclusivity,,REVIEW_HITS,378,main
+doc_7140.txt,doc_7140.txt,exception,,REVIEW_HITS,30 52 59 78 79 84 85 88 118 137 151 159 165 226 341 366,main
+doc_7384.txt,doc_7384.txt,term,RELATIVE_NOT_CALCULABLE,NO_PATTERN_HIT,,
+doc_7384.txt,doc_7384.txt,effective date,,REVIEW_HITS,93 279,main | partial assignment
+doc_7384.txt,doc_7384.txt,expiry,RELATIVE_NOT_CALCULABLE,REVIEW_HITS,157 243,Schedule 2 | bid
+doc_7384.txt,doc_7384.txt,renewal,AUTOMATIC,NO_PATTERN_HIT,,
+doc_7384.txt,doc_7384.txt,automatic renewal,AUTOMATIC,NO_PATTERN_HIT,,
+doc_7384.txt,doc_7384.txt,non-renewal,AUTOMATIC,NO_PATTERN_HIT,,
+doc_7384.txt,doc_7384.txt,notice,,REVIEW_HITS,57 113 159 233 279 281,bid | main | partial assignment | release notice
+doc_7384.txt,doc_7384.txt,termination,,REVIEW_HITS,57,main
+doc_7384.txt,doc_7384.txt,convenience,,REVIEW_HITS,87,main
+doc_7384.txt,doc_7384.txt,breach,,REVIEW_HITS,85,main
+doc_7384.txt,doc_7384.txt,cure,,NO_PATTERN_HIT,,
+doc_7384.txt,doc_7384.txt,immediate termination,,NO_PATTERN_HIT,,
+doc_7384.txt,doc_7384.txt,after termination,,NO_PATTERN_HIT,,
+doc_7384.txt,doc_7384.txt,survival,,REVIEW_HITS,61,main
+doc_7384.txt,doc_7384.txt,assignment,,REVIEW_HITS,155 157 159 161 211 243 257 261 275 279 281,Schedule 2 | bid | partial assignment | release notice
+doc_7384.txt,doc_7384.txt,change of control,,NO_PATTERN_HIT,,
+doc_7384.txt,doc_7384.txt,exclusivity,,NO_PATTERN_HIT,,
+doc_7384.txt,doc_7384.txt,exception,,REVIEW_HITS,11 51 161 211 257 279,bid | main | partial assignment | release notice
+doc_7484.txt,doc_7484.txt,term,RELATIVE_CALCULABLE,REVIEW_HITS,21 27 39 45 53 59,main
+doc_7484.txt,doc_7484.txt,effective date,,REVIEW_HITS,5 53,main
+doc_7484.txt,doc_7484.txt,expiry,RELATIVE_CALCULABLE,REVIEW_HITS,39 45 53,main
+doc_7484.txt,doc_7484.txt,renewal,NONE_STATED,NO_PATTERN_HIT,,
+doc_7484.txt,doc_7484.txt,automatic renewal,NONE_STATED,NO_PATTERN_HIT,,
+doc_7484.txt,doc_7484.txt,non-renewal,NONE_STATED,NO_PATTERN_HIT,,
+doc_7484.txt,doc_7484.txt,notice,,REVIEW_HITS,27 33 53 59 67,main
+doc_7484.txt,doc_7484.txt,termination,,REVIEW_HITS,27 39 45 51 53 59,main
+doc_7484.txt,doc_7484.txt,convenience,,REVIEW_HITS,73,main
+doc_7484.txt,doc_7484.txt,breach,,REVIEW_HITS,21 33 39 45 53 59 67,main
+doc_7484.txt,doc_7484.txt,cure,,REVIEW_HITS,59,main
+doc_7484.txt,doc_7484.txt,immediate termination,,REVIEW_HITS,59,main
+doc_7484.txt,doc_7484.txt,after termination,,REVIEW_HITS,53,main
+doc_7484.txt,doc_7484.txt,survival,,REVIEW_HITS,39 53,main
+doc_7484.txt,doc_7484.txt,assignment,,REVIEW_HITS,21 53 59,main
+doc_7484.txt,doc_7484.txt,change of control,,NO_PATTERN_HIT,,
+doc_7484.txt,doc_7484.txt,exclusivity,,NO_PATTERN_HIT,,
+doc_7484.txt,doc_7484.txt,exception,,REVIEW_HITS,21 27 33 39 45 53 59 67,main
+doc_7774.txt,doc_7774.txt,term,RELATIVE_CALCULABLE,REVIEW_HITS,71 79,main
+doc_7774.txt,doc_7774.txt,effective date,,NO_PATTERN_HIT,,
+doc_7774.txt,doc_7774.txt,expiry,RELATIVE_CALCULABLE,REVIEW_HITS,31,main
+doc_7774.txt,doc_7774.txt,renewal,NONE_STATED,NO_PATTERN_HIT,,
+doc_7774.txt,doc_7774.txt,automatic renewal,NONE_STATED,NO_PATTERN_HIT,,
+doc_7774.txt,doc_7774.txt,non-renewal,NONE_STATED,NO_PATTERN_HIT,,
+doc_7774.txt,doc_7774.txt,notice,,REVIEW_HITS,81 120,main
+doc_7774.txt,doc_7774.txt,termination,,REVIEW_HITS,31 79 81,main
+doc_7774.txt,doc_7774.txt,convenience,,NO_PATTERN_HIT,,
+doc_7774.txt,doc_7774.txt,breach,,REVIEW_HITS,57 81 96 104,main
+doc_7774.txt,doc_7774.txt,cure,,NO_PATTERN_HIT,,
+doc_7774.txt,doc_7774.txt,immediate termination,,NO_PATTERN_HIT,,
+doc_7774.txt,doc_7774.txt,after termination,,NO_PATTERN_HIT,,
+doc_7774.txt,doc_7774.txt,survival,,NO_PATTERN_HIT,,
+doc_7774.txt,doc_7774.txt,assignment,,REVIEW_HITS,114,main
+doc_7774.txt,doc_7774.txt,change of control,,NO_PATTERN_HIT,,
+doc_7774.txt,doc_7774.txt,exclusivity,,REVIEW_HITS,83 87,main
+doc_7774.txt,doc_7774.txt,exception,,REVIEW_HITS,31 43 45 47 77 79 83 87 92 96 106 108 114 116 118 120 124,main
+doc_7951.txt,doc_7951.txt,term,EXPLICIT_EXPIRY,REVIEW_HITS,119 151,main
+doc_7951.txt,doc_7951.txt,effective date,,NO_PATTERN_HIT,,
+doc_7951.txt,doc_7951.txt,expiry,EXPLICIT_EXPIRY,REVIEW_HITS,57 115,main
+doc_7951.txt,doc_7951.txt,renewal,BY_AGREEMENT,NO_PATTERN_HIT,,
+doc_7951.txt,doc_7951.txt,automatic renewal,BY_AGREEMENT,NO_PATTERN_HIT,,
+doc_7951.txt,doc_7951.txt,non-renewal,BY_AGREEMENT,NO_PATTERN_HIT,,
+doc_7951.txt,doc_7951.txt,notice,,REVIEW_HITS,115 119 127 151 155 171,main
+doc_7951.txt,doc_7951.txt,termination,,REVIEW_HITS,141 151 171 175,main
+doc_7951.txt,doc_7951.txt,convenience,,REVIEW_HITS,89 115 175,main
+doc_7951.txt,doc_7951.txt,breach,,REVIEW_HITS,155 175 177,main
+doc_7951.txt,doc_7951.txt,cure,,REVIEW_HITS,175,main
+doc_7951.txt,doc_7951.txt,immediate termination,,NO_PATTERN_HIT,,
+doc_7951.txt,doc_7951.txt,after termination,,REVIEW_HITS,115,main
+doc_7951.txt,doc_7951.txt,survival,,NO_PATTERN_HIT,,
+doc_7951.txt,doc_7951.txt,assignment,,REVIEW_HITS,157 171,main
+doc_7951.txt,doc_7951.txt,change of control,,NO_PATTERN_HIT,,
+doc_7951.txt,doc_7951.txt,exclusivity,,REVIEW_HITS,47 49 59,main
+doc_7951.txt,doc_7951.txt,exception,,REVIEW_HITS,25 41 89 115 143 155 175,main
+doc_8051.txt,doc_8051.txt,term,OPEN_ENDED,NO_PATTERN_HIT,,
+doc_8051.txt,doc_8051.txt,effective date,,NO_PATTERN_HIT,,
+doc_8051.txt,doc_8051.txt,expiry,OPEN_ENDED,NO_PATTERN_HIT,,
+doc_8051.txt,doc_8051.txt,renewal,NONE_STATED,NO_PATTERN_HIT,,
+doc_8051.txt,doc_8051.txt,automatic renewal,NONE_STATED,NO_PATTERN_HIT,,
+doc_8051.txt,doc_8051.txt,non-renewal,NONE_STATED,NO_PATTERN_HIT,,
+doc_8051.txt,doc_8051.txt,notice,,NO_PATTERN_HIT,,
+doc_8051.txt,doc_8051.txt,termination,,REVIEW_HITS,9 17,main
+doc_8051.txt,doc_8051.txt,convenience,,NO_PATTERN_HIT,,
+doc_8051.txt,doc_8051.txt,breach,,REVIEW_HITS,17,main
+doc_8051.txt,doc_8051.txt,cure,,NO_PATTERN_HIT,,
+doc_8051.txt,doc_8051.txt,immediate termination,,NO_PATTERN_HIT,,
+doc_8051.txt,doc_8051.txt,after termination,,NO_PATTERN_HIT,,
+doc_8051.txt,doc_8051.txt,survival,,NO_PATTERN_HIT,,
+doc_8051.txt,doc_8051.txt,assignment,,NO_PATTERN_HIT,,
+doc_8051.txt,doc_8051.txt,change of control,,NO_PATTERN_HIT,,
+doc_8051.txt,doc_8051.txt,exclusivity,,NO_PATTERN_HIT,,
+doc_8051.txt,doc_8051.txt,exception,,REVIEW_HITS,1 9 25,main
+doc_8292.txt,doc_8292.txt,term,RELATIVE_CALCULABLE,REVIEW_HITS,13 15 17,main
+doc_8292.txt,doc_8292.txt,effective date,,REVIEW_HITS,11 17 19,main
+doc_8292.txt,doc_8292.txt,expiry,RELATIVE_CALCULABLE,REVIEW_HITS,19,main
+doc_8292.txt,doc_8292.txt,renewal,BY_OPTION,REVIEW_HITS,19,main
+doc_8292.txt,doc_8292.txt,automatic renewal,BY_OPTION,NO_PATTERN_HIT,,
+doc_8292.txt,doc_8292.txt,non-renewal,BY_OPTION,NO_PATTERN_HIT,,
+doc_8292.txt,doc_8292.txt,notice,,REVIEW_HITS,19,main
+doc_8292.txt,doc_8292.txt,termination,,REVIEW_HITS,19,main
+doc_8292.txt,doc_8292.txt,convenience,,REVIEW_HITS,19,main
+doc_8292.txt,doc_8292.txt,breach,,REVIEW_HITS,33,main
+doc_8292.txt,doc_8292.txt,cure,,NO_PATTERN_HIT,,
+doc_8292.txt,doc_8292.txt,immediate termination,,NO_PATTERN_HIT,,
+doc_8292.txt,doc_8292.txt,after termination,,NO_PATTERN_HIT,,
+doc_8292.txt,doc_8292.txt,survival,,REVIEW_HITS,19,main
+doc_8292.txt,doc_8292.txt,assignment,,REVIEW_HITS,37,main
+doc_8292.txt,doc_8292.txt,change of control,,NO_PATTERN_HIT,,
+doc_8292.txt,doc_8292.txt,exclusivity,,REVIEW_HITS,13 37,main
+doc_8292.txt,doc_8292.txt,exception,,REVIEW_HITS,35 37,main
+doc_8527.txt,doc_8527.txt,term,RELATIVE_NOT_CALCULABLE,REVIEW_HITS,31,main
+doc_8527.txt,doc_8527.txt,effective date,,REVIEW_HITS,7 49 119 129 466 467 471,main
+doc_8527.txt,doc_8527.txt,expiry,RELATIVE_NOT_CALCULABLE,REVIEW_HITS,470,main
+doc_8527.txt,doc_8527.txt,renewal,AUTOMATIC,REVIEW_HITS,49 443 466 467 469 470,main
+doc_8527.txt,doc_8527.txt,automatic renewal,AUTOMATIC,REVIEW_HITS,466,main
+doc_8527.txt,doc_8527.txt,non-renewal,AUTOMATIC,REVIEW_HITS,443 469,main
+doc_8527.txt,doc_8527.txt,notice,,REVIEW_HITS,27 42 106 119 162 331 399 475,main
+doc_8527.txt,doc_8527.txt,termination,,REVIEW_HITS,49 379 443 463 472 474 477 481 482 502 503 509 516,main
+doc_8527.txt,doc_8527.txt,convenience,,REVIEW_HITS,601,main
+doc_8527.txt,doc_8527.txt,breach,,REVIEW_HITS,341 415,main
+doc_8527.txt,doc_8527.txt,cure,,REVIEW_HITS,566,main
+doc_8527.txt,doc_8527.txt,immediate termination,,REVIEW_HITS,477,main
+doc_8527.txt,doc_8527.txt,after termination,,REVIEW_HITS,379 509,main
+doc_8527.txt,doc_8527.txt,survival,,REVIEW_HITS,516,main
+doc_8527.txt,doc_8527.txt,assignment,,REVIEW_HITS,592 594,main
+doc_8527.txt,doc_8527.txt,change of control,,NO_PATTERN_HIT,,
+doc_8527.txt,doc_8527.txt,exclusivity,,REVIEW_HITS,14 32 162 359 566,main
+doc_8527.txt,doc_8527.txt,exception,,REVIEW_HITS,15 33 49 83 91 177 241 349 363 381 468 531 537 561,main
+doc_8596.txt,doc_8596.txt,term,RELATIVE_CALCULABLE,REVIEW_HITS,16 19 21 26 195 199 215 224,main
+doc_8596.txt,doc_8596.txt,effective date,,NO_PATTERN_HIT,,
+doc_8596.txt,doc_8596.txt,expiry,RELATIVE_CALCULABLE,REVIEW_HITS,21,main
+doc_8596.txt,doc_8596.txt,renewal,AUTOMATIC,REVIEW_HITS,18 19 20 21 26 29,main
+doc_8596.txt,doc_8596.txt,automatic renewal,AUTOMATIC,REVIEW_HITS,18,main
+doc_8596.txt,doc_8596.txt,non-renewal,AUTOMATIC,REVIEW_HITS,20,main
+doc_8596.txt,doc_8596.txt,notice,,REVIEW_HITS,20 34 166,main
+doc_8596.txt,doc_8596.txt,termination,,REVIEW_HITS,12 22 29 33 36,main
+doc_8596.txt,doc_8596.txt,convenience,,NO_PATTERN_HIT,,
+doc_8596.txt,doc_8596.txt,breach,,REVIEW_HITS,33 34 36 233,main
+doc_8596.txt,doc_8596.txt,cure,,REVIEW_HITS,36,main
+doc_8596.txt,doc_8596.txt,immediate termination,,NO_PATTERN_HIT,,
+doc_8596.txt,doc_8596.txt,after termination,,NO_PATTERN_HIT,,
+doc_8596.txt,doc_8596.txt,survival,,NO_PATTERN_HIT,,
+doc_8596.txt,doc_8596.txt,assignment,,REVIEW_HITS,103 104,main
+doc_8596.txt,doc_8596.txt,change of control,,NO_PATTERN_HIT,,
+doc_8596.txt,doc_8596.txt,exclusivity,,REVIEW_HITS,42,main
+doc_8596.txt,doc_8596.txt,exception,,REVIEW_HITS,19 34 37 55 79 156 169 181 189 231 234 241 244,main
+doc_9042.txt,doc_9042.txt,term,RELATIVE_CALCULABLE,REVIEW_HITS,113,main
+doc_9042.txt,doc_9042.txt,effective date,,NO_PATTERN_HIT,,
+doc_9042.txt,doc_9042.txt,expiry,RELATIVE_CALCULABLE,REVIEW_HITS,113,main
+doc_9042.txt,doc_9042.txt,renewal,AUTOMATIC,REVIEW_HITS,113,main
+doc_9042.txt,doc_9042.txt,automatic renewal,AUTOMATIC,REVIEW_HITS,113,main
+doc_9042.txt,doc_9042.txt,non-renewal,AUTOMATIC,REVIEW_HITS,113,main
+doc_9042.txt,doc_9042.txt,notice,,REVIEW_HITS,89 91 115 151,main
+doc_9042.txt,doc_9042.txt,termination,,REVIEW_HITS,111 115 117,main
+doc_9042.txt,doc_9042.txt,convenience,,NO_PATTERN_HIT,,
+doc_9042.txt,doc_9042.txt,breach,,REVIEW_HITS,115,main
+doc_9042.txt,doc_9042.txt,cure,,REVIEW_HITS,115,main
+doc_9042.txt,doc_9042.txt,immediate termination,,REVIEW_HITS,115,main
+doc_9042.txt,doc_9042.txt,after termination,,NO_PATTERN_HIT,,
+doc_9042.txt,doc_9042.txt,survival,,NO_PATTERN_HIT,,
+doc_9042.txt,doc_9042.txt,assignment,,REVIEW_HITS,147,main
+doc_9042.txt,doc_9042.txt,change of control,,NO_PATTERN_HIT,,
+doc_9042.txt,doc_9042.txt,exclusivity,,REVIEW_HITS,39 41 141,main
+doc_9042.txt,doc_9042.txt,exception,,REVIEW_HITS,37 55 71 91 95 113 143 147,main
+doc_9132.txt,doc_9132.txt,term,OPEN_ENDED,NO_PATTERN_HIT,,
+doc_9132.txt,doc_9132.txt,effective date,,REVIEW_HITS,3 107 143 202 364 470,main
+doc_9132.txt,doc_9132.txt,expiry,OPEN_ENDED,NO_PATTERN_HIT,,
+doc_9132.txt,doc_9132.txt,renewal,NONE_STATED,NO_PATTERN_HIT,,
+doc_9132.txt,doc_9132.txt,automatic renewal,NONE_STATED,NO_PATTERN_HIT,,
+doc_9132.txt,doc_9132.txt,non-renewal,NONE_STATED,NO_PATTERN_HIT,,
+doc_9132.txt,doc_9132.txt,notice,,REVIEW_HITS,306 307 319 327 328 378 400 450,main
+doc_9132.txt,doc_9132.txt,termination,,REVIEW_HITS,108 252 296 297 306 318 320 329 337 338 363 367 395 419 450 473,main
+doc_9132.txt,doc_9132.txt,convenience,,REVIEW_HITS,226 363 457,main
+doc_9132.txt,doc_9132.txt,breach,,REVIEW_HITS,287 318 331,main
+doc_9132.txt,doc_9132.txt,cure,,REVIEW_HITS,324 325 327 328,main
+doc_9132.txt,doc_9132.txt,immediate termination,,NO_PATTERN_HIT,,
+doc_9132.txt,doc_9132.txt,after termination,,NO_PATTERN_HIT,,
+doc_9132.txt,doc_9132.txt,survival,,REVIEW_HITS,252 295 367 419,main
+doc_9132.txt,doc_9132.txt,assignment,,REVIEW_HITS,237 474 475 478,main
+doc_9132.txt,doc_9132.txt,change of control,,NO_PATTERN_HIT,,
+doc_9132.txt,doc_9132.txt,exclusivity,,REVIEW_HITS,18 28 131 133 219 263,main
+doc_9132.txt,doc_9132.txt,exception,,REVIEW_HITS,25 27 103 104 111 132 139 146 170 208 263 276 351 406 424 473,main
+doc_9159.txt,doc_9159.txt,term,EXPLICIT_EXPIRY,REVIEW_HITS,11 13 21 33,main
+doc_9159.txt,doc_9159.txt,effective date,,NO_PATTERN_HIT,,
+doc_9159.txt,doc_9159.txt,expiry,EXPLICIT_EXPIRY,NO_PATTERN_HIT,,
+doc_9159.txt,doc_9159.txt,renewal,NONE_STATED,NO_PATTERN_HIT,,
+doc_9159.txt,doc_9159.txt,automatic renewal,NONE_STATED,NO_PATTERN_HIT,,
+doc_9159.txt,doc_9159.txt,non-renewal,NONE_STATED,NO_PATTERN_HIT,,
+doc_9159.txt,doc_9159.txt,notice,,REVIEW_HITS,19 35 55 59 77 79,main
+doc_9159.txt,doc_9159.txt,termination,,REVIEW_HITS,21 29 31 55 59 79,main
+doc_9159.txt,doc_9159.txt,convenience,,REVIEW_HITS,87,main
+doc_9159.txt,doc_9159.txt,breach,,NO_PATTERN_HIT,,
+doc_9159.txt,doc_9159.txt,cure,,NO_PATTERN_HIT,,
+doc_9159.txt,doc_9159.txt,immediate termination,,NO_PATTERN_HIT,,
+doc_9159.txt,doc_9159.txt,after termination,,REVIEW_HITS,59,main
+doc_9159.txt,doc_9159.txt,survival,,NO_PATTERN_HIT,,
+doc_9159.txt,doc_9159.txt,assignment,,REVIEW_HITS,13 67,main
+doc_9159.txt,doc_9159.txt,change of control,,NO_PATTERN_HIT,,
+doc_9159.txt,doc_9159.txt,exclusivity,,NO_PATTERN_HIT,,
+doc_9159.txt,doc_9159.txt,exception,,REVIEW_HITS,11 13 19 21 23 31 33 69,main
+doc_9525.txt,doc_9525.txt,term,RELATIVE_CALCULABLE,REVIEW_HITS,19 35,main
+doc_9525.txt,doc_9525.txt,effective date,,REVIEW_HITS,1 11 27,main
+doc_9525.txt,doc_9525.txt,expiry,RELATIVE_CALCULABLE,REVIEW_HITS,35,main
+doc_9525.txt,doc_9525.txt,renewal,BY_AGREEMENT,REVIEW_HITS,11,main
+doc_9525.txt,doc_9525.txt,automatic renewal,BY_AGREEMENT,NO_PATTERN_HIT,,
+doc_9525.txt,doc_9525.txt,non-renewal,BY_AGREEMENT,NO_PATTERN_HIT,,
+doc_9525.txt,doc_9525.txt,notice,,REVIEW_HITS,11 27,main
+doc_9525.txt,doc_9525.txt,termination,,REVIEW_HITS,11 19 27 35,main
+doc_9525.txt,doc_9525.txt,convenience,,NO_PATTERN_HIT,,
+doc_9525.txt,doc_9525.txt,breach,,REVIEW_HITS,27 35,main
+doc_9525.txt,doc_9525.txt,cure,,REVIEW_HITS,27,main
+doc_9525.txt,doc_9525.txt,immediate termination,,REVIEW_HITS,27,main
+doc_9525.txt,doc_9525.txt,after termination,,REVIEW_HITS,19 35,main
+doc_9525.txt,doc_9525.txt,survival,,REVIEW_HITS,35,main
+doc_9525.txt,doc_9525.txt,assignment,,REVIEW_HITS,11 19 35,main
+doc_9525.txt,doc_9525.txt,change of control,,NO_PATTERN_HIT,,
+doc_9525.txt,doc_9525.txt,exclusivity,,REVIEW_HITS,19,main
+doc_9525.txt,doc_9525.txt,exception,,REVIEW_HITS,19 27 35 43,main
+doc_9563.txt,doc_9563.txt,term,RELATIVE_CALCULABLE,REVIEW_HITS,23,main
+doc_9563.txt,doc_9563.txt,effective date,,NO_PATTERN_HIT,,
+doc_9563.txt,doc_9563.txt,expiry,RELATIVE_CALCULABLE,NO_PATTERN_HIT,,
+doc_9563.txt,doc_9563.txt,renewal,AUTOMATIC,REVIEW_HITS,37,main
+doc_9563.txt,doc_9563.txt,automatic renewal,AUTOMATIC,NO_PATTERN_HIT,,
+doc_9563.txt,doc_9563.txt,non-renewal,AUTOMATIC,NO_PATTERN_HIT,,
+doc_9563.txt,doc_9563.txt,notice,,REVIEW_HITS,27 37 39 45 65,main
+doc_9563.txt,doc_9563.txt,termination,,REVIEW_HITS,37 39 45 47 55 71,main
+doc_9563.txt,doc_9563.txt,convenience,,NO_PATTERN_HIT,,
+doc_9563.txt,doc_9563.txt,breach,,REVIEW_HITS,39 47 59 61 73 77,main
+doc_9563.txt,doc_9563.txt,cure,,REVIEW_HITS,39,main
+doc_9563.txt,doc_9563.txt,immediate termination,,REVIEW_HITS,47,main
+doc_9563.txt,doc_9563.txt,after termination,,NO_PATTERN_HIT,,
+doc_9563.txt,doc_9563.txt,survival,,NO_PATTERN_HIT,,
+doc_9563.txt,doc_9563.txt,assignment,,REVIEW_HITS,87,main
+doc_9563.txt,doc_9563.txt,change of control,,NO_PATTERN_HIT,,
+doc_9563.txt,doc_9563.txt,exclusivity,,REVIEW_HITS,7 9 15 17 23 49 53 55,main
+doc_9563.txt,doc_9563.txt,exception,,REVIEW_HITS,23 27 63 83,main

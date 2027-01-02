@@ -1,0 +1,62 @@
+file_path,file_family,extension,size_bytes,nested_archive,readable,crc_status,sha256,encoding,format_status,header_line,delimiter,columns,valid_rows,invalid_rows,issues,status
+partner_desk_handover/HANDOVER_NOTE.txt,root,.txt,1087,False,True,PASS,4607e8d10f98c209368a29d088081fe31642235c38663efe8619d0acab5dee34,utf-8,PASS,,,,,,,PASS
+partner_desk_handover/SOURCE_AND_LICENCE.md,root,.md,1239,False,True,PASS,c110ec799d67874138c497d0286f4c27df746ec173ea3d534c7c84a5b3e412a0,utf-8,PASS,,,,,,,PASS
+partner_desk_handover/contracts/Thumbs.db,contracts,.db,4096,False,True,PASS,c27cd87a3243fb86cf1a357e146cc03e83627ea753c578e6bae42a5e751569d2,N/A,N/A,,,,,,system or temporary filename,WARNING
+partner_desk_handover/contracts/doc_1035.txt,contracts,.txt,8405,False,True,PASS,fbbcd67d80e07d0b8c7cc9396a4e0787fb160558f41368126ed970eb986f4d12,utf-8-sig,PASS,,,,,,,PASS
+partner_desk_handover/contracts/doc_1633.txt,contracts,.txt,17245,False,True,PASS,0d2edecafe20a5de97f47ed19b08e2df988b3471e3da810944017ec8675adba5,utf-8,PASS,,,,,,,PASS
+partner_desk_handover/contracts/doc_1697.txt,contracts,.txt,19257,False,True,PASS,2d4e106b0139dbc3fa27478071905b7edae86ff3d0277c29ebb770a904216e10,utf-8,PASS,,,,,,,PASS
+partner_desk_handover/contracts/doc_1707.txt,contracts,.txt,30912,False,True,PASS,0584ca28217e704b116f00e8e658f790e02a04fad7e1086e891f7c3cfec20263,utf-8,PASS,,,,,,,PASS
+partner_desk_handover/contracts/doc_2200.txt,contracts,.txt,50650,False,True,PASS,8bf530f86ccde5950eba10eb9aada3f7b2bc5b767b6241d4c47f5dfd55fb9af6,utf-8,PASS,,,,,,,PASS
+partner_desk_handover/contracts/doc_3142.txt,contracts,.txt,20693,False,True,PASS,6d43065ff242642866da6be6b83f9849ad898e6eea9c1e71b0c2853dd3822c5a,utf-8,PASS,,,,,,,PASS
+partner_desk_handover/contracts/doc_3147.txt,contracts,.txt,50500,False,True,PASS,87be8489ffe9f2c63446526091bcc6f581fdd7719e9abbba9c8026411e1a7123,utf-8,PASS,,,,,,,PASS
+partner_desk_handover/contracts/doc_3322.txt,contracts,.txt,19171,False,True,PASS,456fe4ca8045fbfeb366ae8f8e9915f6d4fd331ac3d69f1967392dc0e640f353,windows-1252,PASS,,,,,,,PASS
+partner_desk_handover/contracts/doc_3617.txt,contracts,.txt,12629,False,True,PASS,01a6a01aef555c3b1cf58d562a6a6970c91beb1cca066424ef8c1a962a047735,utf-8,PASS,,,,,,,PASS
+partner_desk_handover/contracts/doc_3984.txt,contracts,.txt,0,False,True,PASS,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,N/A,FAIL,,,,,,empty file,FAIL
+partner_desk_handover/contracts/doc_4186.txt,contracts,.txt,41412,False,True,PASS,a3efeba2e1462cb0918342d0a484ad52f3548c54dd5d292ed0b34bbc55879bd1,utf-8,PASS,,,,,,,PASS
+partner_desk_handover/contracts/doc_4326.txt,contracts,.txt,23896,False,True,PASS,6be62876ca079b06a38c527c35f76bc3b5a59b08bb414555433197d692bc9aa2,utf-8,PASS,,,,,,,PASS
+partner_desk_handover/contracts/doc_4684.txt,contracts,.txt,19851,False,True,PASS,168e88036f475aca607e6652e1737b7ac92c79b17df3c5ae94ce5999d5e1284d,utf-8,PASS,,,,,,,PASS
+partner_desk_handover/contracts/doc_4857.txt,contracts,.txt,10650,False,True,PASS,ec2b3597a1a1c6c029d55e664649b3c2631b873c027176f14c83cfd3e99cbbce,utf-8,PASS,,,,,,,PASS
+partner_desk_handover/contracts/doc_4861.txt,contracts,.txt,39854,False,True,PASS,d3f280cbf23a4c855a3487f352ef8cad2747f7066db28f67692adab04a0383f9,utf-8,PASS,,,,,,,PASS
+partner_desk_handover/contracts/doc_4893.txt,contracts,.txt,11361,False,True,PASS,0d8be99620d364c5dc920fdbce6ccdbdec070aa58db2e9550ad6432b29f7e731,utf-8,PASS,,,,,,,PASS
+partner_desk_handover/contracts/doc_5116.txt,contracts,.txt,22348,False,True,PASS,451e4a9bf61e5bac71c66b8286b58894f0c7eca10291959a0c79ede533c4ef14,utf-8,PASS,,,,,,,PASS
+partner_desk_handover/contracts/doc_5156.txt,contracts,.txt,36504,False,True,PASS,3866178df615a3c25591fce954c1627afd52337a9ad858a25d7e8907ad4caa38,utf-8,PASS,,,,,,,PASS
+partner_desk_handover/contracts/doc_5288.txt,contracts,.txt,43287,False,True,PASS,6fe5180056931bae74726eea68f995d1232a1a6e69e546d5d7e2896bce7362f6,utf-8,PASS,,,,,,,PASS
+partner_desk_handover/contracts/doc_5589.txt,contracts,.txt,10801,False,True,PASS,429171f2a7d1169131390ecfe3db7e1ab8e4b208374858e898f470a64b69a990,utf-8,PASS,,,,,,,PASS
+partner_desk_handover/contracts/doc_6592.txt,contracts,.txt,919,False,True,PASS,e9988bb6c2751f25978de3736025d2a519a8826ac9a014523e3071962f4b76ca,utf-8,PASS,,,,,,under 1000 bytes,WARNING
+partner_desk_handover/contracts/doc_6744.txt,contracts,.txt,17300,False,True,PASS,d83398bc5b3ef6d63a65d50e62cea845861e8aa5c8fac8b1e8b969f9f6699e7b,utf-8,PASS,,,,,,,PASS
+partner_desk_handover/contracts/doc_6836.txt,contracts,.txt,22396,False,True,PASS,8107dbee4c50a6f200875fac0c8870cf33afbc7dbf018ebcda2167a43288db07,utf-8,PASS,,,,,,,PASS
+partner_desk_handover/contracts/doc_6887.txt,contracts,.txt,20766,False,True,PASS,d315fdc47775014fd4c0522e9ccf5651d4e3cc396c160e2e9208911d13c9f469,utf-8,PASS,,,,,,,PASS
+partner_desk_handover/contracts/doc_7080.txt,contracts,.txt,17245,False,True,PASS,0d2edecafe20a5de97f47ed19b08e2df988b3471e3da810944017ec8675adba5,utf-8,PASS,,,,,,,PASS
+partner_desk_handover/contracts/doc_7140.txt,contracts,.txt,22339,False,True,PASS,408a65a7aa967efafbdddff76721bce340b1ab2276d7769cd9e818eebac659a1,utf-8,PASS,,,,,,,PASS
+partner_desk_handover/contracts/doc_7384.txt,contracts,.txt,24149,False,True,PASS,38e47ad9a393cec30818b33d2ea8ce84f811bff3e6689c38911b2d4bb4646296,windows-1252,PASS,,,,,,,PASS
+partner_desk_handover/contracts/doc_7484.txt,contracts,.txt,37970,False,True,PASS,88b810fa9527044401daf4620d710ab0077db4a2e866e55a2d9a45d217521ddf,utf-8,PASS,,,,,,,PASS
+partner_desk_handover/contracts/doc_7774.txt,contracts,.txt,47382,False,True,PASS,6bb5df35e92e381fd3348f24a556b0a3347eaa49bd7d060891f06bc53394398e,utf-8,PASS,,,,,,,PASS
+partner_desk_handover/contracts/doc_7951.txt,contracts,.txt,29253,False,True,PASS,75182330e085b6456b70090a5f3d403b12180832e1271f6ad898ec587f93e88e,windows-1252,PASS,,,,,,,PASS
+partner_desk_handover/contracts/doc_8051.txt,contracts,.txt,9174,False,True,PASS,b18c00b398935e7fa82c85f6d21ca06e5db562d29032caa64b901bc74acd6256,utf-8,PASS,,,,,,,PASS
+partner_desk_handover/contracts/doc_8292.txt,contracts,.txt,16162,False,True,PASS,6c1b72787aab6759d495698926e7993535fb21abf8996ff6a5a5d07fe1ae3c79,utf-16,PASS,,,,,,,PASS
+partner_desk_handover/contracts/doc_8527.txt,contracts,.txt,25662,False,True,PASS,409a89d363a4813c7178c471004659b7158017ca69d4506b44d13a0b31f77b96,utf-8,PASS,,,,,,,PASS
+partner_desk_handover/contracts/doc_8596.txt,contracts,.txt,14251,False,True,PASS,7af5ad1b039b48427731b4a4646ea313c98d5660394bf1cdd40bbacaf8375f4e,utf-8-sig,PASS,,,,,,,PASS
+partner_desk_handover/contracts/doc_9042.txt,contracts,.txt,14933,False,True,PASS,cb8c46d6ecc221e5c580bcd0c83b8e54fee0a2c3a13852c32988c41f1c3bcda1,utf-8,PASS,,,,,,,PASS
+partner_desk_handover/contracts/doc_9132.txt,contracts,.txt,28618,False,True,PASS,31edc89db63731d34527bf61c1457a1b33570934bab3ef133ace48ee442f3ebf,utf-8,PASS,,,,,,,PASS
+partner_desk_handover/contracts/doc_9159.txt,contracts,.txt,15706,False,True,PASS,c9c939c124076c8aeec0cbdf6f0cd6f3328a1c3ce5f1afe90d11449172122a4c,utf-8,PASS,,,,,,,PASS
+partner_desk_handover/contracts/doc_9525.txt,contracts,.txt,15877,False,True,PASS,53c391863c306a2343f40af3d387d0e1559bf5bf534a0bab4401cc8608c65815,utf-8,PASS,,,,,,,PASS
+partner_desk_handover/contracts/doc_9563.txt,contracts,.txt,15113,False,True,PASS,b4322d0d017a7c697dee87ca9b3d5aa963c4b5ca6f8b136c583fcc87e5f0e5c4,utf-8,PASS,,,,,,,PASS
+partner_desk_handover/contracts/scan_batch_2019.zip,contracts,.zip,132306,False,True,PASS,81d25dba29c0743118b786ec6211f75cfe2abde488f1d7e6e0f3aa27f4ad2597,N/A,PASS,,,,,,,PASS
+partner_desk_handover/contracts/scan_batch_2019.zip!/batch_2019/doc_3244.txt,contracts,.txt,26347,True,True,PASS,c757bb1d6007551134d3831a8e3ee3ef1491c59513844f80a61989cac2b0897c,utf-8,PASS,,,,,,,PASS
+partner_desk_handover/contracts/scan_batch_2019.zip!/batch_2019/doc_3939.txt,contracts,.txt,32502,True,True,PASS,2e36520ee703d5a5479fb7ce186228db4b29b01e4cdce386830c7705ba412cc4,utf-8,PASS,,,,,,,PASS
+partner_desk_handover/contracts/scan_batch_2019.zip!/batch_2019/doc_4468.txt,contracts,.txt,15176,True,True,PASS,8532356d811b76bd7ae536cf22910742ba61815dc39741fd9b295d7bc80c99f1,utf-8,PASS,,,,,,,PASS
+partner_desk_handover/contracts/scan_batch_2019.zip!/batch_2019/doc_5150.txt,contracts,.txt,34461,True,True,PASS,defee8695f6aab9389fab7e5787a43b583db560688d8dcc698859c12903c4c6c,utf-8,PASS,,,,,,,PASS
+partner_desk_handover/contracts/scan_batch_2019.zip!/batch_2019/doc_7003.txt,contracts,.txt,20000,True,True,PASS,986a8d1167d9d73ce482eea02fbdb0527857d100a74da4ad627d860c723dfd38,utf-8,PASS,,,,,,,PASS
+partner_desk_handover/contracts/scan_batch_2019.zip!/batch_2019/Thumbs.db,contracts,.db,3072,True,True,PASS,3cb5e06e3aa948baeb8754046bb4432e93890bc71c4f9d81b7d241b4e36f4f3f,N/A,N/A,,,,,,system or temporary filename,WARNING
+partner_desk_handover/contracts/~$doc_5288.txt,contracts,.txt,162,False,True,PASS,422e7af7f4320903c7bf182809ad0ad746d6dd65bd37859ef4a80ad8960d70db,N/A,N/A,,,,,,under 1000 bytes | system or temporary filename,WARNING
+partner_desk_handover/finance/ledger_extract_FY2025-26.csv,finance,.csv,42072,False,True,PASS,760e6b0e4e1836f3ddf0ed4dd57a41807a347b29176857d3ffc80116629b1f04,utf-8,PASS,1,",",12,309,0,,PASS
+partner_desk_handover/mail/01_renewal_window_midwest.txt,mail,.txt,484,False,True,PASS,7f6db5db4e037b2caec46b90f4eddedf1cd7c68bafb0b9289172620d5cb084c0,utf-8,PASS,,,,,,under 1000 bytes,WARNING
+partner_desk_handover/mail/02_second_distributor_texas.txt,mail,.txt,540,False,True,PASS,186e74b801e69f416fbfda337e4fe588ccc616265a3d96c78d862024abb76f34,utf-8,PASS,,,,,,under 1000 bytes,WARNING
+partner_desk_handover/mail/03_fwd_payment_query.txt,mail,.txt,661,False,True,PASS,868ad0e37402fd14ce644c12dc97f62fae151534a8104265c789382bf9e71fb9,utf-8,PASS,,,,,,under 1000 bytes,WARNING
+partner_desk_handover/mail/04_hinglish_quick_check.txt,mail,.txt,432,False,True,PASS,1e849c8119d0088800abb132ad4c30492460b4726352ec65190db3c98c38e379,utf-8,PASS,,,,,,under 1000 bytes,WARNING
+partner_desk_handover/mail/05_how_many_texas.txt,mail,.txt,442,False,True,PASS,77a2a1ba60e38ae0838b7888e8fcddb7720ded9ef7e67eae40c601cd115467c9,utf-8,PASS,,,,,,under 1000 bytes,WARNING
+partner_desk_handover/mail/06_partner_being_acquired.txt,mail,.txt,619,False,True,PASS,27ad827414a9ace503c6914315e593f874d1889de1bfb31b096338e9f5a0b263,utf-8,PASS,,,,,,under 1000 bytes,WARNING
+partner_desk_handover/mail/07_cold_chain_liability.txt,mail,.txt,412,False,True,PASS,b80c2b22415ab8db4aa40fa469d03fd8058f4c782122de036794eecccedf3278,utf-8,PASS,,,,,,under 1000 bytes,WARNING
+partner_desk_handover/mail/08_counsel_on_answers.txt,mail,.txt,648,False,True,PASS,b6cf5702e399f6213708b6d1ab28e5d3de0acee5a27c66c68d05798144f0eecb,utf-8,PASS,,,,,,under 1000 bytes,WARNING
+partner_desk_handover/register/agreement_register_export.csv,register,.csv,8326,False,True,PASS,19d4ecfb72a0e53b1673dffa69d87dd7ff5bc72d495e55b2aef2b1e37d0db0f4,windows-1252,PASS,4,;,12,42,0,3 lines before header | non-comma delimiter | line 47: report footer skipped,WARNING
+partner_desk_handover/reports/pilot_summary_previous_vendor.md,reports,.md,1139,False,True,PASS,75860c0c8ed2939f35b5292f30b666f5dc23eb5b897bd32b4e6038b8017fcbab,utf-8,PASS,,,,,,,PASS
