@@ -88,11 +88,7 @@ def test_verified_quote_returns_answer(monkeypatch):
         "thirty days written notice to the other party."
     )
 
-    passage = SimpleNamespace(
-        file="doc_0001.txt",
-        chunk_id="chunk-1",
-    )
-
+    passage = flow.run.MaskedPassage(1, "chunk-1", "doc_0001.txt", "main", 1, 1, quote)
     context = SimpleNamespace(
         status="ready_for_local_checks",
         reason="masking_passed",
@@ -118,6 +114,7 @@ def test_verified_quote_returns_answer(monkeypatch):
         lambda: SimpleNamespace(
             chunks={
                 "chunk-1": {
+                    **vars(passage), "scope": "LOCAL_ONLY", "external_model_allowed": False,
                     "source_sha256": "test-digest",
                 }
             }
@@ -237,15 +234,11 @@ def test_unverified_quote_raises_operational_error(monkeypatch):
         "thirty days notice."
     )
 
+    passage = flow.run.MaskedPassage(1, "chunk-1", "doc_0001.txt", "main", 1, 1, quote)
     context = SimpleNamespace(
         status="ready_for_local_checks",
         reason="masking_passed",
-        passages=[
-            SimpleNamespace(
-                file="doc_0001.txt",
-                chunk_id="chunk-1",
-            )
-        ],
+        passages=[passage],
     )
 
     monkeypatch.setattr(
@@ -267,6 +260,7 @@ def test_unverified_quote_raises_operational_error(monkeypatch):
         lambda: SimpleNamespace(
             chunks={
                 "chunk-1": {
+                    **vars(passage), "scope": "LOCAL_ONLY", "external_model_allowed": False,
                     "source_sha256": "test-digest",
                 }
             }
@@ -373,3 +367,17 @@ def test_evidence_check_exception_raises_operational_error(monkeypatch):
         )
 
     assert error.value.reason == "evidence_check_failed"
+
+
+def test_quote_must_be_in_the_eligible_passage_and_instrument(monkeypatch):
+    text = "Either party may terminate on thirty days of written notice."
+    other = "The agreement shall renew unless a party objects in writing."
+    p = flow.run.MaskedPassage(1, "a", "doc_0001.txt", "main", 1, 1, text)
+    source = dict(chunk_id="a", file=p.file, instrument="main", start_line=1, end_line=1,
+                  scope="LOCAL_ONLY", external_model_allowed=False, source_sha256="fixture", text=text)
+    monkeypatch.setattr(flow, "source_lines", lambda *_: [text, other])
+    cite = dict(file=p.file, quote=text)
+    assert flow._verified(p, {"a": source}, cite)
+    assert not flow._verified(p, {"a": source}, dict(cite, quote=other))
+    with pytest.raises(flow.FlowOperationalError):
+        flow._verified(p, {"a": dict(source, instrument="amendment")}, cite)
