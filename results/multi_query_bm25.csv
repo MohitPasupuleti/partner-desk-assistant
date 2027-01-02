@@ -1,0 +1,9 @@
+golden_commit,method,k,hits,answerable,hit_pct,gained_vs_bm25,lost_vs_bm25
+8d5da9c,bm25,1,6,27,22.22,0,0
+8d5da9c,bm25,3,13,27,48.15,0,0
+8d5da9c,expanded,1,7,27,25.93,1,0
+8d5da9c,expanded,3,13,27,48.15,0,0
+8d5da9c,filtered,1,6,27,22.22,1,1
+8d5da9c,filtered,3,13,27,48.15,0,0
+8d5da9c,multi_rrf,1,7,27,25.93,1,0
+8d5da9c,multi_rrf,3,13,27,48.15,0,0
