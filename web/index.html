@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClauseCheck</title>
+<script src="./vendor/react.production.min.js"></script>
+<script src="./vendor/react-dom.production.min.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300;400;500&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+a{color:#0A2F3C}a:hover{color:#14586C}
+.pd *{box-sizing:border-box}
+.pd button,.pd textarea{font:inherit;color:inherit}
+.pd button{cursor:pointer;transition:transform .4s cubic-bezier(.2,.9,.2,1),background-color .3s,opacity .3s}
+.pd button:hover{background-color:#fff}.pd button:active{transform:scale(.96)}.pd button:disabled{cursor:default}
+.pd .ink:hover{background-color:#14586C}.pd .bare:hover{background-color:rgba(255,255,255,.5)}
+.pd :focus-visible{outline:2px solid #0A2F3C;outline-offset:3px}
+.pd textarea:focus-visible{outline:none}.pd .box:focus-within{background-color:rgba(255,255,255,.74)!important}
+.pd textarea::placeholder{color:#35606E;opacity:1}
+.pd .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (max-width:640px){.pd .wide{display:none!important}}
+@keyframes pd-word{from{opacity:0;transform:translateY(.45em);filter:blur(7px)}}
+@keyframes pd-rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes pd-tile{from{opacity:0;transform:perspective(200px) rotateX(-95deg) translateY(-8px)}}
+@keyframes pd-ink{from{opacity:0}}
+@keyframes pd-mark{from{background-size:0% 100%}}
+@keyframes pd-light{from{transform:translate3d(-8%,-6%,0) scale(1)}to{transform:translate3d(34%,22%,0) scale(1.25)}}
+@keyframes pd-unfold{0%{opacity:0}14%{opacity:1}0%,14%{clip-path:polygon(calc(50% - 100px) calc(50% - 20px),calc(50% - 44px) calc(50% - 2px),50% calc(50% - 76px),calc(50% + 44px) calc(50% - 2px),calc(50% + 100px) calc(50% - 20px),calc(50% + 60px) calc(50% + 52px),calc(50% - 60px) calc(50% + 52px))}100%{clip-path:polygon(-60px -60px,20% -60px,50% -60px,80% -60px,calc(100% + 60px) -60px,calc(100% + 60px) calc(100% + 60px),-60px calc(100% + 60px))}}
+@media (prefers-reduced-motion:reduce){.pd *{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div class="pd" ref="{{ setRoot }}" onPointerDown="{{ touchWater }}" onPointerMove="{{ moveWater }}" style="position: relative; width: 100%; height: 100vh; min-height: 520px; overflow: hidden; background: linear-gradient(152deg, #E6F8E9 0%, #ABE3D3 24%, #69C2C6 56%, #3F97B2 82%, #2F7FA0 100%); color: #0A2F3C; font-family: 'Albert Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.5; -webkit-font-smoothing: antialiased">
+
+<div aria-hidden="true" style="position: absolute; left: -10%; top: -20%; width: 70%; height: 90%; background: radial-gradient(closest-side, rgba(255,255,255,0.62), rgba(255,255,255,0)); animation: pd-light 26s ease-in-out infinite alternate; pointer-events: none"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: radial-gradient(560px 300px at 50% calc(50% - 90px), rgba(232,249,243,0.82), rgba(232,249,243,0)); opacity: {{ homeOpacity }}; transition: opacity 0.9s ease"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(232,249,243,0) calc(50% - 700px), rgba(232,249,243,0.24) calc(50% - 540px), rgba(232,249,243,0.74) calc(50% - 420px), rgba(232,249,243,0.9) calc(50% - 330px), rgba(232,249,243,0.9) calc(50% + 330px), rgba(232,249,243,0.74) calc(50% + 420px), rgba(232,249,243,0.24) calc(50% + 540px), rgba(232,249,243,0) calc(50% + 700px)); opacity: {{ chatOpacity }}; transition: opacity 0.9s ease"></div>
+
+<canvas ref="{{ setCanvas }}" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block"></canvas>
+
+<header style="position: absolute; z-index: 3; left: 0; right: 0; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px clamp(16px, 2vw, 24px)">
+<div style="display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 500; white-space: nowrap">
+<svg aria-hidden="true" width="30" height="22" viewBox="0 0 30 22"><path d="M15 1 L21.5 12 L15 14 Z" fill="#0A2F3C"></path><path d="M15 1 L8.5 12 L15 14 Z" fill="#3A8BA6"></path><path d="M1 9 L15 14 L29 9 L23 21 L7 21 Z" fill="#14586C"></path></svg>
+<span>ClauseCheck</span>
+</div>
+<div style="display: flex; align-items: center; gap: 8px">
+<button type="button" class="bare" onClick="{{ newChat }}" disabled="{{ busy }}" aria-label="New question" style="height: 44px; padding: 0 16px; border: 0; border-radius: 14px; background-color: transparent; font-size: 15px; font-weight: 500; opacity: {{ chatOpacity }}; visibility: {{ chatVis }}; white-space: nowrap">New<span class="wide"> question</span></button>
+<button type="button" ref="{{ setLogBtn }}" onClick="{{ openLog }}" aria-expanded="{{ logOpen }}" style="height: 44px; padding: 0 16px; display: flex; align-items: center; gap: 10px; border: 1px solid rgba(255,255,255,0.85); border-radius: 14px; background-color: rgba(255,255,255,0.62); font-size: 15px; font-weight: 500">
+<span>Log</span>
+<span style="font-family: 'Spline Sans Mono', monospace; font-size: 13px; color: #2A5361">{{ logCount }}</span>
+</button>
+</div>
+</header>
+
+<main>
+<div style="position: absolute; left: 0; right: 0; bottom: calc(50% + 22px); padding: 0 24px; text-align: center; pointer-events: none; opacity: {{ homeOpacity }}; transform: {{ heroShift }}; visibility: {{ homeVis }}; transition: opacity {{ heroFade }} ease, transform 0.9s cubic-bezier(0.2,0.8,0.2,1), visibility 0.5s">
+<h1 style="margin: 0; font-size: clamp(38px, 5.4vw, 76px); line-height: 1.04; font-weight: 300; letter-spacing: -0.035em; text-wrap: balance">What does the contract say?</h1>
+<p style="margin: 16px auto 0; max-width: 620px; font-size: 18px; color: #1E4A58; text-wrap: balance">You get the exact sentence and its file, or a straight “it doesn’t say”.</p>
+</div>
+
+<section ref="{{ setThread }}" aria-label="Conversation" aria-live="polite" style="position: absolute; left: 0; right: 0; top: 72px; bottom: 166px; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; opacity: {{ chatOpacity }}; visibility: {{ chatVis }}; transition: opacity 0.5s ease; -webkit-mask-image: linear-gradient(transparent, #000 36px, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(transparent, #000 36px, #000 calc(100% - 36px), transparent)">
+<div style="max-width: 712px; margin: 0 auto; padding: 44px 24px 36px; display: flex; flex-direction: column; gap: 64px">
+<sc-for list="{{ turns }}" as="t" hint-placeholder-count="0">
+<article data-turn="{{ t.id }}" style="min-height: {{ t.minH }}">
+<h2 data-question="{{ t.id }}" style="margin: 0; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.2; font-weight: 300; letter-spacing: -0.02em; overflow-wrap: anywhere; text-wrap: pretty">{{ t.question }}</h2>
+<p style="margin: 10px 0 0; font-family: 'Spline Sans Mono', monospace; font-size: 13px; color: #2A5361; animation: {{ t.whenAnim }}">{{ t.when }}</p>
+
+<sc-if value="{{ t.working }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 32px; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{ t.steps }}" as="s" hint-placeholder-count="2">
+<p style="margin: 0; height: 20px; font-family: 'Spline Sans Mono', monospace; font-size: 13px; line-height: 20px; white-space: nowrap">
+<span class="sr">{{ s.label }}</span>
+<sc-for list="{{ s.chars }}" as="c" hint-placeholder-count="12"><span aria-hidden="true" style="display: inline-block; width: 10px; height: 18px; line-height: 18px; margin-right: 1px; text-align: center; background-color: {{ s.tile }}; color: {{ s.ink }}; transition: background-color 0.7s ease, color 0.7s ease; animation: {{ c.anim }}">{{ c.ch }}</span></sc-for>
+</p>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ t.replied }}" hint-placeholder-val="{{ false }}">
+<div>
+<p style="margin: 30px 0 0; font-size: 20px; line-height: 1.5; text-wrap: pretty"><sc-for list="{{ t.words }}" as="w" hint-placeholder-count="12"><span style="display: inline-block; white-space: pre; animation: {{ w.anim }}">{{ w.w }}</span></sc-for></p>
+
+<sc-if value="{{ t.quote }}" hint-placeholder-val="{{ false }}">
+<figure data-card="{{ t.id }}" style="margin: 26px 0 0; padding: 28px 28px 14px; background-color: #FFFEF8; border-radius: 6px; box-shadow: 0 20px 44px -18px rgba(9,66,88,0.34); opacity: {{ t.cardOpacity }}; animation: {{ t.cardAnim }}">
+<blockquote data-quote="{{ t.id }}" style="animation: {{ t.inkAnim }}; margin: 0; font-size: 22px; line-height: 1.55; letter-spacing: -0.01em"><span style="background-image: linear-gradient(#FBE29A, #FBE29A); background-repeat: no-repeat; background-size: 100% 100%; animation: {{ t.markAnim }}">“{{ t.quote }}”</span></blockquote>
+<figcaption style="animation: {{ t.inkAnim }}; margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px">
+<span style="font-family: 'Spline Sans Mono', monospace; font-size: 13px; color: #2A5361">{{ t.file }}, {{ t.agreement }}</span>
+<button type="button" class="bare" onClick="{{ t.copy }}" style="height: 44px; margin-right: -14px; padding: 0 14px; border: 0; border-radius: 12px; background-color: transparent; font-size: 15px; font-weight: 500">{{ t.copyLabel }}</button>
+</figcaption>
+</figure>
+</sc-if>
+
+<sc-if value="{{ t.reason }}" hint-placeholder-val="{{ false }}">
+<p style="margin: 14px 0 0; max-width: 560px; color: #1E4A58; animation: {{ t.lateAnim }}">{{ t.reason }}</p>
+</sc-if>
+
+<div style="animation: {{ t.lateAnim }}">
+<button type="button" class="bare" onClick="{{ t.toggle }}" aria-expanded="{{ t.open }}" style="height: 44px; margin: 14px 0 0 -14px; padding: 0 14px; display: flex; align-items: center; gap: 8px; border: 0; border-radius: 12px; background-color: transparent; font-size: 15px; font-weight: 500">
+<span>How this was checked</span>
+<svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="transform: {{ t.chev }}; transition: transform 0.5s cubic-bezier(0.2,0.8,0.2,1)"><path d="M2.5 4.5 L6 8 L9.5 4.5"></path></svg>
+</button>
+<div style="display: grid; grid-template-rows: {{ t.rows }}; opacity: {{ t.traceOpacity }}; visibility: {{ t.traceVis }}; transition: grid-template-rows 0.6s cubic-bezier(0.2,0.8,0.2,1), opacity 0.4s ease, visibility 0.6s">
+<ol style="min-height: 0; overflow: hidden; margin: 0; padding: 0; list-style: none">
+<sc-for list="{{ t.trace }}" as="r" hint-placeholder-count="4">
+<li style="display: flex; flex-wrap: wrap; gap: 2px 20px; padding: 10px 0; border-top: 1px solid rgba(10,47,60,0.14); font-size: 15px">
+<span style="flex: 0 0 170px; font-weight: 500">{{ r.label }}</span>
+<span style="flex: 1 1 260px; color: #1E4A58">{{ r.detail }}</span>
+</li>
+</sc-for>
+</ol>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ t.failed }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 30px; animation: {{ t.failAnim }}">
+<p style="margin: 0; font-size: 20px">The desk didn’t answer. Your question is still here.</p>
+<button type="button" class="ink" onClick="{{ t.retry }}" style="height: 44px; margin-top: 16px; padding: 0 20px; border: 0; border-radius: 14px; background-color: #0A2F3C; color: #FFFEF8; font-size: 15px; font-weight: 500">Try again</button>
+</div>
+</sc-if>
+</article>
+</sc-for>
+</div>
+</section>
+
+<form ref="{{ setBox }}" class="box" onSubmit="{{ submit }}" style="position: absolute; z-index: 2; left: 16px; right: 16px; top: {{ boxTop }}; bottom: {{ boxBottom }}; max-width: 720px; margin: 0 auto; padding: 18px 14px 12px 22px; border: 1px solid rgba(255,255,255,0.9); border-radius: 24px; background-color: rgba(255,255,255,0.56); -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2); box-shadow: 0 24px 60px -20px rgba(9,66,88,0.36); transition: background-color 0.4s ease">
+<label class="sr" for="pd-ask">Ask about a contract</label>
+<textarea id="pd-ask" ref="{{ setInput }}" rows="1" value="{{ draft }}" onChange="{{ type }}" onKeyDown="{{ key }}" placeholder="Ask about any agreement" style="display: block; width: 100%; height: 30px; max-height: 150px; padding: 0; border: 0; background: transparent; resize: none; font-size: 19px; line-height: 30px"></textarea>
+<div style="margin-top: 12px; display: flex; align-items: center; justify-content: flex-end; gap: 16px">
+<span class="wide" style="margin-right: auto; font-family: 'Spline Sans Mono', monospace; font-size: 13px; color: #2A5361">Enter to send, Shift + Enter for a new line</span>
+<button type="submit" class="ink" aria-label="Send question" disabled="{{ cantSend }}" style="width: 48px; height: 48px; display: grid; place-items: center; border: 0; border-radius: 16px; background-color: #0A2F3C; color: #FFFEF8; opacity: {{ sendOpacity }}">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="transform: {{ arrow }}; transition: transform 0.6s cubic-bezier(0.2,0.9,0.2,1)"><path d="M4 10 H16 M11 5 L16 10 L11 15"></path></svg>
+</button>
+</div>
+</form>
+
+<div style="position: absolute; left: 0; right: 0; top: calc(50% + 172px); padding: 0 16px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; opacity: {{ hintOpacity }}; visibility: {{ hintVis }}; transform: {{ hintShift }}; transition: opacity 0.4s ease, transform 0.7s cubic-bezier(0.2,0.8,0.2,1), visibility 0.4s">
+<sc-for list="{{ examples }}" as="e" hint-placeholder-count="3">
+<button type="button" onClick="{{ e.ask }}" style="min-height: 44px; padding: 10px 18px; border: 1px solid rgba(255,255,255,0.7); border-radius: 14px; background-color: rgba(240,251,247,0.88); font-size: 15px; line-height: 1.35; text-align: left">{{ e.q }}</button>
+</sc-for>
+</div>
+</main>
+
+<button type="button" tabindex="-1" aria-hidden="true" onClick="{{ closeLog }}" style="position: absolute; z-index: 4; inset: 0; width: 100%; border: 0; background-color: rgba(38,122,150,0.34); opacity: {{ scrimOpacity }}; visibility: {{ logVis }}; transform: none; transition: opacity 0.6s ease, visibility 0.6s"></button>
+<aside aria-label="Log" onKeyDown="{{ logKey }}" style="position: absolute; z-index: 5; top: 12px; right: 12px; bottom: 12px; width: min(420px, calc(100% - 24px)); display: flex; flex-direction: column; border-radius: 24px; background-color: #F3FBF7; box-shadow: 0 30px 80px -20px rgba(6,46,62,0.5); transform: {{ logShift }}; visibility: {{ logVis }}; transition: transform 0.75s cubic-bezier(0.2,0.85,0.2,1), visibility 0.75s">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 18px 14px 6px 26px">
+<h2 style="margin: 0; font-size: 28px; font-weight: 300; letter-spacing: -0.02em">Log</h2>
+<button type="button" ref="{{ setClose }}" onClick="{{ closeLog }}" aria-label="Close log" style="width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 14px; background-color: transparent">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 3 L13 13 M13 3 L3 13"></path></svg>
+</button>
+</div>
+<div role="group" aria-label="Show" style="display: flex; gap: 4px; padding: 4px 14px 12px">
+<sc-for list="{{ filters }}" as="f" hint-placeholder-count="3">
+<button type="button" onClick="{{ f.pick }}" aria-pressed="{{ f.on }}" style="height: 44px; padding: 0 12px; border: 0; border-radius: 12px; background-color: {{ f.bg }}; font-size: 15px; font-weight: 500">{{ f.label }}</button>
+</sc-for>
+</div>
+<div style="flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 0 14px 20px">
+<sc-for list="{{ log }}" as="l" hint-placeholder-count="0">
+<button type="button" onClick="{{ l.show }}" style="width: 100%; display: flex; flex-direction: column; gap: 8px; padding: 16px 12px; border: 0; border-top: 1px solid rgba(10,47,60,0.12); border-radius: 0; background-color: transparent; text-align: left; opacity: {{ l.opacity }}; transform: {{ l.shift }}; transition: opacity 0.5s ease {{ l.delay }}, transform 0.7s cubic-bezier(0.2,0.85,0.2,1) {{ l.delay }}, background-color 0.3s">
+<span style="font-size: 17px; line-height: 1.35; overflow-wrap: anywhere">{{ l.question }}</span>
+<span style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-family: 'Spline Sans Mono', monospace; font-size: 13px; color: #2A5361">
+<span aria-hidden="true" style="width: 14px; height: 18px; line-height: 18px; text-align: center; background-color: {{ l.tile }}; color: {{ l.ink }}">{{ l.mark }}</span>
+<span>{{ l.status }}</span>
+<span>{{ l.when }}</span>
+</span>
+</button>
+</sc-for>
+<sc-if value="{{ logEmpty }}" hint-placeholder-val="{{ false }}">
+<p style="margin: 20px 12px; max-width: 280px; color: #1E4A58">{{ emptyText }}</p>
+</sc-if>
+</div>
+</aside>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"start":{"editor":"enum","options":["home","answered","not settled","log"],"default":"home","section":"Screen"},"current":{"editor":"range","min":0,"max":2,"step":0.1,"default":1,"section":"Pond"},"still":{"editor":null,"default":false},"$preview":{"width":1440,"height":900}}'>
+/* ---------- Samples for the design's preview screens. Real answers come from /ask. ---------- */
+const STEPS = ['Hiding private details', 'Finding the agreement', 'Reading the clauses', 'Checking the quote'];
+const Q1 = 'Can we leave the Purolator agreement without giving a reason?';
+const Q2 = 'Does the mPhase agreement stop us selling competing products?';
+const Q3 = 'What does agreement AGR-5905 say?';
+const ANSWERED = {
+  status: 'answered',
+  answer: 'Yes. Either side can end it without a reason, as long as they give two years’ written notice.',
+  quote: 'Either Party may terminate this Agreement, without cause, by giving two (2) years written notice.',
+  file: 'doc_2200.txt', agreement: 'Purolator agreement',
+  details: ['Names, emails and phone numbers removed before any model sees them.', 'doc_2200.txt, matched against the register.', 'Found the “without cause” termination clause.', 'The quote is in the file word for word, and it supports the answer.']
+};
+const NOT_SETTLED = {
+  status: 'not_settled',
+  answer: 'The mPhase agreement doesn’t settle this.',
+  reason: 'Nothing in it mentions competing products, so there is no sentence to quote. Treat the question as open, not as a yes.',
+  agreement: 'mPhase agreement',
+  details: ['Names, emails and phone numbers removed before any model sees them.', 'The mPhase agreement, matched against the register.', 'No clause about competing products.', 'Skipped. There is nothing to quote.']
+};
+const KEY = 'partner-desk-log';
+const EASE = 'cubic-bezier(.2,.8,.2,1)';
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- The pond: a fixed grid of letter tiles that fade between shapes ---------- */
+const CW = 12, CH = 16;
+const INK = [['#FFFEF8', '#7E9CA3'], ['#DDECEB', '#54777F'], ['#B7D2D6', '#37606B'], ['#E4582F', '#FFDCCB'], ['#FFF2E4', '#C47C5A'], ['#BC4220', '#FFC9B0'], ['#3C9762', '#CDF2D3'], ['#72C081', '#1E6844'], ['#297750', '#A3DFB4'], ['#F6AEC0', '#A94967'], ['#FFE3E9', '#C26683'], ['#F4BE3A', '#865800'], ['rgba(9,66,88,.2)', null], [null, 'rgba(255,255,255,.85)'], ['rgba(255,255,255,.5)', 'rgba(255,255,255,.95)'], ['#FBE29A', '#8A6410'], ['#F5D06A', '#7A5606'], ['#E3B23F', '#5E4000']];
+const CLAUSE = 'either party may terminate this agreement, without cause, by giving two (2) years written notice. § ';
+const CHARS = [...new Set(CLAUSE + '~')];
+const LETTERS = [...CLAUSE].map((c) => CHARS.indexOf(c));
+const WAVE = CHARS.indexOf('~');
+const letter = (x, y) => { const n = LETTERS.length, i = Math.floor(x / CW) + Math.floor(y / CH) * 23; return LETTERS[((i % n) + n) % n]; };
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+const poly = (pts) => pts.map(([x, y], i) => { const [u, v] = pts[(i + 1) % pts.length]; const dx = u - x, dy = v - y, l = Math.hypot(dx, dy); return [dy / l, -dx / l, (dy * x - dx * y) / l]; });
+const dist = (e, x, y) => { let m = -9; for (const [a, b, c] of e) m = Math.max(m, a * x + b * y - c); return m; };
+const BOAT = [[poly([[0, -0.78], [0.44, 0.02], [0, 0.1]]), 2], [poly([[0, -0.78], [0, 0.1], [-0.44, 0.02]]), 1], [poly([[-1, -0.2], [0, 0.06], [0, 0.52], [-0.6, 0.52]]), 0], [poly([[1, -0.2], [0.6, 0.52], [0, 0.52], [0, 0.06]]), 1]];
+
+class Pond {
+  constructor(cv) {
+    this.cv = cv; this.g = cv.getContext('2d'); this.t = 40; this.veil = 0; this.goal = 0; this.drops = []; this.nextDrop = 3; this.ptr = null; this.hero = null;
+    this.size();
+    const r = Math.random;
+    this.pads = [[0.05, 0.25, 84, 0], [0.945, 0.2, 74, 1], [0.035, 0.84, 104, 1], [0.9, 0.84, 96, 0], [0.83, 0.97, 58, 1], [0.2, 0.99, 52, 0]].map(([fx, fy, s, bloom]) => ({ fx, fy, s, bloom, ph: r() * 6, rot: r() * 6, ox: 0, oy: 0, vx: 0, vy: 0 }));
+    this.koi = [[0.16, 0.56, 0.2], [0.8, 0.52, 2.8], [0.68, 0.14, 0.4]].map(([fx, fy, th], i) => ({ x: fx * this.W, y: fy * this.H, th, len: 210 - i * 22, sp: 30 + i * 5, ph: i * 2.1, seed: i * 1.7, ox: 0, oy: 0, vx: 0, vy: 0 }));
+    this.boats = [[0.19, 0.3, 100], [0.79, 0.74, 112], [0.36, 0.88, 88]].map(([fx, fy, s], i) => ({ x: fx * this.W, fy, y: fy * this.H, s, v: 9 + i * 2.5, ph: i * 2, a: 1, ox: 0, oy: 0, vx: 0, vy: 0 }));
+  }
+  size() {
+    const cv = this.cv, W = this.W = cv.clientWidth || 1440, H = this.H = cv.clientHeight || 900;
+    const d = this.d = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = Math.round(W * d); cv.height = Math.round(H * d);
+    this.k = clamp(W / 1440, 0.6, 1.2);
+    const C = this.C = Math.ceil(W / CW), R = this.R = Math.ceil(H / CH), n = C * R;
+    for (const f of ['cur', 'tgt', 'sh', 'shT', 'foam', 'free', 'mH', 'mC']) this[f] = new Float32Array(n);
+    this.col = new Uint8Array(n); this.gl = new Uint8Array(n);
+    const lane = Math.min(400, W / 2);
+    this.each(0, 0, W, H, (x, y, i) => {
+      this.mH[i] = 0.95 * (1 - smooth(0.55, 1, Math.hypot((x - W / 2) / Math.min(W * 0.52, 560), (y - H / 2 + 96) / 170)));
+      this.mC[i] = W < 900 ? 0.93 : 1 - smooth(lane, lane + 110, Math.abs(x - W / 2));
+    });
+    this.sheet();
+  }
+  sheet() {
+    const d = this.d, a = this.at = document.createElement('canvas'), w = this.aw = CW * d, h = this.ah = CH * d;
+    a.width = w * CHARS.length; a.height = h * INK.length;
+    const g = a.getContext('2d'); g.scale(d, d); g.font = "500 10.5px 'Spline Sans Mono', monospace"; g.textAlign = 'center'; g.textBaseline = 'middle';
+    INK.forEach(([bg, fg], k) => CHARS.forEach((ch, c) => {
+      if (bg) { g.fillStyle = bg; g.fillRect(c * CW + 0.5, k * CH + 0.5, CW - 1, CH - 1); }
+      if (fg) { g.fillStyle = fg; g.fillText(ch, c * CW + CW / 2, k * CH + CH / 2 + 0.5); }
+    }));
+  }
+  each(x0, y0, x1, y1, fn) {
+    const c0 = Math.max(0, Math.floor(x0 / CW)), c1 = Math.min(this.C - 1, Math.floor(x1 / CW)), r0 = Math.max(0, Math.floor(y0 / CH)), r1 = Math.min(this.R - 1, Math.floor(y1 / CH));
+    for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) fn((c + 0.5) * CW, (r + 0.5) * CH, r * this.C + c, c, r);
+  }
+  put(i, a, k, g, free) {
+    if (a <= 0.03 || (a < 0.5 && a <= this.tgt[i])) return;
+    this.tgt[i] = Math.max(a, this.tgt[i]); this.col[i] = k; this.gl[i] = g; if (free) this.free[i] = 1;
+  }
+  shade(c, r, a, free) { c += 2; r += 2; if (c < this.C && r < this.R) { const i = r * this.C + c; if (a > this.shT[i]) this.shT[i] = a; if (free) this.free[i] = 1; } }
+  drop(x, y, s) { this.drops.push({ x, y, s, t: 0 }); if (this.drops.length > 6) this.drops.shift(); }
+  summon(el, done) {
+    const W = this.W;
+    const b = this.boats.reduce((m, o) => (Math.abs(o.x - W / 2) < Math.abs(m.x - W / 2) ? o : m));
+    if (b.x < -b.s || b.x > W + b.s) b.x = -b.s;
+    this.hero = { b, el, done, t: 0, vx: 0, vy: 0 };
+  }
+  nudge(o, dt) {
+    for (const p of this.drops) {
+      const dx = o.cx - p.x, dy = o.cy - p.y, l = Math.hypot(dx, dy) || 1, q = 1 - Math.abs(l - p.t * 420) / 50;
+      if (q > 0) { const f = q * p.s * Math.exp(-p.t * 1.3) * 420 * dt; o.vx += (dx / l) * f; o.vy += (dy / l) * f; }
+    }
+    o.vx += (-o.ox * 5 - o.vx * 2.4) * dt; o.vy += (-o.oy * 5 - o.vy * 2.4) * dt; o.ox += o.vx * dt; o.oy += o.vy * dt;
+  }
+  step(real, speed) {
+    const { W, H, k } = this, dt = real * speed, t = (this.t += dt);
+    this.veil += (this.goal - this.veil) * (1 - Math.exp(-real * 2.8));
+    this.tgt.fill(0); this.shT.fill(0); this.foam.fill(0); this.free.fill(0);
+    if ((this.nextDrop -= dt) < 0) { this.nextDrop = 4 + Math.random() * 4; this.drop(Math.random() * W, Math.random() * H, 0.35); }
+    this.drops = this.drops.filter((p) => (p.t += real) < 3);
+    this.each(0, 0, W, H, (x, y, i, c, r) => {
+      const w = Math.sin(c * 0.2 + t * 0.34 + r * 0.06) + Math.sin(r * 0.52 - t * 0.2 + c * 0.05);
+      let f = w > 1.5 ? (w - 1.5) * 1.1 : 0;
+      for (const p of this.drops) { const q = 1 - Math.abs(Math.hypot(x - p.x, y - p.y) - p.t * 420) / 24; if (q > 0) f = Math.max(f, 1 + q * p.s * Math.exp(-p.t * 1.5)); }
+      this.foam[i] = f;
+    });
+    for (const o of this.koi) {
+      o.cx = o.x; o.cy = o.y; this.nudge(o, real);
+      let want = o.th + Math.sin(t * 0.32 + o.ph) * 0.5;
+      const m = 90, px = this.ptr && this.ptr.age < 2.5 ? this.ptr : null;
+      if (o.x < m || o.x > W - m || o.y < m || o.y > H - m) want = Math.atan2(H / 2 - o.y, W / 2 - o.x);
+      else if (px) { const l = Math.hypot(px.x - o.x, px.y - o.y); if (l < 420) want = Math.atan2(px.y - o.y, px.x - o.x) + (l < 110 ? 1.5 : 0); }
+      const turn = Math.atan2(Math.sin(want - o.th), Math.cos(want - o.th));
+      o.th += clamp(turn, -0.55, 0.55) * dt; o.x += Math.cos(o.th) * o.sp * dt; o.y += Math.sin(o.th) * o.sp * dt;
+      const L = o.len * k, cs = Math.cos(o.th), sn = Math.sin(o.th), X = o.x + o.ox, Y = o.y + o.oy;
+      this.each(X - L * 0.62, Y - L * 0.62, X + L * 0.62, Y + L * 0.62, (x, y, i) => {
+        const dx = x - X, dy = y - Y, u = 0.5 - (dx * cs + dy * sn) / L;
+        if (u < -0.02 || u > 1.02) return;
+        const v = (-dx * sn + dy * cs) / L - Math.sin(t * 2.5 + o.ph - u * 4.2) * u * u * 0.13;
+        let w = u < 0.76 ? 0.13 * Math.pow(Math.max(0, Math.sin(Math.PI * (u * 1.02 + 0.07))), 0.62) : 0.03 + (u - 0.76) * 0.5;
+        if (u > 0.24 && u < 0.4) w += 0.1 * (1 - (u - 0.24) / 0.16);
+        const a = clamp(0.5 - ((Math.abs(v) - w) * L) / 13, 0, 1) * 0.86;
+        const n = Math.sin(u * 11 + o.seed * 3) + Math.sin(v * 26 + o.seed + u * 5) * 0.7;
+        this.put(i, a, u > 0.8 || Math.abs(v) > 0.13 ? 4 : n > 0.15 ? (n > 1.1 ? 5 : 3) : 4, letter(u * L, v * L));
+      });
+    }
+    for (const o of this.pads) {
+      o.cx = o.fx * W + Math.sin(t * 0.17 + o.ph) * 14; o.cy = o.fy * H + Math.cos(t * 0.21 + o.ph) * 9; this.nudge(o, real);
+      const X = o.cx + o.ox, Y = o.cy + o.oy, S = o.s * k, rot = o.rot + Math.sin(t * 0.13 + o.ph) * 0.35;
+      this.each(X - S - 8, Y - S - 8, X + S + 8, Y + S + 8, (x, y, i, c, r) => {
+        const dx = x - X, dy = y - Y, l = Math.hypot(dx, dy), an = Math.atan2(dy, dx), da = Math.abs(Math.atan2(Math.sin(an - rot), Math.cos(an - rot)));
+        let a = clamp(0.5 - (l - S) / 13, 0, 1); if (da < 0.3 && l > S * 0.12) a *= clamp((da - 0.1) * 5, 0, 1);
+        if (a <= 0.03) return;
+        let ink = l > S * 0.84 ? 7 : Math.abs(Math.sin((an - rot) * 4)) < 0.2 ? 8 : 6;
+        if (o.bloom) { const p = S * (0.46 + 0.13 * Math.cos((an - rot) * 6)); if (l < S * 0.15) ink = 11; else if (l < p) ink = l > p * 0.62 ? 9 : 10; }
+        this.put(i, a, ink, letter(dx, dy)); this.shade(c, r, a);
+      });
+    }
+    const h = this.hero;
+    if (h) {
+      h.t += real; const b = h.b, e = h.el.getBoundingClientRect(), q = this.cv.getBoundingClientRect(), f = q.width / W || 1;
+      const tx = (e.left + e.width / 2 - q.left) / f, ty = (e.top + e.height / 2 - q.top) / f + 2;
+      h.vx += ((tx - b.x) * 24 - h.vx * 8.6) * real; h.vy += ((ty - b.y) * 24 - h.vy * 8.6) * real; b.x += h.vx * real; b.y += h.vy * real;
+      if (h.t > 1.15 && !h.hit) { h.hit = true; h.done(); }
+      if (h.hit && (b.a -= real * 3.4) <= 0) { b.a = 1; b.x = -b.s * 1.2; b.y = b.fy * H; this.hero = null; }
+    }
+    for (const o of this.boats) {
+      const lead = h && h.b === o, S = (lead ? 100 : o.s) * (lead ? Math.max(k, 0.85) : k);
+      if (!lead) { o.x += o.v * dt; o.y += (o.fy * H - o.y) * Math.min(1, dt); if (o.x > W + S * 1.3) o.x = -S * 1.3; }
+      o.cx = o.x; o.cy = o.y; this.nudge(o, real);
+      const X = o.x + (lead ? 0 : o.ox), Y = o.y + (lead ? 0 : o.oy) + Math.sin(t * 0.9 + o.ph) * 4, tilt = Math.sin(t * 0.7 + o.ph) * 0.06 + (lead ? clamp(h.vx / 2600, -0.2, 0.2) : 0), cs = Math.cos(tilt), sn = Math.sin(tilt);
+      this.each(X - S * 1.1, Y - S, X + S * 1.1, Y + S * 0.75, (x, y, i, c, r) => {
+        const dx = x - X, dy = y - Y, u = (dx * cs + dy * sn) / S, v = (-dx * sn + dy * cs) / S;
+        let best = 0, ink = 0;
+        for (const [e, n] of BOAT) { const a = clamp(0.5 - (dist(e, u, v) * S) / 13, 0, 1); if (a > 0.03 && a >= best - 0.02) { best = Math.max(best, a); ink = n; } }
+        if (best > 0.03) { this.put(i, best * o.a, lead ? ink + 15 : ink, letter(u * S, v * S), lead); this.shade(c, r, best * o.a, lead); }
+      });
+    }
+    if (this.ptr) this.ptr.age += real;
+  }
+  draw(real, snap) {
+    const { g, d, C, R, aw, ah, at, veil } = this, k = snap ? 1 : 1 - Math.exp(-real * 8);
+    g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, this.W, this.H);
+    const tile = (x, y, ink, ch, a, z) => { g.globalAlpha = a; const w = CW * z, h = CH * z; g.drawImage(at, ch * aw, ink * ah, aw, ah, x + (CW - w) / 2, y + (CH - h) / 2, w, h); };
+    for (let r = 0, i = 0; r < R; r++) for (let c = 0; c < C; c++, i++) {
+      const cur = (this.cur[i] += (this.tgt[i] - this.cur[i]) * k), sh = (this.sh[i] += (this.shT[i] - this.sh[i]) * k), f = this.foam[i];
+      if (cur < 0.02 && sh < 0.02 && f < 0.02) continue;
+      const m = 1 - (this.mH[i] * (1 - veil) + this.mC[i] * veil), x = c * CW, y = r * CH;
+      if (sh > 0.02 && (m > 0.02 || this.free[i])) tile(x, y, 12, 0, sh * (this.free[i] ? 1 : m), 1);
+      if (f > 0.02 && cur < 0.6 && m > 0.02) { if (f > 1) tile(x, y, 14, WAVE, Math.min(0.8, f - 1) * m, 1); else tile(x, y, 13, WAVE, f * m, 1); }
+      const a = cur * (this.free[i] ? 1 : m);
+      if (a > 0.02) tile(x, y, this.col[i], this.gl[i], Math.min(1, a), cur > 0.94 ? 1 : 0.55 + 0.45 * cur);
+    }
+    g.globalAlpha = 1;
+  }
+}
+
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = this.seed((props || {}).start); }
+
+  seed(start) {
+    const at = Date.now(), min = 60000, mk = (question, r, ago, chat) => ({ id: 's' + ago, chat, at: at - ago * min, question, ...r, docked: true });
+    const one = { answered: [mk(Q1, ANSWERED, 2, 'now')], 'not settled': [mk(Q2, NOT_SETTLED, 2, 'now')] };
+    const past = [mk('How much notice do we owe Purolator?', ANSWERED, 1500, 'b'), mk(Q2, NOT_SETTLED, 64, 'a'), mk('Is the mPhase agreement exclusive?', NOT_SETTLED, 61, 'a'), mk(Q1, ANSWERED, 2, 'now')];
+    return { turns: start === 'log' ? past : one[start] || [], chat: 'now', draft: '', log: start === 'log', filter: 'all', open: {}, copied: null };
+  }
+
+  async ask(question, onStep) {
+    const r = await fetch('/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question }) });
+    if (!r.ok) throw new Error(r.status);
+    const reply = await r.json();
+    for (let i = 1; i <= 4; i++) { onStep(i); await wait(calm() ? 0 : 260); }
+    return reply;
+  }
+
+  live() { return (this.props.start ?? 'home') === 'home'; }
+  componentDidMount() {
+    this.alive = true;
+    if (this.live()) try { const turns = JSON.parse(localStorage.getItem(KEY) || '[]'); if (Array.isArray(turns) && turns.length) this.setState({ turns, chat: 'c' + Date.now() }); } catch (e) { /* storage blocked: the log lasts for this visit */ }
+    this.mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    this.onMq = () => this.play(); this.mq.addEventListener('change', this.onMq);
+    if (this.cv) {
+      this.pond = new Pond(this.cv);
+      this.ro = new ResizeObserver(() => { if (this.cv.clientWidth !== this.pond.W || this.cv.clientHeight !== this.pond.H) { this.pond.size(); this.frame(); } });
+      this.ro.observe(this.cv);
+      if (document.fonts) document.fonts.load("500 10px 'Spline Sans Mono'").then(() => { if (this.alive) { this.pond.sheet(); this.frame(); } }).catch(() => {});
+      this.play();
+    }
+  }
+  componentWillUnmount() { this.alive = false; cancelAnimationFrame(this.raf); if (this.ro) this.ro.disconnect(); if (this.mq) this.mq.removeEventListener('change', this.onMq); }
+  quiet() { return !!this.props.still || calm(); }
+  frame() { if (!this.quiet() || !this.pond) return; const p = this.pond; p.goal = p.veil = this.inChat() ? 1 : 0; p.drops = []; p.step(0, 0); p.draw(0, true); }
+  play() {
+    cancelAnimationFrame(this.raf);
+    if (this.quiet()) { this.frame(); return; }
+    let last = performance.now();
+    const tick = (now) => { this.raf = requestAnimationFrame(tick); const dt = Math.min(0.05, Math.max(0, now - last) / 1000); last = now; this.pond.goal = this.inChat() ? 1 : 0; this.pond.step(dt, this.props.current ?? 1); this.pond.draw(dt); };
+    this.raf = requestAnimationFrame(tick);
+  }
+
+  componentDidUpdate(prev) {
+    if (prev && prev.start !== this.props.start) { this.setState(this.seed(this.props.start)); return; }
+    if (this.input) { this.input.style.height = '30px'; this.input.style.height = Math.min(150, this.input.scrollHeight) + 'px'; }
+    const from = this.flip; this.flip = null;
+    if (from != null && !calm()) {
+      const to = this.box.getBoundingClientRect().top;
+      if (Math.abs(from - to) > 1) this.box.animate([{ transform: `translateY(${from - to}px)` }, { transform: 'none' }], { duration: 950, easing: 'cubic-bezier(.22,1,.3,1)' });
+    }
+    if (this.goTo) {
+      const { id, sent } = this.goTo; this.goTo = null;
+      const el = this.thread.querySelector(`[data-turn="${id}"]`);
+      if (el) {
+        this.glide(el.offsetTop - 44 + this.thread.firstElementChild.offsetTop, !sent);
+        const q = el.querySelector('h2');
+        if (sent && !calm()) q.animate([{ opacity: 0, transform: 'translateY(46vh) scale(.8)' }, { opacity: 1, offset: 0.35 }, { opacity: 1, transform: 'none' }], { duration: 1000, easing: 'cubic-bezier(.2,.9,.24,1)' }), q.style.transformOrigin = '0 50%';
+      }
+    }
+    if (this.quiet()) this.frame();
+  }
+  glide(top, jump) {
+    const el = this.thread; cancelAnimationFrame(this.gl);
+    if (jump || calm()) { el.scrollTop = top; return; }
+    const a = el.scrollTop, t0 = performance.now();
+    const run = (n) => { const p = clamp((n - t0) / 900, 0, 1); el.scrollTop = a + (Math.min(top, el.scrollHeight - el.clientHeight) - a) * (1 - Math.pow(1 - p, 4)); if (p < 1) this.gl = requestAnimationFrame(run); };
+    this.gl = requestAnimationFrame(run);
+  }
+
+  reveal(id) {
+    const el = this.alive && this.thread.querySelector(`[data-turn="${id}"] ol`); if (!el) return;
+    const box = this.thread.getBoundingClientRect(), f = box.width / this.thread.clientWidth || 1;
+    const over = (el.getBoundingClientRect().top - box.bottom) / f + el.scrollHeight + 48;
+    if (over > 0) this.glide(this.thread.scrollTop + over);
+  }
+
+  inChat() { return this.state.turns.some((t) => t.chat === this.state.chat); }
+  busy() { return this.state.turns.some((t) => t.status === 'working'); }
+  patch(id, p) { if (this.alive) this.setState({ turns: this.state.turns.map((t) => (t.id === id ? { ...t, ...p } : t)) }); }
+  save() { if (this.live()) try { localStorage.setItem(KEY, JSON.stringify(this.state.turns.filter((t) => t.status !== 'working').map((t) => ({ ...t, fresh: false, docked: true })))); } catch (e) { /* storage blocked */ } }
+
+  send = (text) => {
+    const question = (typeof text === 'string' ? text : this.state.draft).trim();
+    if (!question || this.busy()) return;
+    const id = 't' + Date.now();
+    this.flip = this.box.getBoundingClientRect().top; this.goTo = { id, sent: true };
+    this.setState({ draft: '', turns: [...this.state.turns, { id, chat: this.state.chat, at: Date.now(), question, status: 'working', done: 0, fresh: true }] });
+    this.run(id, question);
+  };
+  async run(id, question) {
+    if (this.pond) this.pond.drop(this.pond.W / 2, this.pond.H * 0.62, 1);
+    try {
+      const r = await this.ask(question, (done) => this.patch(id, { done }));
+      const wantsBoat = r.status === 'answered' && this.pond && !this.quiet();
+      this.patch(id, { ...r, docked: !wantsBoat });
+      if (wantsBoat) setTimeout(() => {
+        const el = this.alive && this.thread.querySelector(`[data-card="${id}"]`), dock = () => { this.patch(id, { docked: true }); this.save(); };
+        if (el) this.pond.summon(el, dock); else dock();
+      }, 60);
+      else if (this.pond) this.pond.drop(this.pond.W / 2, this.pond.H * 0.4, 0.5);
+    } catch (e) { this.patch(id, { status: 'failed' }); }
+    setTimeout(() => this.save(), 80);
+  }
+
+  setRoot = (e) => { this.root = e; }; setCanvas = (e) => { this.cv = e; }; setThread = (e) => { this.thread = e; }; setBox = (e) => { this.box = e; };
+  setInput = (e) => { this.input = e; }; setClose = (e) => { this.closeBtn = e; }; setLogBtn = (e) => { this.logBtn = e; };
+  spot(e) { const r = this.cv.getBoundingClientRect(), f = r.width / this.pond.W || 1; return { x: (e.clientX - r.left) / f, y: (e.clientY - r.top) / f, age: 0 }; }
+  touchWater = (e) => { if (this.pond && !this.quiet()) { const p = this.spot(e); this.pond.drop(p.x, p.y, 0.7); } };
+  moveWater = (e) => { if (this.pond) this.pond.ptr = this.spot(e); };
+  type = (e) => this.setState({ draft: e.target.value });
+  key = (e) => { if (e.key === 'Enter' && !e.shiftKey && !(e.nativeEvent || e).isComposing) { e.preventDefault(); this.send(); } };
+  submit = (e) => { e.preventDefault(); this.send(); };
+  newChat = () => { if (this.busy()) return; this.flip = this.box.getBoundingClientRect().top; this.setState({ chat: 'c' + Date.now(), draft: '' }); this.input.focus(); };
+  openLog = () => { this.setState({ log: true }); setTimeout(() => this.closeBtn && this.closeBtn.focus({ preventScroll: true }), 80); };
+  closeLog = () => { this.setState({ log: false }); if (this.logBtn) this.logBtn.focus({ preventScroll: true }); };
+  logKey = (e) => { if (e.key === 'Escape') this.closeLog(); };
+  copy(t) {
+    const done = () => { this.setState({ copied: t.id }); setTimeout(() => this.alive && this.setState({ copied: null }), 1800); };
+    const pick = () => { const s = getSelection(); s.selectAllChildren(this.thread.querySelector(`[data-quote="${t.id}"]`)); };
+    try { navigator.clipboard.writeText(`“${t.quote}” (${t.file})`).then(done, pick); } catch (e) { pick(); }
+  }
+  when(at) {
+    const d = new Date(at), n = new Date(), day = (x) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime(), gap = Math.round((day(n) - day(d)) / 864e5);
+    const time = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    return (gap === 0 ? 'Today' : gap === 1 ? 'Yesterday' : d.toLocaleDateString([], { day: 'numeric', month: 'short' })) + ', ' + time;
+  }
+
+  renderVals() {
+    const s = this.state, chat = this.inChat(), busy = this.busy(), typed = s.draft.trim() !== '';
+    const mine = s.turns.filter((t) => t.chat === s.chat);
+    const anim = (on, str) => (on ? str : 'none');
+    const turns = mine.map((t, n) => {
+      const ok = t.status === 'answered', replied = ok || t.status === 'not_settled', open = !!s.open[t.id];
+      return {
+        id: t.id, question: t.question, when: this.when(t.at), minH: n === mine.length - 1 ? 'calc(100vh - 330px)' : '0',
+        working: t.status === 'working', replied, failed: t.status === 'failed',
+        steps: STEPS.slice(0, Math.min(4, (t.done || 0) + 1)).map((label, i) => ({ label, tile: i < t.done ? 'rgba(20,88,108,0)' : '#14586C', ink: i < t.done ? '#2A5361' : '#FFFEF8', chars: [...label].map((ch, j) => ({ ch: ch === ' ' ? '\u00a0' : ch, anim: `pd-tile .5s ${EASE} ${(j * 0.016 + (i ? 0 : 0.6)).toFixed(3)}s both` })) })),
+        words: replied ? t.answer.split(' ').map((w, i) => ({ w: w + ' ', anim: anim(t.fresh, `pd-word .8s ${EASE} ${(i * 0.045).toFixed(3)}s both`) })) : [],
+        quote: ok ? t.quote : '', file: t.file, agreement: t.agreement, reason: ok ? '' : t.reason,
+        cardOpacity: t.docked ? 1 : 0, cardAnim: anim(t.fresh && t.docked, 'pd-unfold 1.05s cubic-bezier(.6,0,.14,1) both'),
+        inkAnim: anim(t.fresh && t.docked, 'pd-ink .6s ease .42s both'), markAnim: anim(t.fresh, t.docked ? 'pd-mark 1.5s cubic-bezier(.5,0,.2,1) .8s both' : 'none'),
+        lateAnim: anim(t.fresh, `pd-rise .8s ${EASE} ${ok ? 2.1 : 0.5}s both`), failAnim: anim(t.fresh, `pd-rise .7s ${EASE} both`),
+        whenAnim: anim(t.fresh, `pd-rise .7s ${EASE} .55s both`), open, rows: open ? '1fr' : '0fr', traceOpacity: open ? 1 : 0, traceVis: open ? 'visible' : 'hidden', chev: open ? 'rotate(180deg)' : 'none',
+        trace: replied ? STEPS.map((label, i) => ({ label, detail: (t.details || [])[i] || '' })) : [],
+        toggle: () => { this.setState({ open: { ...s.open, [t.id]: !open } }); if (!open) setTimeout(() => this.reveal(t.id), 420); },
+        copy: () => this.copy(t), copyLabel: s.copied === t.id ? 'Copied' : 'Copy quote',
+        retry: () => { if (!this.busy()) { this.patch(t.id, { status: 'working', done: 0, fresh: true }); this.run(t.id, t.question); } }
+      };
+    });
+    const kept = s.turns.filter((t) => t.status !== 'working');
+    const names = { answered: ['Answered', '§', '#3C9762', '#FFFFFF'], not_settled: ['Not settled', '?', '#F4BE3A', '#4A3100'], failed: ['No reply', '!', '#DDECEB', '#0A2F3C'] };
+    const log = kept.filter((t) => s.filter === 'all' || t.status === s.filter).sort((a, b) => b.at - a.at).map((t, i) => {
+      const [status, mark, tile, ink] = names[t.status];
+      return { question: t.question, when: this.when(t.at), status, mark, tile, ink, opacity: s.log ? 1 : 0, shift: s.log ? 'none' : 'translateX(36px)', delay: s.log ? Math.min(i, 10) * 0.045 + 0.12 + 's' : '0s',
+        show: () => { if (!chat) this.flip = this.box.getBoundingClientRect().top; this.goTo = { id: t.id }; this.setState({ chat: t.chat, log: false }); } };
+    });
+    return {
+      setRoot: this.setRoot, setCanvas: this.setCanvas, setThread: this.setThread, setBox: this.setBox, setInput: this.setInput, setClose: this.setClose, setLogBtn: this.setLogBtn,
+      touchWater: this.touchWater, moveWater: this.moveWater, type: this.type, key: this.key, submit: this.submit, newChat: this.newChat, openLog: this.openLog, closeLog: this.closeLog, logKey: this.logKey,
+      homeOpacity: chat ? 0 : 1, homeVis: chat ? 'hidden' : 'visible', heroFade: chat ? '0.22s' : '0.9s', heroShift: chat ? 'translateY(-48px)' : 'none', chatOpacity: chat ? 1 : 0, chatVis: chat ? 'visible' : 'hidden',
+      boxTop: chat ? 'auto' : 'calc(50% + 14px)', boxBottom: chat ? '20px' : 'auto',
+      hintOpacity: chat || typed ? 0 : 1, hintVis: chat || typed ? 'hidden' : 'visible', hintShift: chat || typed ? 'translateY(14px)' : 'none',
+      busy, draft: s.draft, cantSend: !typed || busy, sendOpacity: !typed || busy ? 0.45 : 1, arrow: typed && !busy ? 'rotate(-90deg)' : 'none',
+      examples: [Q1, Q2, Q3].map((q) => ({ q, ask: () => this.send(q) })), turns,
+      logOpen: s.log, logCount: kept.length, log, logEmpty: log.length === 0, emptyText: kept.length ? 'Nothing here with that result.' : 'Nothing asked yet. Every question and its answer will be kept here.',
+      logVis: s.log ? 'visible' : 'hidden', logShift: s.log ? 'none' : 'translateX(calc(100% + 24px))', scrimOpacity: s.log ? 1 : 0,
+      filters: [['all', 'All'], ['answered', 'Answered'], ['not_settled', 'Not settled']].map(([k, label]) => ({ label, on: s.filter === k, bg: s.filter === k ? '#D5EEE4' : 'transparent', pick: () => this.setState({ filter: k }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

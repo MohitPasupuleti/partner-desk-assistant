@@ -115,7 +115,6 @@ Before we hand over:
 
 Built, but not part of this version yet:
 
-- A page for the desk, with a local API behind it.
 - Dense, hybrid and multi-query search. They have no row in the evaluation log yet, so we can’t say whether they help.
 
 Where the answers are still weak:
@@ -160,6 +159,28 @@ python tests/test_mask_acceptance.py
 ```
 
 We tested spaCy 3.8.21 with en_core_web_sm 3.8.0. The download needs network access. The tests run locally. See [Decision 04](docs/decisions/04_masking_rules.md) for the cases the model missed.
+
+## Open the desk's page
+
+The page and the backend are connected. A question goes from the page to FastAPI, through the same LangGraph flow the golden set scores, and back with the quote or a decline.
+
+Start both with one command from the repository root:
+
+```bash
+bash start.sh
+```
+
+It sets up Python and prepares the 40 agreements if they aren't ready, then opens http://127.0.0.1:8000. The first start needs the internet and takes a few minutes. It works on macOS and Linux.
+
+Three questions to try:
+
+| Question | What comes back |
+|---|---|
+| Can we leave the Purolator agreement without giving a reason? | Clause 19.1, its file, and a warning that the register differs |
+| Does the mPhase agreement stop us selling competing products? | No clause settles this |
+| What does agreement AGR-5905 say? | We don't have the document |
+
+The page runs on your computer only and has no login. [How the parts fit together](docs/ARCHITECTURE.md) has the drawings. Run its tests with `python -m pytest tests/test_api.py`.
 
 ## How to check the data handover
 
