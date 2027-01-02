@@ -24,6 +24,7 @@ from .chunking import DOCUMENT_FIELDS
 from .chunking_experiment import HOLD_FLAGS, INCLUDE
 from .extractive import select_quote
 from .retrieve import DEFAULT_K, ROOT, Retriever, normalize_id, read_metadata, summary
+from .topics import find_topic
 
 
 _engine = None
@@ -81,17 +82,31 @@ def request_fields(request):
 
 def retrieve_candidates(*, qid, agreement_id, question):
     """Private local evidence. Use summary() for any terminal display."""
-    return get_retriever().retrieve(qid=qid, agreement_id=agreement_id,
-                                   question=question, top_k=DEFAULT_K)
+    # A known topic has its own clause test, so read the whole agreement.
+    return get_retriever().retrieve(qid=qid, agreement_id=agreement_id, question=question,
+                                   top_k=None if find_topic(question) else DEFAULT_K)
 
 
 # Provisional local review rules. Incompleteness alone does not exclude a file.
 REVIEW_FLAGS = HOLD_FLAGS | {
-    "REVIEW_REQUIRED", "MAY_BE_IN_LOST_PART", "TEXT_LEFT_BLANK", "MASKED_ON_PURPOSE",
-    "VERSION_UNRESOLVED", "NO_CLAUSE_FOUND", "DEPENDS_ON_OTHER_DOCUMENT",
+    "MAY_BE_IN_LOST_PART", "TEXT_LEFT_BLANK", "MASKED_ON_PURPOSE",
+    "VERSION_UNRESOLVED", "DEPENDS_ON_OTHER_DOCUMENT",
     "TRANSFER_NOT_SHOWN", "SIGNING_NOT_SHOWN", "LATER_PAPER_CHANGES_CLAUSE",
     "OTHER_DOCUMENT_CONTROLS", "SIGNING_INCONSISTENT", "SIGNATURE_BLANK", "PARTLY_SIGNED",
 }
+
+
+def _stems(text):
+    return {w[:6] for w in re.findall(r"[a-z]+", text.lower())} - {"a", "and", "during", "for", "of", "withou"}
+
+
+def _on_absent_topic(flags, question):
+    """The review found no clause on this topic, so its nearest text cannot answer a question about it."""
+    # shortcut: compares word beginnings, so a reworded question can miss its topic.
+    # Replace when the answer step can judge meaning.
+    asked = _stems(question)
+    topics = [f.partition(":")[2] for f in flags if f.startswith("NO_CLAUSE_FOUND")]
+    return any(not topic or asked & _stems(topic) for topic in topics)
 
 
 @dataclass(frozen=True)
@@ -111,7 +126,12 @@ def _local_only(record):
 def _metadata_only(row):
     # A signing date can support identity without establishing the effective date.
     if (row["party_a_status"] != "MATCH" or row["party_b_status"] != "MATCH"
-            or row["file_reference_note"] or row["date_role_strength"] != "strong"):
+            or row["file_reference_note"]):
+        return False
+    # Both parties and the law match. The register only gives another date.
+    if row["law_status"] == "MATCH" and row["date_status"] in {"MISMATCH", "OTHER_ROLE"}:
+        return True
+    if row["date_role_strength"] != "strong":
         return False
     if row["date_status"] == "OTHER_ROLE":
         return row["date_role"] == "execution_date" and row["law_status"] in {"MATCH", "MISSING"}
@@ -121,7 +141,7 @@ def _metadata_only(row):
 
 
 def _corroborated(file):
-    """Only accept one audited row tied to this file in the current handover."""
+    """Every audited row tied to this file in the current handover must pass."""
     try:
         stamp = json.loads((ROOT / "results/inspection_inputs.json").read_bytes())
         report = ROOT / "results/register_consistency.csv"
@@ -130,9 +150,9 @@ def _corroborated(file):
         if (sha256(data).hexdigest() != stamp["reports"][report.name]
                 or stamp["inputs"]["handover/partner_desk_handover.zip"] != policy["zip_sha256"]):
             return False
-        row, = [r for r in csv.DictReader(io.StringIO(data.decode("utf-8-sig"))) if r["file"] == file]
+        rows = [r for r in csv.DictReader(io.StringIO(data.decode("utf-8-sig"))) if r["file"] == file]
         meta, = [m for m in read_metadata(ROOT) if m["file"] == file]
-        return meta["register_lines"].split() == [row["register_line"]] and _metadata_only(row)
+        return meta["register_lines"].split() == [r["register_line"] for r in rows] and all(map(_metadata_only, rows))
     except (OSError, ValueError, KeyError, TypeError, csv.Error):
         return False
 
@@ -152,7 +172,7 @@ def _verified_passage(p, engine, group, rank, link):
         p.get("agreement_group") == group and p.get("file") == engine.files.get(group)
         and isinstance(p.get("file"), str) and re.fullmatch(r"doc_[0-9]{4}\.txt", p["file"]) is not None
         and type(p.get("rank")) is int and p["rank"] == rank
-        and type(score) in (float, int) and score > 0 and math.isfinite(score)
+        and type(score) in (float, int) and math.isfinite(score)
         and all(type(n) is int for n in (first, last, start, end))
         and 1 <= first <= last and 0 <= start < end
         and isinstance(p.get("text"), str) and len(p["text"]) == end - start
@@ -186,7 +206,8 @@ def check_evidence(request):
     if result.get("status") == "no_match" and hits == []:
         return Evidence("decline", "no_match")
     if (result.get("status") != "retrieved" or result.get("reason") is not None
-            or not isinstance(hits, list) or not 1 <= len(hits) <= DEFAULT_K):
+            or not isinstance(hits, list) or not hits
+            or (len(hits) > DEFAULT_K and not find_topic(fields["question"]))):
         return Evidence("needs_review", "unverified_result")
 
     kept, withheld, seen = [], [], set()
@@ -197,6 +218,7 @@ def check_evidence(request):
         seen.add(passage["chunk_id"])
         # A later step still has to verify relevance, conditions and exact quotes.
         if (REVIEW_FLAGS.intersection(passage["flags"])
+                or _on_absent_topic(passage["flags"], fields["question"])
                 or len(re.findall(r"[a-z0-9]+", passage["text"].lower())) < 5):
             withheld.append(rank)
         else:
@@ -242,6 +264,7 @@ class MaskedContext:
     question: str = field(default="", repr=False)
     passages: tuple = field(default=(), repr=False)
     register_differs: bool = False
+    incomplete: bool = False
     scope: str = field(default="LOCAL_ONLY", init=False)
     external_model_allowed: bool = field(default=False, init=False)
 
@@ -275,7 +298,7 @@ def mask_evidence(evidence, question):
     """Graph node for the Evidence returned by check_evidence on this request.
 
     Do not log either object or put them in external tracing or checkpoints.
-    Withhold the entire context if any check fails, including on a later hit.
+    Withhold each passage that fails a check, and the entire context if none is left.
     """
     if evidence.status in ("decline", "needs_review"):
         return MaskedContext(evidence.status, evidence.reason)
@@ -286,16 +309,30 @@ def mask_evidence(evidence, question):
     masked_question, reason = _mask_checked(question)
     if reason:
         return MaskedContext("needs_review", reason)
-    copies = []
+    copies, failed = [], None
     for p in evidence.passages:
         text, reason = _mask_checked(p.get("text"))
         if reason:
-            return MaskedContext("needs_review", reason)
+            failed = failed or reason
+            continue
         copies.append(MaskedPassage(p["rank"], p["chunk_id"], p["file"], p["instrument"],
                                     p["start_line"], p["end_line"], text))
+    if not copies:
+        return MaskedContext("needs_review", failed)
     # All retained passages have already been checked against the same link.
     differs = evidence.passages[0].get("restrictions", {}).get("register_link") == "REGISTER_DIFFERS"
-    return MaskedContext("ready_for_local_checks", "masked", masked_question, tuple(copies), differs)
+    incomplete = failed is not None or any("REVIEW_REQUIRED" in p.get("flags", ()) for p in evidence.passages)
+    return MaskedContext("ready_for_local_checks", "masked", masked_question, tuple(copies), differs, incomplete)
+
+
+def add_warnings(context, quote):
+    """Put what the desk must know before the agreement's own words."""
+    notes = []
+    if getattr(context, "register_differs", False):
+        notes.append("The register differs from the agreement.")
+    if getattr(context, "incomplete", False):
+        notes.append("Part of this agreement may be missing or hidden.")
+    return " ".join([*notes, "The agreement says:\n"]) + quote if notes else quote
 
 
 def prepare_context(request):
@@ -311,10 +348,7 @@ def pipeline(request):
         cite = select_quote(context, get_retriever().chunks, _mask_checked)
         if cite is None:
             return decline("I could not verify a sufficiently relevant clause in this agreement.")
-        answer = cite["quote"]
-        if context.register_differs:
-            answer = "The register differs from the agreement. The agreement says:\n" + answer
-        return validate_reply({"route": "answer", "answer": answer, "citations": [cite]})
+        return validate_reply({"route": "answer", "answer": add_warnings(context, cite["quote"]), "citations": [cite]})
     messages = {
         "invalid_id": "Please provide a valid agreement ID.",
         "empty_question": "Please provide a question about the agreement.",

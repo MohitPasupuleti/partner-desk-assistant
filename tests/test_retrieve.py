@@ -117,6 +117,10 @@ class LocalHandover(unittest.TestCase):
         for k in (0, -1, 2.5, True):
             with self.assertRaises(ValueError):
                 self.engine.retrieve("Q5", key, "notice", top_k=k)
+        whole = self.engine.retrieve("Q5", key, "zzunfindabletermzz", top_k=None)
+        self.assertEqual({p["chunk_id"] for p in whole["passages"]},
+                         {c for c, r in self.engine.chunks.items() if r["file"] == "doc_3147.txt"})
+        self.assertEqual({p["score"] for p in whole["passages"]}, {0.0})
         first = self.engine.retrieve("Q5", key, "notice", top_k=1)
         self.assertEqual(len(first["passages"]), 1)
         first["passages"][0]["flags"].append("TEST_CHANGE")

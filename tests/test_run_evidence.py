@@ -76,6 +76,12 @@ class EvidenceChecks(unittest.TestCase):
                        dict(file_reference_note="disputed"), dict(date_role_strength="weak"),
                        dict(date_role="amendment_date"), dict(date_status="MISMATCH")):
             self.assertFalse(run._metadata_only(dict(signing, **change)))
+        # Both parties and the law match. Only the date in the register is different.
+        other_date = dict(row, law_status="MATCH", date_status="MISMATCH", date_role="", date_role_strength="")
+        self.assertTrue(run._metadata_only(other_date))
+        for change in (dict(party_a_status="MISMATCH"), dict(file_reference_note="disputed"),
+                       dict(law_status="MISSING"), dict(date_status="UNKNOWN")):
+            self.assertFalse(run._metadata_only(dict(other_date, **change)))
 
     @patch.object(run, "_corroborated", return_value=True)
     def test_warning_must_match_source_and_survive_to_answer(self, check):
@@ -97,6 +103,15 @@ class EvidenceChecks(unittest.TestCase):
             self.assertEqual(reply["citations"], [cite])
         check.assert_called_with(hit["file"])
 
+    def test_topic_question_reads_the_whole_agreement(self):
+        # A meaning score can be zero or negative. It orders passages and never approves them.
+        self.install(*(dict(candidate(i), score=3 - i) for i in range(1, 6)))
+        ask = {**REQUEST, "question": "Can we leave early?"}
+        self.assertEqual(len(run.check_evidence(ask).passages), 5)
+        self.assertIsNone(self.engine.retrieve.call_args.kwargs["top_k"])
+        self.held()  # Any other question still gets the short list only.
+        self.assertEqual(self.engine.retrieve.call_args.kwargs["top_k"], run.DEFAULT_K)
+
     def test_response_must_match_the_local_request(self):
         for change in (dict(qid="another"), dict(agreement_id="AGR-5678"),
                        dict(warnings=["REGISTER_DIFFERS"]), dict(status="unexpected"),
@@ -115,7 +130,7 @@ class EvidenceChecks(unittest.TestCase):
     def test_missing_restrictions_and_malformed_sources(self):
         for change in (dict(external_model_allowed=0), dict(scope="other"), dict(flags=None),
                        dict(start_line=0), dict(end_char_exclusive=1), dict(instrument=""),
-                       dict(restrictions={}), dict(rank=2), dict(score=float("nan")), dict(score=0)):
+                       dict(restrictions={}), dict(rank=2), dict(score=float("nan")), dict(score=None)):
             self.install({**candidate(1), **change})
             self.held()
         for key, value in (("status", "EXCLUDE"), ("register_link", "REGISTER_DIFFERS")):
@@ -146,11 +161,32 @@ class EvidenceChecks(unittest.TestCase):
 
     def test_no_usable_evidence(self):
         for flag in ("TEXT_LEFT_BLANK", "NOT_CONTRACT_TEXT", "INSTRUCTION_LIKE_TEXT",
-                     "REVIEW_REQUIRED", "MASKED_ON_PURPOSE", "TRANSFER_NOT_SHOWN"):
+                     "MASKED_ON_PURPOSE", "TRANSFER_NOT_SHOWN", "VERSION_UNRESOLVED", "NO_CLAUSE_FOUND"):
             self.install(candidate(1, [flag]))
             self.held()
         self.install({**candidate(1), "text": "Too short", "end_char_exclusive": 9})
         self.held()
+
+    def test_absence_label_blocks_only_its_own_topic(self):
+        self.install(candidate(1, ["NO_CLAUSE_FOUND:change_of_control"]))
+        self.assertEqual(run.check_evidence(REQUEST).status, "ready_for_masking")
+        for question in ("What happens on a change of ownership?", "Who controls the brand?"):
+            self.held({**REQUEST, "question": question})
+        self.install(candidate(1, ["NO_CLAUSE_FOUND:exit_without_cause"]))
+        for question in ("Can they exit?", "Can they leave for no cause?"):
+            self.held({**REQUEST, "question": question})
+        # A joining word is not a topic.
+        self.assertTrue(run.check_evidence({**REQUEST, "question": "notice without a date"}).passages)
+
+    def test_incomplete_agreement_warns_in_the_answer(self):
+        for flags, warned in ((["REVIEW_REQUIRED"], True), ([], False)):
+            hit = dict(candidate(1, flags), source_sha256="synthetic")
+            self.install(hit)
+            with patch.object(run, "_mask_text", side_effect=str), \
+                    patch("src.extractive.source_lines", return_value=(hit["text"],)):
+                reply = run.pipeline(REQUEST)
+            self.assertEqual(reply["citations"], [{"file": hit["file"], "quote": hit["text"]}])
+            self.assertEqual("may be missing or hidden" in reply["answer"], warned)
 
     def test_no_overlap_is_a_search_decline(self):
         self.result.update(status="no_match", passages=[], reason="no_term_overlap")
@@ -162,10 +198,11 @@ class EvidenceChecks(unittest.TestCase):
 class LocalCorpus(unittest.TestCase):
     def test_development_probes(self):
         for filename, question, status, ranks in (
-                ("doc_5288.txt", "termination notice", "ready_for_masking", [1, 2, 3]),
-                ("doc_7080.txt", "termination notice", "ready_for_masking", [2, 3]),
-                ("doc_9042.txt", "material breach 60 days written notice", "needs_review", []),
-                ("doc_8596.txt", "fee", "needs_review", []),
+                ("doc_5288.txt", "written notice", "ready_for_masking", [1, 2, 3]),
+                ("doc_7080.txt", "written notice", "ready_for_masking", [1, 2, 3]),
+                ("doc_9042.txt", "material breach 60 days written notice", "ready_for_masking", [1, 2]),
+                # Rank 2 holds the fee that was left blank. It must stay out.
+                ("doc_8596.txt", "fee", "ready_for_masking", [1]),
                 ("doc_5288.txt", "zzunfindabletermzz", "decline", [])):
             with self.subTest(file=filename, expected=status):
                 result = run.check_evidence(dict(qid="dev", agreement_id=run._demo_id(filename),
@@ -177,7 +214,8 @@ class LocalCorpus(unittest.TestCase):
         engine = run.get_retriever()
         self.assertTrue(engine.links)
         # Single-row files with matching parties and a corroborated date in this handover.
-        supported = {"doc_2200.txt", "doc_3142.txt", "doc_7140.txt",
+        supported = {"doc_1707.txt", "doc_4326.txt", "doc_5116.txt", "doc_6744.txt", "doc_7003.txt",
+                     "doc_2200.txt", "doc_3142.txt", "doc_7140.txt",
                      "doc_8051.txt", "doc_9042.txt", "doc_9132.txt"}
         for key, (group, link) in engine.links.items():
             request = {**REQUEST, "agreement_id": key}

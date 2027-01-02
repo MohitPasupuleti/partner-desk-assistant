@@ -5,7 +5,7 @@
 | Owner | Mohit Pasupuleti, Data Owner |
 | Kind | Settle |
 | Requirement | R1, pipeline link A |
-| Status | Local scope approved 30 December 2026. Mohit confirmed Option B on 31 December 2026. |
+| Status | Changed 2 January 2027. On 31 December I chose one local copy per group with file restrictions. I now also check which provisions can support the answer. |
 
 ## 1. Why it matters to the desk
 
@@ -15,9 +15,9 @@ I had two concerns. A draft could turn up ahead of the agreement, and two copies
 
 | Option | Cost |
 |---|---|
-| A. Hold back all incomplete, uncertain or unsigned copies | A strict completeness filter alone would leave 16 of 40 groups. It would also hide usable clauses. |
-| **B. Keep one eligible file per group with document-level restrictions** | Preserves available evidence. Retrieval must carry the restrictions with every passage. |
-| C. Add clause-level eligibility decisions | Requires validated boundaries, exception handling and tests for each provision. Deferred. |
+| Hold back all incomplete, uncertain or unsigned copies | A strict completeness filter alone would leave 16 of 40 groups. It would also hide usable clauses. |
+| Keep one eligible file per group with document-level restrictions | Preserves available evidence. Retrieval must carry the restrictions with every passage. |
+| **Check each provision against the restrictions on the agreement** | Requires validated boundaries, exception handling and tests for each provision. Some checks still need review. |
 
 ## 3. Evidence
 
@@ -25,9 +25,11 @@ The [inventory](../../results/document_inventory.csv) links files to hashes and 
 
 ## 4. What we checked
 
-The rebuild found 44 candidates and produced 40 distinct local files. The [tests](../../tests/test_corpus.py) check exclusions, source lines, instrument boundaries and removal of the planted note. These are checks on this pack. We have no retrieval accuracy result yet.
+The rebuild found 44 candidates and produced 40 distinct local files. The [tests](../../tests/test_corpus.py) check exclusions, source lines, instrument boundaries and removal of the planted note. These are checks on this pack. The [evaluation log](../EVAL_LOG.md) measures the whole pipeline. It does not isolate the effect of these exclusions.
 
-## 5. Why I chose Option B
+## 5. What I keep and when I use it
+
+I keep one canonical copy of each eligible agreement. Before using a clause I check whether a missing schedule, masked value or later amendment could change the answer. If the answer depends on information we don’t have, I decline.
 
 I kept 7080 because the register points to it and 1633 is identical. I left out 3984 because it’s empty, 6592 because it’s an office circular and 6887 because it’s marked as a draft. The [manifest](../../results/indexing_manifest.csv) records the limits on the other 40 files, including the unfilled signature block in 3142.
 

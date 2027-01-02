@@ -140,3 +140,11 @@ class LocalCorpus(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
+
+
+def test_experiment_accepts_topic_flags_only_in_expected_format():
+    from src.chunking_experiment import valid_flag
+    assert valid_flag("NO_CLAUSE_FOUND:change_of_control")
+    assert valid_flag("NOT_CONTRACT_TEXT")
+    for flag in ("NO_CLAUSE_FOUND:", "OTHER:payment", "NO_CLAUSE_FOUND:bad flag"):
+        assert not valid_flag(flag)

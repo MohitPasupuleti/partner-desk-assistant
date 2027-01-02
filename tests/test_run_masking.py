@@ -58,7 +58,7 @@ class Masking(unittest.TestCase):
         self.assertEqual(out.scope, "LOCAL_ONLY")
         self.assertIs(out.external_model_allowed, False)
 
-    def test_marker_changes_block_all_passages_even_on_last_hit(self):
+    def test_marker_change_drops_only_that_passage(self):
         for before, after, kind in (
             ("It may not end unless agreed.", "It may end unless agreed.", "condition"),
             ("It must end and must stop.", "It must end and stop.", "condition"),
@@ -68,8 +68,12 @@ class Masking(unittest.TestCase):
             ("On 2026-01-03.", "On 2026-01-04.", "numeric_date"),
         ):
             with self.subTest(kind=kind), patch.object(run, "_mask_text",
-                                                       side_effect=["notice", "Safe clause.", after]):
-                result = run.mask_evidence(example("Safe clause.", before), "notice")
+                                                       side_effect=["notice", after, "Safe clause."]):
+                result = run.mask_evidence(example(before, "Safe clause."), "notice")
+                self.assertEqual([p.text for p in result.passages], ["Safe clause."])
+                self.assertTrue(result.incomplete)
+            with self.subTest(only=kind), patch.object(run, "_mask_text", side_effect=["notice", after]):
+                result = run.mask_evidence(example(before), "notice")
                 self.assert_blocked(result)
                 self.assertEqual(result.reason, "changed_" + kind)
 
@@ -121,9 +125,10 @@ class LocalCorpus(unittest.TestCase):
                             reasons[out.reason] += 1
                         continue
                     self.assertEqual(approved.status, "ready_for_masking")
-                    self.assertEqual(len(approved.passages), len(out.passages))
+                    kept = {p.chunk_id for p in out.passages}
+                    self.assertTrue(kept)
                     self.assertFalse(audit_text(query, out.question, Counter()))
-                    for src, copy in zip(approved.passages, out.passages):
+                    for src, copy in zip([p for p in approved.passages if p["chunk_id"] in kept], out.passages):
                         self.assertTrue(all(src[k] == getattr(copy, k) for k in
                                             ("rank", "chunk_id", "file", "instrument", "start_line", "end_line")))
                         self.assertFalse(audit_text(src["text"], copy.text, Counter()))

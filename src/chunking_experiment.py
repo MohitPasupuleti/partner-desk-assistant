@@ -38,6 +38,10 @@ INCLUDE = "INCLUDE_WITH_RESTRICTIONS"
 ACTIONS = {"source", "html_text", "planted_note", "filing_footer", "html_header"}
 
 
+def valid_flag(flag):
+    return bool(re.fullmatch(r"[A-Z0-9_]+|NO_CLAUSE_FOUND:[a-z]+(?:_[a-z]+)*", flag))
+
+
 def require(ok, message):
     if not ok:
         raise ValueError(message)
@@ -262,7 +266,7 @@ def experiment(clean, out):
                     # All persisted columns are system identifiers, positions or status codes.
                     # Join back to the metadata by file for full document restrictions.
                     instr = rows[first.line]["instrument"]
-                    require(all(re.fullmatch("[A-Z0-9_]+", f) for f in flags), "Unexpected flag")
+                    require(all(valid_flag(f) for f in flags), "Unexpected flag")
                     require(re.fullmatch(r"[a-zA-Z][a-zA-Z0-9 .,()#-]*", instr), "Unexpected label")
                     require(re.fullmatch(r"doc_[0-9]+\.txt", meta["agreement_group"]), "Group format")
                     record = dict(method=key, file=name, agreement_group=meta["agreement_group"],

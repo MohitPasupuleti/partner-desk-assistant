@@ -1,13 +1,13 @@
 # Evidence for Decision 09: Some register rows are wrong. How far do you trust the register to pick the file for a question?
 
-**Decision pending.** This note summarises the options and evidence. The owner still needs to verify the findings and choose a rule.
+**Owner decision, 2 January 2027.** I want to verify which agreement applies before relying on a quotation. The earlier mapping measurements below describe the evidence available when we discussed the rule.
 
 | | |
 |---|---|
 | Decision owner | Mohit Pasupuleti, Data Owner |
 | Kind | Argue |
 | Belongs to | Pipeline link B, from the brief. The requirement is for the owner to confirm. R2 looks closest |
-| Status | Open |
+| Status | Policy chosen by Mohit. Implementation and record review remain open. |
 
 ## What a mistake could cost the desk
 
@@ -17,10 +17,10 @@ An ID can lead to the wrong agreement even when every quote appears in the cited
 
 | Option | What it would cost |
 |---|---|
-| A. Follow every existing file reference | Risks opening the wrong agreement for the two disputed references |
-| B. Allow only eligible files classified as `REGISTER_FITS` | Blocks files with a recorded difference but can still admit an untestable field |
-| C. Apply the current [resolver](../../src/retrieve.py#L74) | Allows eligible local canonical files with `REGISTER_FITS` or `REGISTER_DIFFERS`. The latter carries a warning. Two disputed IDs and one missing link stay blocked |
-| D. Model a swap of the two disputed references under C | Could restore access if the proposed exchange is correct. Acting without confirmation risks misrouting six questions |
+| Follow every existing file reference | Risks opening the wrong agreement for the two disputed references |
+| Allow only eligible files classified as `REGISTER_FITS` | Blocks files with a recorded difference but can still admit an untestable field |
+| Apply the current [resolver](../../src/retrieve.py#L74) | Allows eligible local canonical files with `REGISTER_FITS` or `REGISTER_DIFFERS`. The latter carries a warning. Two disputed IDs and one missing link stay blocked |
+| Model a swap of the two disputed references in the resolver | Could restore access if the proposed exchange is correct. Acting without confirmation risks misrouting six questions |
 
 ## Sources checked
 
@@ -38,14 +38,14 @@ The [resolver tests](../../tests/test_retrieve.py#L60) account for 41 distinct I
 
 | Option | Routable IDs | Potential question coverage, subject to the assumptions below |
 |---|---|---|
-| A | 40 | 39 plus up to 3 if the two-ID case is resolved. Six more risk opening the wrong file |
-| B | 24 | 24 questions across 8 groups |
-| C | 38 | 39 currently mapped, up to 42 if the two-ID case is resolved |
-| D | 40 if the proposed swap is valid and implemented | Up to 48 only if both the swap and the two-ID case are resolved |
+| All references | 40 | 39 plus up to 3 if the two-ID case is resolved. Six more risk opening the wrong file |
+| Matching register only | 24 | 24 questions across 8 groups |
+| Current resolver | 38 | 39 currently mapped, up to 42 if the two-ID case is resolved |
+| Hypothetical swap | 40 if the proposed swap is valid and implemented | Up to 48 only if both the swap and the two-ID case are resolved |
 
 The projections use the [draft source assignments](../../tools/prepare_labels.py#L23) and [inventory](../../results/document_inventory.csv). They count access to candidate files. They do not measure wrong-file rates or retrieval quality.
 
-- **Option B.** The [classification rule](../../src/inspect_business_trust.py#L327) tracks open points separately. Register lines 5, 15, 16, 17, 26, 28 and 33 have missing, unknown or ambiguous fields even though the file is marked `REGISTER_FITS`.
+- **Matching register only.** The [classification rule](../../src/inspect_business_trust.py#L327) tracks open points separately. Register lines 5, 15, 16, 17, 26, 28 and 33 have missing, unknown or ambiguous fields even though the file is marked `REGISTER_FITS`.
 - **G28–G30.** Two IDs reach `doc_3147.txt`. The dates on lines 41 and 43 correspond to the amendment and original agreement respectively. Dates alone cannot establish what each ID means or which instrument applies to each question.
 - **G37–G39 and G43–G45.** The parties, law and dates support a suspected exchange of references on lines 10 and 18. Neither replacement mapping has been confirmed.
 
@@ -66,13 +66,12 @@ The [retriever](../../src/retrieve.py#L126) still returns `needs_review` with no
 
 The disputed mappings are not resolved here, and no routing or label rule has changed.
 
-## Left for the owner
+## How I’d handle a register warning
 
-The [template](00_TEMPLATE.md) asks the owner to write the record. These parts are blank on purpose:
+If two rows point to the same agreement, I check that the parties and the applicable instrument agree. If the references are disputed or I can’t establish the party’s identity, I decline. I don’t search another agreement for a similar clause.
 
-- **Why it matters, in the owner's words:** pending
-- **Outside reading that shaped the choice:** pending
-- **What we chose, and why:** pending
-- **What we gave up, and what would change our mind:** pending
-- **Who** (idea, other option, decision, review): pending
-- **The answer in 60 seconds:** pending
+If someone asks how much notice to give, they don’t need to supply a date. I can quote the deadline directly when the right agreement is clear and the register discrepancy has no bearing on that deadline. I keep the warning visible. If they ask which agreement applies today, I need to check the effective dates and what a later agreement actually replaces. A later signature on its own doesn’t settle that.
+
+## What still needs checking
+
+In the PR 23 trial, blocking the ambiguous party cost two correct answers on the development set. The party needs independent confirmation. The trial rule is outside this change. The nine held mappings remain unresolved. The [decision log](../DECISIONS.md) records the policy separately from implementation.

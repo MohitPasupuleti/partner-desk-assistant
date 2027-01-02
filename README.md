@@ -2,7 +2,129 @@
 
 If someone at the Partner Desk asks “Can we leave with 90 days’ notice?”, the first thing I’d check is what those 90 days actually cover. In `doc_4186`, they apply to stopping a renewal. Leaving the agreement takes four months’ notice. That’s why we need the wording, the party it applies to and the source of the answer.
 
-We’ve finished preparing the agreements for local retrieval. The [data audit](docs/DATA_AUDIT.md) explains how we got from 44 candidate files to 40 agreement groups. Retrieval and answer quality still need to be measured.
+ClauseCheck takes a question and an agreement number. It returns the exact clause with its file name, or it says that the agreement does not settle the question. Everything runs on your own computer, and no agreement text is sent to an outside model.
+
+<img src="docs/media/question.svg" width="100%" alt="Animation. A question passes four steps: check the request, read the agreement, hide private details, prove the quote. One question ends with the exact clause and its file. Another ends with a decline.">
+
+Both questions are real runs. The Purolator agreement has a clause, and the mPhase agreement does not.
+
+[How it works](#how-it-works) · [How well it works](#how-well-it-works) · [What is done](#what-is-done) · [What is missing](#what-is-missing) · [Run it](#rebuild-the-corpus)
+
+## How it works
+
+### 1. From the handover to searchable passages
+
+<img src="docs/media/files.svg" width="100%" alt="Animation. 61 files arrive, 44 look like agreements, 40 are kept, and they become 702 passages to search.">
+
+The [data audit](docs/DATA_AUDIT.md) explains how we got from 44 candidate files to 40 agreement groups. [Decision 02](docs/decisions/02_chunking.md) explains how we cut them into passages.
+
+### 2. From a question to an answer
+
+This is the LangGraph flow in [`src/flow.py`](src/flow.py). Every step can end in a decline.
+
+```mermaid
+flowchart TB
+    S([Question]) --> A["Check the request<br/>validate_input"]
+    A -->|complete| B["Read the agreement<br/>retrieve_evidence"]
+    B -->|safe to use| C["Hide private details<br/>mask_evidence"]
+    C -->|masked| D["Pick a clause and verify it, two tries<br/>select_quote"]
+    D -->|found in the file| E([Exact clause and file name])
+    A -->|not valid| X["Say why<br/>decline"]
+    B -->|needs review| X
+    C -->|needs review| X
+    D -->|no clause fits| X
+    X --> F([Decline])
+```
+
+| Step | What it protects against |
+|---|---|
+| Check the request | An empty or broken question |
+| Read the agreement | Quoting another partner’s agreement. It reads only the file behind the agreement number |
+| Hide private details | Names, emails and phone numbers in the passages |
+| Pick a clause and verify it | An invented quote. The words must be in the original file, or the quote is thrown away |
+
+If the program itself fails, for example because a source file changed, it stops with an error. It does not present that as “the agreement does not say”.
+
+### 3. The whole system
+
+The desk sees only the answers. The golden set tests the system from outside and never feeds an answer.
+
+```mermaid
+flowchart TB
+    Desk["Partner Desk"]
+    subgraph Local["Your computer"]
+        Pack["Handover ZIP"] --> Checks["Inspect files and check the register"]
+        Checks --> Audit["Audit, exclusions and source map"]
+        Checks --> Corpus[("40 agreements")]
+        Corpus --> Index[("702 passages")]
+        Index --> Flow["Question flow"]
+        Corpus -->|original wording| Flow
+        Golden["Golden set, 39 questions"] --> Score["Client’s scorer"]
+        Flow --> Score
+        Score --> Log["Evaluation log"]
+    end
+    Desk -->|question and agreement number| Flow
+    Flow -->|clause or decline| Desk
+```
+
+The [data rules](docs/DATA_RULES.md) keep all processing local until the team approves masking and access checks for both chat and embedding requests.
+
+## How well it works
+
+We changed one thing at a time and scored each version on the same 39 questions.
+
+<img src="docs/media/score.svg" width="100%" alt="Animated bar chart of right clauses found out of 27. Baseline 0, label topics 0, drop passage 0, date only 0, topic clauses 14, contract words 21. The client asks for at least 60 percent.">
+
+The thin lines on the bars show one standard error. The [evaluation log](docs/EVAL_LOG.md) has every run, its commit and why we kept it.
+
+| The client asks for | Our practice result | |
+|---|---|---|
+| Quotes found in the cited file, at least 98% | 22 of 22 | Meets it |
+| Right clause, at least 60% | 21 of 27 (78% ± 8) | Meets it |
+| False clause, at most 15% | 1 of 12 (8% ± 8) | Meets it, but 12 questions are few |
+| Register contradictions, at least 10 of 14 | 11, with no false alarms | Meets it |
+| Personal data in model calls, none | No model calls, so no log to check | [Open](#what-is-missing) |
+
+**These are practice numbers.** We built the topic rules while looking at these same 39 questions, so expect a lower score on the desk’s 100 questions.
+
+## What is done
+
+| | Requirement | What exists |
+|---|---|---|
+| R1 | Prepare the agreements | 40 clean agreements, each line traceable to its source |
+| R2 | Check the register | 11 of 14 contradictions found, no false alarms |
+| R3 | Search with sources | Local index, and a first thin version to compare against |
+| R4 | Golden set | 39 questions over 13 agreements. Two people labelled them alone and agreed on 36 |
+| R5 | Measured changes | A baseline and five changes, added and scored one at a time |
+| R6 | Flow with a decline | The LangGraph flow above |
+| R7 | Quote check | Every quote is compared with the original file |
+| R8 | Protect personal data | Masking is built and tested. The call log is missing |
+
+## What is missing
+
+Before we hand over:
+
+| Gap | Why it matters | Owner |
+|---|---|---|
+| The two official runs on the desk’s 100 questions | Only these count as results. They wait for the `v1-freeze` tag | Kunal |
+| A call log for R8 | We make no model calls, so the log would be empty, and the client’s check fails an empty log | Nitya, with the team |
+| Decision records 3, 6, 7, 10, 11 and 12. The final choice in 5 and 9 | The client wants the reason behind each choice | Each record’s owner |
+| Agreement on the data rules | They are still marked as a draft | Nitya, with the team |
+| Library versions in `requirements.txt` | Another computer could install different versions | Team |
+| Contribution notes, AI chats and the video | Required in the handover | Everyone |
+
+Built, but not part of this version yet:
+
+- A page for the desk, with a local API behind it.
+- Dense, hybrid and multi-query search. They have no row in the evaluation log yet, so we can’t say whether they help.
+
+Where the answers are still weak:
+
+- It misses 6 of the 27 clauses, and once it gives a clause where it should decline.
+- Questions about leaving without a reason are the riskiest. On agreements outside the golden set, the rules matched 4 of 38 topics that the agreement does not cover. Three of those four were about leaving without a reason.
+- It shows the clause, not a yes or no. Someone at the desk still has to read it.
+- Every question stands alone. It does not remember the one before.
+- `doc_7384` always goes to a person for review.
 
 ## Rebuild the corpus
 
@@ -13,6 +135,19 @@ pip install -r requirements.txt
 python src/build_corpus.py
 python tests/test_corpus.py
 ```
+
+## Ask one question
+
+Build the passages and the index, and install the English language model that the masking needs. Then ask.
+
+```bash
+python src/chunking.py
+python src/index.py
+python -m spacy download en_core_web_sm
+python -c "from src.flow import run_flow; print(run_flow({'qid': 'T1', 'agreement_id': 'AGR-3503', 'question': 'Can we leave without giving a reason?'}))"
+```
+
+It should quote clause 19.1 of `doc_2200.txt`, the two-year notice.
 
 ## Run the masking tests
 
@@ -48,33 +183,7 @@ Keep the corpus local. Before sharing the reports, run `python src/check_privacy
 
 [Decision 01](docs/decisions/01_index_exclusions.md) explains why we kept incomplete copies. The [open issues in the audit](docs/DATA_AUDIT.md#open-issues-for-the-handover) show what still needs checking before a passage can support an answer.
 
-## Context
-
-The Partner Desk asks about exit and renewal. The planned assistant returns supporting agreement passages or explains which evidence is missing. The local build currently stops at the corpus. Dashed arrows show the planned question and answer flow.
-
-```mermaid
-flowchart LR
-    Desk["Partner Desk"]
-    subgraph Local["Local workspace"]
-        Pack["Supplied ZIP"] --> Checks["Inspect files and reconcile register"]
-        Checks --> Corpus["40 restricted agreement files"]
-        Checks --> Audit["Audit, exclusions and source map"]
-        Corpus -.-> Index["Split clauses and build the local search index"]
-        Index -.-> Search["Search by party, instrument and date"]
-        Search -.-> Check["Check permissions and mask private details"]
-        Check -.-> Log["Logged model call"]
-        Log -.-> Verify["Verify quotes or decline"]
-        Search -.-> Verify
-    end
-    Desk -.-> Search
-    Verify -.-> Desk
-    Log -.-> Model["External model, currently blocked by policy"]
-    Model -.-> Log
-```
-
-The [data rules](docs/DATA_RULES.md) keep all processing local until the team approves masking and access checks for both chat and embedding requests.
-
-## Evaluation
+## Official results
 
 The headings below are the client’s targets. We’ll add the baseline and final results from `results/final/*.json` after the frozen test at `v1-freeze`, along with the commit used for each run. The [evaluation log](docs/EVAL_LOG.md) tracks the earlier experiments.
 
@@ -83,7 +192,7 @@ The headings below are the client’s targets. We’ll add the baseline and fina
 | Thin pipeline | | | | | |
 | Final flow | | | | | |
 
-The index and question commands, LangGraph diagram, Codespaces timings and token costs are still pending. We’ll add a deployment recommendation once we have the scores.
+The Codespaces timings are still pending. The flow uses no model, so it costs no tokens. We’ll say here what we would not ship yet once we have the scores.
 
 ## How we test the answers
 
@@ -97,14 +206,15 @@ The desk will judge us on 100 questions that we keep closed until the freeze. Un
 
 | Part | Status |
 |---|---|
-| 48 draft questions over 16 agreements, written as plain lines, short mails and shorthand | [Drafted](golden/questions.csv), no labels yet |
-| A script that finds agreement numbers and makes two blank label sheets | Ready. 39 of 48 numbers are filled in, [nine need a check](tools/README.md#agreement-numbers-that-need-a-check) |
+| 48 draft questions over 16 agreements, written as plain lines, short mails and shorthand | [Done](golden/questions.csv). Nine are left out because their [agreement number is in doubt](tools/README.md#agreement-numbers-that-need-a-check) |
+| The [golden set](golden/golden_set.jsonl) | 39 questions: 27 with a clause, 12 without |
+| Labels from two people | Done. We agreed on 36 of 39 (kappa 0.82) |
 | A script that joins the sheets and lists every disagreement | Ready |
 | A checker that finds mistakes in the answer key | Ready |
-| A runner that sends every question to a pipeline and scores it | Tested with stand-in pipelines only |
+| A runner that sends every question to a pipeline and scores it | Ready |
 | A comparison that shows what each change fixed and broke | Ready |
-| Labels from two people, and how far they agree | Not started |
-| Baseline score and at least three measured changes | Waiting for the labels and the first pipeline |
+| Baseline score and measured changes | Done. One baseline and five changes |
+| The command for the official runs | Ready. It waits for the `v1-freeze` tag |
 
 The [tools guide](tools/README.md) has every command, in order.
 
@@ -118,7 +228,7 @@ The [tools guide](tools/README.md) has every command, in order.
 
 ### How far to trust the numbers
 
-Our plan is about 30 questions with a clause and 18 without. With 30 questions, one standard error at 60% is about 9 points, so a gain of three points could easily be luck. That is why we also count which questions were fixed and which were broken.
+We have 27 questions with a clause and 12 without. With 27 questions, one standard error at 60% is about 9 points, so a gain of three points could easily be luck. That is why a change must win at least 4 more right clauses with no extra false clause, and why we also count which questions were fixed and which were broken.
 
 ## Source
 

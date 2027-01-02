@@ -119,9 +119,12 @@ class Retriever:
             raise ValueError("Corpus changed during load. Rebuild the index")
 
     def retrieve(self, qid, agreement_id, question, *, top_k=DEFAULT_K):
-        """Rank local evidence only. A lexical match never authorizes a final answer."""
-        if type(top_k) is not int or top_k < 1:
-            raise ValueError("top_k must be a positive integer")
+        """Rank local evidence only. A lexical match never authorizes a final answer.
+
+        top_k=None returns every passage of the agreement, unmatched ones last with score 0.
+        """
+        if top_k is not None and (type(top_k) is not int or top_k < 1):
+            raise ValueError("top_k must be a positive integer or None")
         key = normalize_id(agreement_id)
         result = {"qid": qid, "agreement_id": key, "status": "needs_review",
                   "reason": None, "warnings": [], "passages": [],
@@ -138,6 +141,9 @@ class Retriever:
             result.update(status="no_match", reason="empty_query")
             return result
         scores = bm25.score(self.index, question, agreement_group=group)
+        if top_k is None:
+            scores = {cid: scores.get(cid, 0.0) for cid, chunk in self.chunks.items()
+                      if chunk["agreement_group"] == group}
         ranked = sorted(scores, key=lambda cid: (-scores[cid], cid))[:top_k]
         if not ranked:
             result.update(status="no_match", reason="no_term_overlap")

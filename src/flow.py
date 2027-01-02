@@ -109,6 +109,24 @@ def mask_evidence(state: FlowState):
         }
 
 
+def _verified(p, chunks, citation):
+    source = chunks.get(p.chunk_id)
+    if not source or not run._local_only(source) or any(
+        source.get(k) != getattr(p, k) for k in ("chunk_id", "file", "instrument", "start_line", "end_line")
+    ):
+        raise FlowOperationalError("invalid_source")
+    quote = citation["quote"]
+    if quote not in p.text or quote not in source["text"]:
+        return False
+    lines = source_lines(p.file, source["source_sha256"])
+    if not 1 <= p.start_line <= p.end_line <= len(lines):
+        raise FlowOperationalError("invalid_source")
+    original = "\n".join(lines[p.start_line - 1:p.end_line])
+    return quote in original and verify_quote(
+        quote=quote, source_text=source["text"], cited_file=citation["file"], expected_file=p.file
+    )["valid"]
+
+
 def select_evidence_quote(state: FlowState):
     """Select and independently verify a quote against its original source."""
     try:
@@ -136,56 +154,16 @@ def select_evidence_quote(state: FlowState):
                     "reason": "no_verified_relevant_quote",
                 }
 
-            matching_passage = next(
-                (
-                    passage
-                    for passage in context.passages
-                    if passage.file == citation["file"]
-                ),
-                None,
-            )
-
-            if matching_passage is None:
+            # Check the exact eligible text, including its instrument and original line range.
+            matches = [p for p in context.passages if p.file == citation["file"]]
+            if not matches:
                 raise FlowOperationalError("invalid_source")
 
-            source = retriever.chunks.get(
-                matching_passage.chunk_id
-            )
-
-            if not source:
-                raise FlowOperationalError("invalid_source")
-
-            original_lines = source_lines(
-                citation["file"],
-                source["source_sha256"],
-            )
-
-            original_text = "\n".join(original_lines)
-
-            verification = verify_quote(
-                quote=citation["quote"],
-                source_text=original_text,
-                cited_file=citation["file"],
-                expected_file=matching_passage.file,
-            )
-
-            if verification["valid"]:
-                # Preserve the original extracted quotation.
-                answer = citation["quote"]
-
-                # Add the warning only when the register differs.
-                # getattr provides backward compatibility with
-                # test contexts that do not define this attribute.
-                if getattr(context, "register_differs", False):
-                    answer = (
-                        "The register differs from the agreement. "
-                        "The agreement says:\n" + answer
-                    )
-
+            if any(_verified(p, retriever.chunks, citation) for p in matches):
                 # Keep the original citation object unchanged.
                 reply = run.validate_reply({
                     "route": "answer",
-                    "answer": answer,
+                    "answer": run.add_warnings(context, citation["quote"]),
                     "citations": [citation],
                 })
 

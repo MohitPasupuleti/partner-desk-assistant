@@ -113,6 +113,17 @@ ALWAYS_MASK_FIELDS = {
 APPROVED_ORGANISATIONS = set()
 
 
+# The name model takes these contract words and clause numbers for people.
+# The whole match must be on this list, so a name next to one is still masked.
+CONTRACT_TERM_RE = re.compile(
+    r"(?:\d{1,3}\s+)?\d{1,2}(?:\.\d{1,2})+|"
+    r"(?:\d+(?:\.\d+)*\s+)?(?:supplier|manufacturer|distributor|reseller|franchisor|franchisee|licensor|"
+    r"licensee|lessor|lessee|contractor|transporter|shipper|charterer|sponsor|customer|seller|buyer|term|party [a-d])"
+    r"s?(?:['’]s?)?(?:\.\s*\d{1,2}\.?)?",
+    re.IGNORECASE,
+)
+
+
 # ============================================================
 # 5. OPTIONAL LOCAL ALIASES
 # ============================================================
@@ -186,7 +197,8 @@ def detect_spans(text: str) -> list[tuple[int, int, str]]:
 
     # Find likely phone numbers.
     for match in PHONE_RE.finditer(text):
-        if not is_date(match):
+        # Page and clause numbers are shorter than any phone number.
+        if not is_date(match) and len(re.findall(r"\d", match.group())) >= 7:
             spans.append((match.start(), match.end(), "PHONE"))
 
     # Find phone numbers written as spoken digits.
@@ -197,7 +209,7 @@ def detect_spans(text: str) -> list[tuple[int, int, str]]:
     # Find person names using the local spaCy model.
     doc = _NLP(text)
     for entity in doc.ents:
-        if entity.label_ == "PERSON":
+        if entity.label_ == "PERSON" and not CONTRACT_TERM_RE.fullmatch(entity.text):
             spans.append((entity.start_char, entity.end_char, "PERSON"))
 
     return spans
